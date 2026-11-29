@@ -14,6 +14,17 @@ main{width:min(920px,92vw);margin:auto;padding:28px 0 60px;position:relative;z-i
 /* Day 9: Bossy Birthday Girl */
 .royal-section{margin:42px 0}.royal-card{max-width:720px;margin:auto;background:linear-gradient(135deg,#fff,#fff4f8);border:1px solid var(--line);border-radius:26px;padding:24px;box-shadow:var(--shadow);text-align:center}.royal-card .crown{font-size:38px}.royal-card h2{font-family:'Playfair Display',serif;margin:8px 0;font-size:28px}.royal-card .royal-sub{color:var(--muted);margin:0 auto 18px;line-height:1.6;max-width:520px}.royal-commands{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.royal-command{border:1px solid var(--line);background:#fff;border-radius:16px;padding:14px 12px;color:var(--ink);font:600 14px 'DM Sans';cursor:pointer;transition:transform .18s,background .18s}.royal-command:hover{transform:translateY(-2px);background:var(--blush)}.royal-response{display:none;margin:17px 0 0;padding:17px;border-radius:18px;background:var(--blush);color:var(--ink);line-height:1.65;animation:pop .22s ease}.royal-response.show{display:block}.royal-response small{display:block;color:var(--hot);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}.royal-reset{margin-top:12px}@media(max-width:420px){.royal-commands{grid-template-columns:1fr}}
 
+
+/* Day 10: Pink Surprise Machine */
+.surprise-machine-section{margin:42px 0}.machine-card{max-width:720px;margin:auto;padding:25px;background:linear-gradient(145deg,#fff,#fff1f7);border:1px solid var(--line);border-radius:28px;text-align:center;box-shadow:var(--shadow)}.machine-title{font-family:'Playfair Display',serif;font-size:27px;margin:8px 0}.machine-sub{color:var(--muted);line-height:1.65;max-width:520px;margin:0 auto 18px}.machine-shell{width:min(300px,90%);margin:18px auto 15px;padding:18px 18px 20px;border-radius:26px;background:linear-gradient(145deg,#f7c5d8,#e993b4);box-shadow:inset 0 4px 12px #fff8,0 10px 25px #d8a1b833;transition:transform .2s}.machine-shell.shake{animation:machineShake .45s ease}.machine-window{min-height:165px;background:#fff9fc;border:3px solid #f6d7e4;border-radius:20px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:12px}.machine-display{font-size:44px;transition:transform .2s}.machine-display.drop{animation:capsuleDrop .5s ease}.machine-label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.machine-button{border:0;border-radius:999px;padding:13px 24px;background:#fff;color:var(--hot);font-weight:800;cursor:pointer;box-shadow:0 5px 0 #cf7899;transition:transform .15s}.machine-button:active{transform:translateY(3px);box-shadow:0 2px 0 #cf7899}.machine-result{display:none;margin:15px auto 0;max-width:530px;padding:18px;border-radius:20px;background:#fff;border:1px dashed #e9b4ca;line-height:1.65;animation:pop .25s ease}.machine-result.show{display:block}.machine-result strong{display:block;color:var(--hot);margin-bottom:6px}.machine-again{margin-top:12px;border:1px solid var(--line);border-radius:999px;background:#fff7fb;padding:11px 18px;color:var(--ink);font-weight:700;cursor:pointer}@keyframes machineShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px) rotate(-2deg)}40%{transform:translateX(5px) rotate(2deg)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}@keyframes capsuleDrop{0%{transform:translateY(-35px) scale(.7);opacity:0}65%{transform:translateY(5px) scale(1.15)}100%{transform:translateY(0) scale(1);opacity:1}}
+
+
+/* Jackpot button */
+.jackpot-button{margin:14px 8px 0;border:0;border-radius:999px;padding:14px 25px;background:linear-gradient(135deg,#ff5ca8,#ff8bc5);color:#fff;font-weight:900;letter-spacing:.04em;cursor:pointer;box-shadow:0 6px 0 #d84c91,0 0 18px #ff9acb66;animation:jackpotGlow 1.8s ease-in-out infinite alternate}.jackpot-button:active{transform:translateY(4px);box-shadow:0 2px 0 #d84c91}.jackpot-result{display:none;margin:18px auto 0;max-width:540px;padding:22px 18px;border-radius:22px;background:linear-gradient(145deg,#fff0f8,#fff);border:2px solid #ffb3d6;box-shadow:0 0 24px #ffb5d555;line-height:1.7}.jackpot-result.show{display:block;animation:jackpotPop .5s cubic-bezier(.2,.9,.3,1.2)}.jackpot-result .jackpot-head{font-size:24px;font-weight:1000;color:#ff3e98;display:block}.jackpot-result .love-line{font-family:'Playfair Display',serif;font-size:clamp(28px,6vw,42px);font-weight:900;color:#e92d88;display:block;margin:8px 0;text-shadow:0 2px #ffc7e0}.jackpot-result .love-note{color:#8d5470}.jackpot-shell.win{animation:jackpotShake .7s ease}@keyframes jackpotGlow{from{filter:brightness(1)}to{filter:brightness(1.13);box-shadow:0 6px 0 #d84c91,0 0 28px #ff8dc766}}@keyframes jackpotPop{0%{transform:scale(.75) rotate(-4deg);opacity:0}70%{transform:scale(1.06) rotate(2deg)}100%{transform:scale(1);opacity:1}}@keyframes jackpotShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px) rotate(-3deg)}40%{transform:translateX(8px) rotate(3deg)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+
+
+/* Separate Jackpot Mission */
+.jackpot-tool-section{margin:48px 0}.jackpot-tool-card{max-width:720px;margin:auto;text-align:center;background:linear-gradient(135deg,#fff,#fff0f8);border:1px solid #f4dce5;border-radius:28px;padding:28px;box-shadow:0 18px 55px rgba(179,112,141,.13)}.jackpot-tool-icon{font-size:55px;animation:jackpotGlow 1.8s ease-in-out infinite alternate}.jackpot-tool-card h3{font-family:'Playfair Display',serif;font-size:25px;margin:10px 0}.jackpot-tool-card p{color:#90747f}.jackpot-open-btn{border:0;border-radius:999px;padding:16px 25px;background:linear-gradient(135deg,#ff5ca8,#ff8bc5);color:#fff;font-weight:900;cursor:pointer;box-shadow:0 7px 0 #d84c91,0 0 20px #ff9acb66;animation:jackpotGlow 1.8s ease-in-out infinite alternate}.jackpot-overlay{position:fixed;inset:0;z-index:9999;background:#fff8fc;color:#d94c93;display:none;overflow:auto;text-align:center;padding:24px 16px;opacity:0}.jackpot-overlay.active{display:flex;align-items:center;justify-content:center;flex-direction:column;animation:overlayFade .5s ease forwards}.jackpot-overlay .slot-stage{width:min(560px,95vw);padding:18px;border:2px solid #ffc4df;border-radius:26px;background:linear-gradient(145deg,#fff,#fff0f8);box-shadow:0 0 45px #ffb5d5}.slot-title{font-family:'Playfair Display',serif;font-size:clamp(24px,5vw,38px);margin:5px 0 14px}.slot-reels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.slot-reel{height:112px;display:flex;align-items:center;justify-content:center;border:2px solid #ffd2e6;border-radius:18px;background:#fff;font-size:clamp(40px,9vw,65px);box-shadow:inset 0 0 18px #ffe5f1;overflow:hidden}.slot-reel.rolling{animation:reelBlur .12s linear infinite}.jackpot-hit{display:none;font-size:clamp(30px,7vw,56px);font-weight:1000;letter-spacing:.02em;color:#ff3e98;text-shadow:0 0 8px #ffc6e1,0 0 26px #ff9bc8;margin:20px 0;animation:hitPulse .8s ease-in-out infinite alternate}.jackpot-hit.show{display:block}.proposal-stage{display:none;max-width:700px;margin:auto;animation:pop .4s ease}.proposal-stage.show{display:block}.proposal-stage{max-width:760px;margin:auto;animation:pop .4s ease;overflow:visible}.proposal-stage img{display:block;width:min(700px,96vw);height:auto;max-height:78vh;object-fit:contain;object-position:center;margin:0 auto 16px;padding:4px;box-sizing:border-box;border-radius:22px;box-shadow:0 0 35px #ffafd3}.proposal-copy{max-width:680px;margin:0 auto;font-family:'Playfair Display',serif;font-size:clamp(19px,4.4vw,28px);line-height:1.65;color:#a94b78;background:#fff;border:1px solid #ffc7df;border-radius:24px;padding:22px;box-shadow:0 0 34px #ffc1df}.proposal-copy strong{font-size:clamp(30px,7vw,46px);color:#e92d88;display:block;margin-bottom:10px}.back-site-btn{margin-top:20px;border:0;border-radius:999px;padding:13px 22px;background:#d95d92;color:white;font-weight:800;cursor:pointer}.slot-caption{color:#9d6882;font-size:13px;margin-top:10px}@keyframes overlayFade{to{opacity:1}}@keyframes reelBlur{0%{transform:translateY(-4px);filter:blur(1px)}50%{transform:translateY(4px);filter:blur(2px)}100%{transform:translateY(-2px);filter:blur(1px)}}@keyframes hitPulse{from{transform:scale(1);text-shadow:0 0 8px #ffc6e1}to{transform:scale(1.04);text-shadow:0 0 14px #ffb3d5,0 0 35px #ff7ebd}}
 </style>
 </head>
 <body>
@@ -64,9 +75,36 @@ main{width:min(920px,92vw);margin:auto;padding:28px 0 60px;position:relative;z-i
       <button class="btn secondary royal-reset" id="royalReset" type="button">Issue another royal command ♡</button>
     </div>
   </section>
+  
+  <section class="section surprise-machine-section" id="pinkSurpriseMachine">
+    <div class="section-heading"><h2>The Pink Surprise Machine 🎀</h2><p>Need something? Press the pink button. Absolutely no refunds on cuteness.</p></div>
+    <div class="machine-card">
+      <div class="machine-title">Tiny Surprise Dispenser</div>
+      <p class="machine-sub">One press. One random little delivery. The birthday department is not responsible for excessive smiling.</p>
+      <div class="machine-shell" id="machineShell"><div class="machine-window"><div class="machine-display" id="machineDisplay">🎁</div><div class="machine-label" id="machineLabel">Ready for a surprise?</div></div></div>
+      <button class="machine-button" id="machineButton" type="button">Press for a surprise ♡</button>
+      <div class="machine-result" id="machineResult" aria-live="polite"><strong id="machineResultTitle"></strong><span id="machineResultText"></span><br><button class="machine-again" id="machineAgain" type="button">Another capsule, please ✨</button></div>
+    </div>
+  </section>
+
+
+  <section class="section jackpot-tool-section" id="jackpotMission">
+    <div class="section-heading"><h2>🎰 A Secret Jackpot Mission</h2><p>This is a completely separate little mission. You know what to do.</p></div>
+    <div class="jackpot-tool-card"><div class="jackpot-tool-icon">🎰</div><h3>One button. One jackpot. One very important message.</h3><p>Ready to test your luck, cutie?</p><button class="jackpot-open-btn" id="openJackpot" type="button">PRESS HERE FOR JACKPOT 💗</button></div>
+  </section>
   <div class="footer">Made with <strong>♡</strong>, a little mischief, and an unreasonable amount of excitement.</div>
 </main>
 <div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div id="modalEmoji" style="font-size:38px">💌</div><h3 id="modalTitle">A message for you</h3><p id="modalText"></p><button class="btn close" id="closeModal">Close (for now) ♡</button></div></div>
+
+<div class="jackpot-overlay" id="jackpotOverlay" aria-hidden="true">
+  <div class="slot-stage" id="slotStage"><div class="slot-title">🍀 Let's see your luck, cutie 🍀</div><div class="slot-reels"><div class="slot-reel" id="reel1">🎀</div><div class="slot-reel" id="reel2">💗</div><div class="slot-reel" id="reel3">🌸</div></div><div class="slot-caption">All three reels are rolling... ✨</div></div>
+  <div class="jackpot-hit" id="jackpotHit">🎉 YOU HIT THE JACKPOT! 🎉</div>
+  <div class="proposal-stage" id="proposalStage"><div class="proposal-copy"><strong>I Love you cutiee 💗</strong> I Love You, Cutiee 💗
+
+Can't promise I could ever replace the love your parents have given you… and I would never want to. But I can promise to keep choosing you, to listen when you need me, to make you laugh when your days feel heavy, to hold your hand through the messy bits, and to love you in the little ways you wish to be loved.
+
+If I get to be one of the reasons you feel safe, happy, and loved… that would be my jackpot. Every single day. 🥹💗</div><button class="back-site-btn" id="backToSite">Back to our little website ♡</button></div>
+</div>
 <script>
 // Birthday assumed: 23 December 2026. Change BIRTHDAY below if needed.
 const BIRTHDAY = new Date('2026-12-23T00:00:00');
@@ -119,6 +157,28 @@ const royalReplies={
 };
 document.querySelectorAll('.royal-command').forEach(button=>{button.addEventListener('click',()=>{const response=document.getElementById('royalResponse');document.getElementById('royalResponseText').textContent=royalReplies[button.dataset.command];response.classList.add('show');});});
 document.getElementById('royalReset').addEventListener('click',()=>{document.getElementById('royalResponse').classList.remove('show');});
+
+
+// Day 10: Pink Surprise Machine
+const tinySurprises=[
+ {emoji:'🫂',label:'Virtual hug',title:'Hug delivery successful!',text:'Tight hug dispatched. No returns accepted. Please stay cozy for at least 12 seconds. 🫂'},
+ {emoji:'🍰',label:'Tiny treat coupon',title:'Dessert coupon unlocked!',text:'Redeem this for one dessert. This coupon has suspiciously generous approval and absolutely no budget review. 🍰'},
+ {emoji:'💌',label:'Unexpected love note',title:'A tiny note just for you',text:'Just a reminder that somewhere, someone is smiling because you exist. That is all. Carry on being lovely. 💗'},
+ {emoji:'👑',label:'Queen pass',title:'Temporary royal authority!',text:'For the next 10 minutes, you are right about everything. Valid for 10 minutes. Extendable upon cuteness. 👑'},
+ {emoji:'💤',label:'Permission to do nothing',title:'Official rest permission granted',text:'Your responsibilities have been temporarily replaced by blanket, pillow, and peace. Do absolutely nothing. It is an order. 💤'}
+];
+let lastSurprise=-1;
+function dispenseSurprise(){let idx;do{idx=Math.floor(Math.random()*tinySurprises.length)}while(idx===lastSurprise&&tinySurprises.length>1);lastSurprise=idx;const item=tinySurprises[idx];const shell=document.getElementById('machineShell');const display=document.getElementById('machineDisplay');const result=document.getElementById('machineResult');shell.classList.remove('shake');void shell.offsetWidth;shell.classList.add('shake');display.classList.remove('drop');void display.offsetWidth;display.textContent=item.emoji;display.classList.add('drop');document.getElementById('machineLabel').textContent=item.label;document.getElementById('machineResultTitle').textContent=item.title;document.getElementById('machineResultText').textContent=item.text;result.classList.add('show');}
+document.getElementById('machineButton').addEventListener('click',dispenseSurprise);document.getElementById('machineAgain').addEventListener('click',dispenseSurprise);
+
+// Separate Jackpot Mission: three casino-style reels, then a full-screen love surprise
+const jackpotSymbols=['💗','🎀','🌸','✨','🍒','💎','🧸','💕','🍓','🌷'];let rollIntervals=[];
+function stopReels(){rollIntervals.forEach(clearInterval);rollIntervals=[];document.querySelectorAll('.slot-reel').forEach(r=>r.classList.remove('rolling'));}
+function openJackpotMission(){const overlay=document.getElementById('jackpotOverlay');overlay.classList.add('active');overlay.setAttribute('aria-hidden','false');document.getElementById('slotStage').style.display='block';document.getElementById('jackpotHit').classList.remove('show');document.getElementById('proposalStage').classList.remove('show');const reels=[document.getElementById('reel1'),document.getElementById('reel2'),document.getElementById('reel3')];reels.forEach((r,i)=>{r.classList.add('rolling');rollIntervals.push(setInterval(()=>r.textContent=jackpotSymbols[Math.floor(Math.random()*jackpotSymbols.length)],75+i*12));});setTimeout(()=>{reels.forEach((r,i)=>{clearInterval(rollIntervals[i]);r.classList.remove('rolling');r.textContent='🎰';});rollIntervals=[];document.getElementById('jackpotHit').classList.add('show');setTimeout(()=>{document.getElementById('slotStage').style.display='none';document.getElementById('jackpotHit').classList.remove('show');document.getElementById('proposalStage').classList.add('show');},2100);},3000);}
+document.getElementById('openJackpot').addEventListener('click',openJackpotMission);document.getElementById('backToSite').addEventListener('click',()=>{stopReels();const overlay=document.getElementById('jackpotOverlay');overlay.classList.remove('active');overlay.setAttribute('aria-hidden','true');document.getElementById('proposalStage').classList.remove('show');document.getElementById('slotStage').style.display='block';});
+
+
+
 
 </script>
 </body>
