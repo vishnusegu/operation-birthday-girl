@@ -47,6 +47,10 @@ main{width:min(920px,92vw);margin:auto;padding:28px 0 60px;position:relative;z-i
 /* Day 14: Hidden "you weren't supposed to find this" note */
 .secret-star{border:0;background:transparent;color:#e6a6c2;font-size:13px;cursor:pointer;padding:5px;margin-left:4px;opacity:.65;transition:opacity .2s,transform .2s}.secret-star:hover{opacity:1;transform:rotate(18deg) scale(1.2)}.secret-backdrop{position:fixed;inset:0;z-index:12000;background:radial-gradient(circle at center,#fff2f8,#e9b7cf 75%);display:none;align-items:center;justify-content:center;padding:20px}.secret-backdrop.show{display:flex;animation:secretFade .5s ease}.secret-card{width:min(560px,95vw);background:#fffafc;border:2px solid #f3c4da;border-radius:28px;padding:clamp(22px,5vw,38px);box-shadow:0 0 55px #d77ba755;text-align:center;color:#765166}.secret-card h2{font-family:'Playfair Display',serif;font-size:clamp(26px,6vw,36px);color:#d75b92;margin:5px 0 14px}.secret-line{min-height:105px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:clamp(19px,4.5vw,26px);line-height:1.65;opacity:0;transform:translateY(10px);transition:opacity .7s,transform .7s}.secret-line.visible{opacity:1;transform:translateY(0)}.secret-close{border:0;border-radius:999px;padding:12px 22px;background:#d95d92;color:white;font-weight:800;cursor:pointer;margin-top:15px}.secret-close:disabled{opacity:.5;cursor:default}@keyframes secretFade{from{opacity:0}to{opacity:1}}
 
+
+/* Day 15: Emergency Love Hotline */
+.hotline-section{margin:42px 0}.hotline-card{max-width:720px;margin:auto;text-align:center;background:linear-gradient(135deg,#fff,#fff0f7);border:1px solid var(--line);border-radius:26px;padding:25px;box-shadow:var(--shadow)}.hotline-icon{font-size:52px;display:inline-block;animation:phoneBuzz 1.2s ease-in-out infinite}.hotline-card h3{font-family:'Playfair Display',serif;font-size:26px;margin:8px 0}.hotline-card p{color:var(--muted);line-height:1.6}.hotline-open{border:0;border-radius:999px;padding:14px 23px;background:linear-gradient(135deg,#ff73b7,#e95c9b);color:#fff;font-weight:900;cursor:pointer;box-shadow:0 6px 0 #c94b88}.hotline-overlay{position:fixed;inset:0;z-index:10020;background:radial-gradient(circle at 50% 30%,#ffe2ef,#fff3f8 55%,#f8d9e8);display:none;align-items:center;justify-content:center;padding:18px}.hotline-overlay.show{display:flex;animation:pop .25s ease}.hotline-panel{width:min(420px,94vw);background:#fff;border:1px solid #f3cddd;border-radius:30px;padding:26px 20px;text-align:center;box-shadow:0 25px 80px #8e4d6c33}.hotline-phone{font-size:72px;animation:phoneBuzz .6s ease-in-out infinite}.hotline-panel h2{font-family:'Playfair Display',serif;color:#d84d8e;margin:8px 0}.hotline-panel p{color:#946b7d;line-height:1.65}.hotline-actions{display:flex;justify-content:center;gap:16px;margin-top:22px}.hotline-action{border:0;border-radius:999px;padding:13px 20px;color:#fff;font-weight:800;cursor:pointer}.hotline-answer{background:#5ebc78}.hotline-decline{background:#e47c9f}.hotline-convo{display:none;min-height:140px;margin:18px 0;padding:18px;background:#fff4f9;border-radius:20px;color:#805268;font-family:'Playfair Display',serif;font-size:19px;line-height:1.6}.hotline-convo.show{display:flex;align-items:center;justify-content:center;animation:pop .3s ease}.hotline-end{display:none;margin-top:12px;border:0;border-radius:999px;padding:12px 18px;background:#d95d92;color:white;font-weight:800;cursor:pointer}.hotline-end.show{display:inline-block}.hotline-decline-msg{display:none;margin:18px 0;padding:17px;border-radius:18px;background:#fff4f9;color:#805268;line-height:1.6}.hotline-decline-msg.show{display:block;animation:pop .3s ease}@keyframes phoneBuzz{0%,100%{transform:rotate(0)}20%{transform:rotate(-7deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(4deg)}}
+
 </style>
 </head>
 <body>
@@ -114,9 +118,23 @@ main{width:min(920px,92vw);margin:auto;padding:28px 0 60px;position:relative;z-i
     <div class="section-heading"><h2>🎰 A Secret Jackpot Mission</h2><p>This is a completely separate little mission. You know what to do.</p></div>
     <div class="jackpot-tool-card"><div class="jackpot-tool-icon">🎰</div><h3>One button. One jackpot. One very important message.</h3><p>Ready to test your luck, cutie?</p><button class="jackpot-open-btn" id="openJackpot" type="button">PRESS HERE FOR JACKPOT 💗</button></div>
   </section>
+
+  <section class="section hotline-section" id="loveHotline">
+    <div class="section-heading"><h2>📞 Emergency Love Hotline</h2><p>Someone has a very important, absolutely unnecessary call for you.</p></div>
+    <div class="hotline-card"><div class="hotline-icon">☎️</div><h3>Something important is calling...</h3><p>It might be someone who just wanted to hear you smile, cutie.</p><button class="hotline-open" id="openHotline" type="button">Answer a tiny call 💗</button></div>
+  </section>
   <div class="footer">Made with <strong>♡</strong>, a little mischief, and an unreasonable amount of excitement. <button class="secret-star" id="secretStar" aria-label="A tiny hidden star">✦</button></div>
 </main>
 <div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div id="modalEmoji" style="font-size:38px">💌</div><h3 id="modalTitle">A message for you</h3><p id="modalText"></p><button class="btn close" id="closeModal">Close (for now) ♡</button></div></div>
+
+
+<div class="hotline-overlay" id="hotlineOverlay" aria-hidden="true">
+ <div class="hotline-panel">
+  <div class="hotline-phone" id="hotlinePhone">📞</div><h2 id="hotlineTitle">INCOMING CALL 💗</h2><p id="hotlineSub">Your Favourite Human<br>Calling for absolutely no reason...</p>
+  <div class="hotline-actions" id="hotlineActions"><button class="hotline-action hotline-answer" id="hotlineAnswer">Answer 💚</button><button class="hotline-action hotline-decline" id="hotlineDecline">Decline 🙈</button></div>
+  <div class="hotline-convo" id="hotlineConvo"></div><div class="hotline-decline-msg" id="hotlineDeclineMsg"></div><button class="hotline-end" id="hotlineEnd">Hang up & return ♡</button>
+ </div>
+</div>
 
 <div class="jackpot-overlay" id="jackpotOverlay" aria-hidden="true">
   <div class="slot-stage" id="slotStage"><div class="slot-title">🍀 Let's see your luck, cutie 🍀</div><div class="slot-reels"><div class="slot-reel" id="reel1">🎀</div><div class="slot-reel" id="reel2">💗</div><div class="slot-reel" id="reel3">🌸</div></div><div class="slot-caption">All three reels are rolling... ✨</div></div>
@@ -226,6 +244,15 @@ document.getElementById('openJackpot').addEventListener('click',openJackpotMissi
 
 
 
+
+
+// Day 15: Emergency Love Hotline (self-contained, with safe reset)
+const hotlineOverlay=document.getElementById('hotlineOverlay');let hotlineTimers=[],hotlineInterval=null;
+function resetHotline(){hotlineTimers.forEach(clearTimeout);hotlineTimers=[];if(hotlineInterval){clearInterval(hotlineInterval);hotlineInterval=null;}hotlineOverlay.classList.remove('show');hotlineOverlay.setAttribute('aria-hidden','true');document.getElementById('hotlineConvo').classList.remove('show');document.getElementById('hotlineDeclineMsg').classList.remove('show');document.getElementById('hotlineEnd').classList.remove('show');document.getElementById('hotlineActions').style.display='flex';document.getElementById('hotlinePhone').textContent='📞';document.getElementById('hotlineTitle').textContent='INCOMING CALL 💗';document.getElementById('hotlineSub').innerHTML='Your Favourite Human<br>Calling for absolutely no reason...';}
+function openHotline(){resetHotline();hotlineOverlay.classList.add('show');hotlineOverlay.setAttribute('aria-hidden','false');}
+function declineHotline(){document.getElementById('hotlineActions').style.display='none';document.getElementById('hotlinePhone').textContent='💌';document.getElementById('hotlineTitle').textContent='EXCUSE ME?! 😤';const m=document.getElementById('hotlineDeclineMsg');m.textContent='Wowww, rejected by my own favourite girl. I will recover emotionally in approximately 3 seconds. Anyway... I love you. 💗';m.classList.add('show');document.getElementById('hotlineEnd').classList.add('show');}
+function answerHotline(){document.getElementById('hotlineActions').style.display='none';document.getElementById('hotlinePhone').textContent='💗';document.getElementById('hotlineTitle').textContent='CONNECTED ♡';document.getElementById('hotlineSub').textContent='A very important tiny call';const box=document.getElementById('hotlineConvo');box.classList.add('show');let i=0;const lines=['Hellooo cutiee… 💗','Em call chesano telusa? 👀','Em ledu… just wanted to remind you that someone is thinking about you.','Okay okay, I won’t disturb you anymore…','One last thing… I love youuu. Sare bye, smile cheyyi first. 💗'];box.textContent=lines[0];hotlineTimers.push(setTimeout(()=>{i=1;box.textContent=lines[i];},2400));hotlineTimers.push(setTimeout(()=>{i=2;box.textContent=lines[i];},4900));hotlineTimers.push(setTimeout(()=>{i=3;box.textContent=lines[i];},7600));hotlineTimers.push(setTimeout(()=>{i=4;box.textContent=lines[i];document.getElementById('hotlineEnd').classList.add('show');},9800));}
+document.getElementById('openHotline').addEventListener('click',openHotline);document.getElementById('hotlineAnswer').addEventListener('click',answerHotline);document.getElementById('hotlineDecline').addEventListener('click',declineHotline);document.getElementById('hotlineEnd').addEventListener('click',resetHotline);
 
 // Day 14: hidden Easter egg reveal sequence
 const secretBackdrop=document.getElementById('secretBackdrop');
