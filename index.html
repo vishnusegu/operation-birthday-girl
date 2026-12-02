@@ -51,6 +51,10 @@ main{width:min(920px,92vw);margin:auto;padding:28px 0 60px;position:relative;z-i
 /* Day 15: Emergency Love Hotline */
 .hotline-section{margin:42px 0}.hotline-card{max-width:720px;margin:auto;text-align:center;background:linear-gradient(135deg,#fff,#fff0f7);border:1px solid var(--line);border-radius:26px;padding:25px;box-shadow:var(--shadow)}.hotline-icon{font-size:52px;display:inline-block;animation:phoneBuzz 1.2s ease-in-out infinite}.hotline-card h3{font-family:'Playfair Display',serif;font-size:26px;margin:8px 0}.hotline-card p{color:var(--muted);line-height:1.6}.hotline-open{border:0;border-radius:999px;padding:14px 23px;background:linear-gradient(135deg,#ff73b7,#e95c9b);color:#fff;font-weight:900;cursor:pointer;box-shadow:0 6px 0 #c94b88}.hotline-overlay{position:fixed;inset:0;z-index:10020;background:radial-gradient(circle at 50% 30%,#ffe2ef,#fff3f8 55%,#f8d9e8);display:none;align-items:center;justify-content:center;padding:18px}.hotline-overlay.show{display:flex;animation:pop .25s ease}.hotline-panel{width:min(420px,94vw);background:#fff;border:1px solid #f3cddd;border-radius:30px;padding:26px 20px;text-align:center;box-shadow:0 25px 80px #8e4d6c33}.hotline-phone{font-size:72px;animation:phoneBuzz .6s ease-in-out infinite}.hotline-panel h2{font-family:'Playfair Display',serif;color:#d84d8e;margin:8px 0}.hotline-panel p{color:#946b7d;line-height:1.65}.hotline-actions{display:flex;justify-content:center;gap:16px;margin-top:22px}.hotline-action{border:0;border-radius:999px;padding:13px 20px;color:#fff;font-weight:800;cursor:pointer}.hotline-answer{background:#5ebc78}.hotline-decline{background:#e47c9f}.hotline-convo{display:none;min-height:140px;margin:18px 0;padding:18px;background:#fff4f9;border-radius:20px;color:#805268;font-family:'Playfair Display',serif;font-size:19px;line-height:1.6}.hotline-convo.show{display:flex;align-items:center;justify-content:center;animation:pop .3s ease}.hotline-end{display:none;margin-top:12px;border:0;border-radius:999px;padding:12px 18px;background:#d95d92;color:white;font-weight:800;cursor:pointer}.hotline-end.show{display:inline-block}.hotline-decline-msg{display:none;margin:18px 0;padding:17px;border-radius:18px;background:#fff4f9;color:#805268;line-height:1.6}.hotline-decline-msg.show{display:block;animation:pop .3s ease}@keyframes phoneBuzz{0%,100%{transform:rotate(0)}20%{transform:rotate(-7deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(4deg)}}
 
+
+/* Day 17: Love ATM */
+.love-atm-section{margin:44px 0}.love-atm-card{max-width:720px;margin:auto;text-align:center;padding:28px 22px;border:1px solid #f2d2e0;border-radius:28px;background:linear-gradient(145deg,#fff,#fff0f7);box-shadow:var(--shadow)}.atm-icon{font-size:58px;filter:drop-shadow(0 8px 12px #e8a6c466);animation:atmFloat 2.2s ease-in-out infinite}.love-atm-card h3{font:600 27px 'Playfair Display',serif;margin:8px 0}.love-atm-card p{color:var(--muted);line-height:1.6}.atm-machine{width:min(390px,100%);margin:20px auto 0;padding:18px;border:5px solid #e7a6c2;border-radius:24px;background:linear-gradient(145deg,#ffdce9,#fff7fb 55%,#f8c9dc);box-shadow:inset 0 0 0 3px #fff9,0 15px 30px #d58aa733}.atm-screen{background:#fffafd;border:2px solid #edbfd2;border-radius:15px;padding:15px 12px;color:#a64d77;box-shadow:inset 0 0 15px #f9dce9}.atm-screen small{letter-spacing:.13em;font-weight:900}.atm-screen strong{display:block;font:700 23px 'Playfair Display',serif;margin:8px 0}.atm-card-chip{display:inline-block;margin:13px 0 5px;padding:8px 12px;border-radius:8px;background:linear-gradient(135deg,#f8d88b,#fff0bd);color:#765b37;font-size:12px;font-weight:900;letter-spacing:.08em}.atm-button{border:0;border-radius:999px;padding:14px 20px;margin:12px 5px 0;background:linear-gradient(135deg,#f56eaa,#d94d91);color:white;font-weight:900;cursor:pointer;box-shadow:0 5px 0 #b9437c}.atm-button:disabled{opacity:.65;cursor:wait}.atm-receipt{display:none;width:min(340px,100%);margin:18px auto 0;padding:20px 18px;background:repeating-linear-gradient(0deg,#fffdf9,#fffdf9 23px,#f8edf1 24px);border:1px dashed #d9a9bc;color:#765166;text-align:left;box-shadow:0 10px 25px #b77b9222;transform-origin:top;white-space:normal}.atm-receipt.show{display:block;animation:receiptPrint .8s cubic-bezier(.2,.8,.2,1)}.atm-receipt h4{text-align:center;font:700 22px 'Playfair Display',serif;color:#d34e8e;margin:0 0 10px}.atm-receipt .atm-dash{border-top:1px dashed #d5a8bb;margin:10px 0}.atm-receipt li{margin:7px 0}.atm-receipt .atm-foot{text-align:center;font-size:13px;line-height:1.5;margin-top:12px}@keyframes atmFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes receiptPrint{0%{opacity:0;transform:translateY(-20px) scaleY(.2)}70%{opacity:1;transform:translateY(3px) scaleY(1.03)}100%{transform:translateY(0) scaleY(1)}}
+
 </style>
 </head>
 <body>
@@ -117,6 +121,20 @@ main{width:min(920px,92vw);margin:auto;padding:28px 0 60px;position:relative;z-i
   <section class="section jackpot-tool-section" id="jackpotMission">
     <div class="section-heading"><h2>🎰 A Secret Jackpot Mission</h2><p>This is a completely separate little mission. You know what to do.</p></div>
     <div class="jackpot-tool-card"><div class="jackpot-tool-icon">🎰</div><h3>One button. One jackpot. One very important message.</h3><p>Ready to test your luck, cutie?</p><button class="jackpot-open-btn" id="openJackpot" type="button">PRESS HERE FOR JACKPOT 💗</button></div>
+  </section>
+
+
+  <section class="section love-atm-section" id="loveATM">
+    <div class="section-heading"><h2>🏧 The Love ATM</h2><p>Your account is always full, cutie. Come withdraw a little happiness.</p></div>
+    <div class="love-atm-card">
+      <div class="atm-icon">🏧</div><h3>WELCOME, BIRTHDAY GIRL 💗</h3><p>Insert your very special card and collect today's unreasonable amount of affection.</p>
+      <div class="atm-machine">
+        <div class="atm-screen"><small>SECURE LOVE BANK</small><strong>ACCOUNT BALANCE: ∞</strong><span>Account holder: The Cutest Girl Alive</span><br><span class="atm-card-chip">♡ CUTIE CARD • PIN 143 ♡</span></div>
+        <button class="atm-button" id="atmWithdraw" type="button">WITHDRAW LOVE 💗</button>
+      </div>
+      <div class="atm-receipt" id="atmReceipt" aria-live="polite"><h4>♡ LOVE BANK ♡</h4><div style="text-align:center;font-size:11px;letter-spacing:.12em">TRANSACTION APPROVED</div><div class="atm-dash"></div><strong id="atmReceiptTitle">YOUR WITHDRAWAL</strong><ul id="atmReceiptItems"></ul><div class="atm-dash"></div><div class="atm-foot" id="atmReceiptFoot">Insufficient balance? Impossible. This account is permanently funded. 💗</div><button class="atm-button" id="atmAgain" type="button">WITHDRAW AGAIN 😂</button>
+      </div>
+    </div>
   </section>
 
   <section class="section hotline-section" id="loveHotline">
@@ -253,6 +271,30 @@ function openHotline(){resetHotline();hotlineOverlay.classList.add('show');hotli
 function declineHotline(){document.getElementById('hotlineActions').style.display='none';document.getElementById('hotlinePhone').textContent='💌';document.getElementById('hotlineTitle').textContent='EXCUSE ME?! 😤';const m=document.getElementById('hotlineDeclineMsg');m.textContent='Wowww, rejected by my own favourite girl. I will recover emotionally in approximately 3 seconds. Anyway... I love you. 💗';m.classList.add('show');document.getElementById('hotlineEnd').classList.add('show');}
 function answerHotline(){document.getElementById('hotlineActions').style.display='none';document.getElementById('hotlinePhone').textContent='💗';document.getElementById('hotlineTitle').textContent='CONNECTED ♡';document.getElementById('hotlineSub').textContent='A very important tiny call';const box=document.getElementById('hotlineConvo');box.classList.add('show');let i=0;const lines=['Hellooo cutiee… 💗','Em call chesano telusa? 👀','Em ledu… just wanted to remind you that someone is thinking about you.','Okay okay, I won’t disturb you anymore…','One last thing… I love youuu. Sare bye, smile cheyyi first. 💗'];box.textContent=lines[0];hotlineTimers.push(setTimeout(()=>{i=1;box.textContent=lines[i];},2400));hotlineTimers.push(setTimeout(()=>{i=2;box.textContent=lines[i];},4900));hotlineTimers.push(setTimeout(()=>{i=3;box.textContent=lines[i];},7600));hotlineTimers.push(setTimeout(()=>{i=4;box.textContent=lines[i];document.getElementById('hotlineEnd').classList.add('show');},9800));}
 document.getElementById('openHotline').addEventListener('click',openHotline);document.getElementById('hotlineAnswer').addEventListener('click',answerHotline);document.getElementById('hotlineDecline').addEventListener('click',declineHotline);document.getElementById('hotlineEnd').addEventListener('click',resetHotline);
+
+
+// Day 17: The Love ATM — each withdrawal prints a playful little receipt
+(()=>{
+ const withdraw=document.getElementById('atmWithdraw');
+ const again=document.getElementById('atmAgain');
+ const receipt=document.getElementById('atmReceipt');
+ const items=document.getElementById('atmReceiptItems');
+ const title=document.getElementById('atmReceiptTitle');
+ const foot=document.getElementById('atmReceiptFoot');
+ if(!withdraw||!again||!receipt||!items)return;
+ const bundles=[
+  {title:'STANDARD AFFECTION PACKAGE',items:['1,000 virtual hugs 🤗','Unlimited compliments 🥹','9,999 forehead kisses 😘','Lifetime VIP treatment 💗'],foot:'No expiry date. No transaction fee. Just an unreasonable amount of love.'},
+  {title:'EXTRA CUDDLY WITHDRAWAL',items:['A pocket-sized hug for emergencies 🫂','A reminder that you are enough 🌷','Unlimited patience on cloudy days ☁️','One million reasons to smile ✨'],foot:'Your happiness account has no daily withdrawal limit.'},
+  {title:'QUEEN TREATMENT PACKAGE',items:['Royal snack privileges 🍓','Priority attention, always 👑','Compliments on demand 💌','A lifetime supply of being adored 💞'],foot:'Thank you for being our favourite customer. Please remain this cute.'},
+  {title:'JUST BECAUSE PACKAGE',items:['One surprise smile 😊','Three extra-tight hugs 🤗','A thousand tiny love notes 💗','Permission to do absolutely nothing today 🛋️'],foot:'You do not need a reason to be loved. Transaction complete.'}
+ ];
+ let last=-1,busy=false;
+ function dispense(){if(busy)return;busy=true;withdraw.disabled=true;again.disabled=true;receipt.classList.remove('show');withdraw.textContent='PROCESSING YOUR LOVE... 💗';
+  const pool=bundles.map((_,i)=>i).filter(i=>i!==last);const pick=pool[Math.floor(Math.random()*pool.length)];last=pick;
+  setTimeout(()=>{const pack=bundles[pick];title.textContent=pack.title;items.innerHTML='';pack.items.forEach(line=>{const li=document.createElement('li');li.textContent=line;items.appendChild(li);});foot.textContent=pack.foot;receipt.classList.add('show');withdraw.textContent='TRANSACTION APPROVED ✓';withdraw.disabled=false;again.disabled=false;busy=false;},1150);
+ }
+ withdraw.addEventListener('click',dispense);again.addEventListener('click',()=>{receipt.classList.remove('show');withdraw.textContent='WITHDRAW LOVE AGAIN 💗';dispense();});
+})();
 
 // Day 14: hidden Easter egg reveal sequence
 const secretBackdrop=document.getElementById('secretBackdrop');
