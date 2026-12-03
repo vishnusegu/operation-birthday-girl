@@ -55,6 +55,10 @@ main{width:min(920px,92vw);margin:auto;padding:28px 0 60px;position:relative;z-i
 /* Day 17: Love ATM */
 .love-atm-section{margin:44px 0}.love-atm-card{max-width:720px;margin:auto;text-align:center;padding:28px 22px;border:1px solid #f2d2e0;border-radius:28px;background:linear-gradient(145deg,#fff,#fff0f7);box-shadow:var(--shadow)}.atm-icon{font-size:58px;filter:drop-shadow(0 8px 12px #e8a6c466);animation:atmFloat 2.2s ease-in-out infinite}.love-atm-card h3{font:600 27px 'Playfair Display',serif;margin:8px 0}.love-atm-card p{color:var(--muted);line-height:1.6}.atm-machine{width:min(390px,100%);margin:20px auto 0;padding:18px;border:5px solid #e7a6c2;border-radius:24px;background:linear-gradient(145deg,#ffdce9,#fff7fb 55%,#f8c9dc);box-shadow:inset 0 0 0 3px #fff9,0 15px 30px #d58aa733}.atm-screen{background:#fffafd;border:2px solid #edbfd2;border-radius:15px;padding:15px 12px;color:#a64d77;box-shadow:inset 0 0 15px #f9dce9}.atm-screen small{letter-spacing:.13em;font-weight:900}.atm-screen strong{display:block;font:700 23px 'Playfair Display',serif;margin:8px 0}.atm-card-chip{display:inline-block;margin:13px 0 5px;padding:8px 12px;border-radius:8px;background:linear-gradient(135deg,#f8d88b,#fff0bd);color:#765b37;font-size:12px;font-weight:900;letter-spacing:.08em}.atm-button{border:0;border-radius:999px;padding:14px 20px;margin:12px 5px 0;background:linear-gradient(135deg,#f56eaa,#d94d91);color:white;font-weight:900;cursor:pointer;box-shadow:0 5px 0 #b9437c}.atm-button:disabled{opacity:.65;cursor:wait}.atm-receipt{display:none;width:min(340px,100%);margin:18px auto 0;padding:20px 18px;background:repeating-linear-gradient(0deg,#fffdf9,#fffdf9 23px,#f8edf1 24px);border:1px dashed #d9a9bc;color:#765166;text-align:left;box-shadow:0 10px 25px #b77b9222;transform-origin:top;white-space:normal}.atm-receipt.show{display:block;animation:receiptPrint .8s cubic-bezier(.2,.8,.2,1)}.atm-receipt h4{text-align:center;font:700 22px 'Playfair Display',serif;color:#d34e8e;margin:0 0 10px}.atm-receipt .atm-dash{border-top:1px dashed #d5a8bb;margin:10px 0}.atm-receipt li{margin:7px 0}.atm-receipt .atm-foot{text-align:center;font-size:13px;line-height:1.5;margin-top:12px}@keyframes atmFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes receiptPrint{0%{opacity:0;transform:translateY(-20px) scaleY(.2)}70%{opacity:1;transform:translateY(3px) scaleY(1.03)}100%{transform:translateY(0) scaleY(1)}}
 
+
+/* Day 19: Catch Your Prize arcade */
+.catch-game-section{margin:44px 0}.catch-game-card{max-width:760px;margin:auto;padding:26px 20px;text-align:center;border:1px solid #f1c9dc;border-radius:28px;background:linear-gradient(145deg,#fff,#fff0f7);box-shadow:var(--shadow)}.catch-game-card h3{font:600 27px 'Playfair Display',serif}.catch-game-card p{color:var(--muted);line-height:1.6}.catch-open{border:0;border-radius:999px;padding:14px 24px;background:linear-gradient(135deg,#fa78b5,#d94d91);color:#fff;font-weight:900;cursor:pointer;box-shadow:0 5px 0 #b9437c}.catch-overlay{position:fixed;inset:0;z-index:13000;display:none;align-items:center;justify-content:center;padding:14px;background:radial-gradient(circle at top,#ffe6f1,#f4c5dc 75%);overflow:auto}.catch-overlay.show{display:flex;animation:secretFade .35s ease}.catch-panel{width:min(720px,100%);padding:22px 16px;background:#fffafd;border:2px solid #f2c3d8;border-radius:28px;box-shadow:0 20px 70px #9b527733;text-align:center;color:#805268}.catch-panel h2{font:700 clamp(25px,5vw,36px) 'Playfair Display',serif;color:#d84d8e;margin:4px}.catch-stats{display:flex;justify-content:center;gap:25px;margin:12px;font-weight:900;color:#bd4e83}.catch-arena{position:relative;width:100%;height:min(52vh,390px);min-height:260px;overflow:hidden;border:3px solid #f1b9d2;border-radius:20px;background:linear-gradient(#fff5fa,#fce0ed);touch-action:pan-y;user-select:none}.catch-heart{position:absolute;top:-45px;font-size:30px;filter:drop-shadow(0 3px 4px #d66b9b55);pointer-events:none}.catch-basket{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:48px;line-height:1;filter:drop-shadow(0 5px 3px #b75b8844);pointer-events:none}.catch-controls{display:flex;justify-content:center;gap:14px;margin:12px}.catch-controls button,.catch-claim,.catch-retry,.catch-close{border:0;border-radius:999px;padding:11px 18px;background:#f7d2e3;color:#9f3f70;font-weight:900;cursor:pointer}.catch-result{display:none;padding:22px 10px}.catch-result.show{display:block;animation:proposalReveal .7s ease}.catch-result h3{font:700 clamp(25px,6vw,40px) 'Playfair Display',serif;color:#d94d91}.catch-prize{font-size:clamp(27px,6vw,44px);font-weight:900;color:#c83d83;margin:12px}.catch-claim{background:linear-gradient(135deg,#f779b5,#d94d91);color:white}.catch-note{font-size:13px;color:#9c7185}@media(max-width:480px){.catch-panel{padding:17px 10px}.catch-arena{height:48vh;min-height:250px}.catch-stats{gap:14px;font-size:14px}}
+
 </style>
 </head>
 <body>
@@ -137,12 +141,42 @@ main{width:min(920px,92vw);margin:auto;padding:28px 0 60px;position:relative;z-i
     </div>
   </section>
 
+
+  <section class="section catch-game-section" id="catchYourPrize">
+    <div class="section-heading"><h2>🕹️ Catch Your Prize!</h2><p>A tiny arcade challenge. Catch 10 hearts to unlock the very special grand prize.</p></div>
+    <div class="catch-game-card"><div style="font-size:48px">🧺 💗</div><h3>Ready, player one?</h3><p>Move your basket left and right. Catch 10 falling hearts before the timer runs out!</p><button class="catch-open" id="catchOpen" type="button">PLAY THE GAME 🎮</button></div>
+  </section>
+
   <section class="section hotline-section" id="loveHotline">
     <div class="section-heading"><h2>📞 Emergency Love Hotline</h2><p>Someone has a very important, absolutely unnecessary call for you.</p></div>
     <div class="hotline-card"><div class="hotline-icon">☎️</div><h3>Something important is calling...</h3><p>It might be someone who just wanted to hear you smile, cutie.</p><button class="hotline-open" id="openHotline" type="button">Answer a tiny call 💗</button></div>
   </section>
   <div class="footer">Made with <strong>♡</strong>, a little mischief, and an unreasonable amount of excitement. <button class="secret-star" id="secretStar" aria-label="A tiny hidden star">✦</button></div>
 </main>
+
+<div class="catch-overlay" id="catchOverlay" aria-hidden="true">
+ <div class="catch-panel">
+  <div id="catchGameView">
+   <h2>💗 CATCH YOUR PRIZE! 💗</h2><p>Move the basket. Catch 10 hearts. Win something special.</p>
+   <div class="catch-stats"><span>HEARTS: <b id="catchScore">0</b>/10</span><span>TIME: <b id="catchTime">30</b>s</span></div>
+   <div class="catch-arena" id="catchArena" aria-label="Game area. Move your basket with arrow keys or by touching the game area."><div class="catch-basket" id="catchBasket">🧺</div></div>
+   <div class="catch-controls"><button type="button" id="catchLeft">⬅ MOVE</button><button type="button" id="catchRight">MOVE ➡</button></div>
+   <p class="catch-note">Desktop: use ← → keys or move your mouse. Mobile: touch and drag, or use the buttons.</p>
+  </div>
+  <div class="catch-result" id="catchWin">
+   <div style="font-size:52px">🏆✨🎉</div><h3>CONGRATULATIONS!</h3><p>You caught every heart and unlocked the grand prize...</p>
+   <div class="catch-prize">THE PRIZE IS... ME! 🥹💗</div>
+   <p>No exchanges. No refunds. Lifetime validity.<br><b>Slightly annoying, permanently yours, and ridiculously in love with you.</b></p>
+   <button class="catch-claim" id="catchClaim" type="button">CLAIM MY PRIZE 💗</button>
+   <p id="catchClaimMsg" hidden style="font:700 21px 'Playfair Display',serif;color:#d94d91">Congratulations cutiee! You've officially unlocked your very own human. Terms: you have to keep me. 😂❤️</p>
+   <br><button class="catch-retry" id="catchRetry" type="button">PLAY AGAIN ↻</button>
+  </div>
+  <div class="catch-result" id="catchLose"><div style="font-size:48px">🥺💗</div><h3>Almost there, cutie!</h3><p>You didn't catch enough hearts this time. Your prize is waiting!</p><button class="catch-retry" id="catchTryAgain" type="button">TRY AGAIN 🎮</button>
+  </div>
+  <button class="catch-close" id="catchClose" type="button" style="margin-top:12px">Back to our website ♡</button>
+ </div>
+</div>
+
 <div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div id="modalEmoji" style="font-size:38px">💌</div><h3 id="modalTitle">A message for you</h3><p id="modalText"></p><button class="btn close" id="closeModal">Close (for now) ♡</button></div></div>
 
 
@@ -317,6 +351,29 @@ document.getElementById('secretStar').addEventListener('click',openSecretEgg);
 secretClose.addEventListener('click',closeSecretEgg);
 secretBackdrop.addEventListener('click',e=>{if(e.target===secretBackdrop&&!secretClose.disabled)closeSecretEgg();});
 
+
+
+// Day 19: Catch Your Prize — standalone arcade mini-game
+(()=>{
+ const $=id=>document.getElementById(id);
+ const overlay=$('catchOverlay'),arena=$('catchArena'),basket=$('catchBasket');
+ if(!overlay||!arena||!basket)return;
+ let score=0,time=30,x=50,hearts=[],spawnTimer=null,clockTimer=null,moveTimer=null,running=false,lastTime=0,raf=0;
+ const symbols=['💗','💖','💕','💘','❤️','💝'];
+ function updateBasket(){basket.style.left=x+'%';}
+ function clearGame(){running=false;clearInterval(spawnTimer);clearInterval(clockTimer);clearInterval(moveTimer);cancelAnimationFrame(raf);spawnTimer=clockTimer=moveTimer=null;hearts.forEach(h=>h.el.remove());hearts=[];}
+ function showView(id){['catchGameView','catchWin','catchLose'].forEach(v=>$(v).style.display=v===id?'block':'none');}
+ function open(){overlay.classList.add('show');overlay.setAttribute('aria-hidden','false');start();}
+ function start(){clearGame();score=0;time=30;x=50;updateBasket();$('catchScore').textContent=score;$('catchTime').textContent=time;$('catchClaimMsg').hidden=true;$('catchClaim').style.display='inline-block';showView('catchGameView');running=true;lastTime=performance.now();spawnTimer=setInterval(spawn,650);clockTimer=setInterval(()=>{if(!running)return;time--; $('catchTime').textContent=time;if(time<=0)finish(false);},1000);raf=requestAnimationFrame(tick);}
+ function spawn(){if(!running)return;const el=document.createElement('span');el.className='catch-heart';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];const left=5+Math.random()*90;el.style.left=left+'%';arena.appendChild(el);hearts.push({el,x:left,y:-12,speed:0.025+Math.random()*0.015});}
+ function tick(now){if(!running)return;const dt=Math.min(40,now-lastTime);lastTime=now;const ar=arena.getBoundingClientRect(),basketRect=basket.getBoundingClientRect();hearts=hearts.filter(h=>{h.y+=h.speed*dt;h.el.style.top=h.y+'%';const hr=h.el.getBoundingClientRect();const caught=hr.bottom>=basketRect.top+5&&hr.left<basketRect.right&&hr.right>basketRect.left&&hr.top<basketRect.bottom;if(caught){h.el.remove();score++;$('catchScore').textContent=score;if(score>=10){finish(true);}return false;}if(h.y>110){h.el.remove();return false;}return true;});if(running)raf=requestAnimationFrame(tick);}
+ function finish(win){clearGame();showView(win?'catchWin':'catchLose');}
+ function move(dir){if(!running)return;x=Math.max(8,Math.min(92,x+dir*8));updateBasket();}
+ function pointer(e){if(!running)return;const r=arena.getBoundingClientRect();x=Math.max(8,Math.min(92,((e.clientX-r.left)/r.width)*100));updateBasket();}
+ $('catchOpen').addEventListener('click',open);$('catchClose').addEventListener('click',()=>{clearGame();overlay.classList.remove('show');overlay.setAttribute('aria-hidden','true');});$('catchRetry').addEventListener('click',start);$('catchTryAgain').addEventListener('click',start);$('catchLeft').addEventListener('click',()=>move(-1));$('catchRight').addEventListener('click',()=>move(1));$('catchClaim').addEventListener('click',()=>{$('catchClaimMsg').hidden=false;$('catchClaim').style.display='none';});
+ arena.addEventListener('pointermove',pointer);arena.addEventListener('pointerdown',pointer);
+ document.addEventListener('keydown',e=>{if(!running)return;if(e.key==='ArrowLeft'){e.preventDefault();move(-1);}if(e.key==='ArrowRight'){e.preventDefault();move(1);}});
+})();
 
 </script>
 
