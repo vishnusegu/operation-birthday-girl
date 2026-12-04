@@ -70,12 +70,31 @@ main{width:min(920px,92vw);margin:auto;padding:28px 0 60px;position:relative;z-i
 .date-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px auto;max-width:620px}.date-option{border:2px solid #f1d2e0;border-radius:18px;background:#fff5fa;padding:13px 10px;color:#87536d;font-weight:800;cursor:pointer;min-height:90px;transition:.2s}.date-option:hover{transform:translateY(-3px);border-color:#df80ad}.date-option.selected{background:#fbd9e9;border-color:#d94d91;box-shadow:0 0 0 3px #f9e6ef}.date-option span{display:block;font-size:28px;margin-bottom:5px}.date-step-label{font-size:12px;letter-spacing:.14em;color:#bd6b91;font-weight:900}.date-ticket{max-width:500px;margin:20px auto;padding:22px 18px;border:2px dashed #d88cac;border-radius:18px;background:repeating-linear-gradient(0deg,#fffdf9,#fffdf9 25px,#f9eef2 26px);text-align:left;box-shadow:0 12px 28px #b77b9222}.date-ticket h3{text-align:center;color:#ce4385}.date-ticket p{margin:9px 0;color:#79546a}.date-ticket .ticket-foot{text-align:center;border-top:1px dashed #d5a8bb;padding-top:12px;margin-top:14px;font-weight:800;color:#c44783}
 @media(max-width:480px){.date-panel{padding:18px 11px}.date-options{gap:8px}.date-option{font-size:14px;padding:11px 7px;min-height:84px}}
 
+
+/* Excited little meet-today banner */
+.meet-today{max-width:590px;margin:12px auto 0;padding:17px 14px 13px;text-align:center;background:linear-gradient(135deg,#fff,#fff0f6);border:1px solid #f5cddd;border-radius:25px;box-shadow:0 12px 30px #d98eaa20;overflow:hidden}
+.meet-bubble{display:inline-block;padding:11px 17px;border-radius:999px;background:#ffe0ec;color:#c44783;font-weight:900;font-size:clamp(15px,3.5vw,19px);letter-spacing:.025em;box-shadow:0 4px 0 #f4c0d4;animation:meetPulse 1.2s ease-in-out infinite alternate}
+.dancing-kid{height:76px;display:flex;align-items:center;justify-content:center;gap:3px;margin:5px auto 0}
+.kid-face{font-size:49px;display:inline-block;transform-origin:50% 85%;animation:kidDance .48s ease-in-out infinite alternate}
+.kid-arm{font-size:26px;display:inline-block;animation:armDance .38s ease-in-out infinite alternate}
+.kid-arm.left{transform:rotate(-18deg);animation-delay:.08s}.kid-arm.right{transform:rotate(18deg);animation-delay:.2s}
+.meet-today p{margin:0;color:#987080;font-size:13px;line-height:1.5}
+@keyframes kidDance{0%{transform:rotate(-13deg) translateY(1px)}100%{transform:rotate(13deg) translateY(-7px)}}
+@keyframes armDance{0%{transform:rotate(-24deg) translateY(2px)}100%{transform:rotate(24deg) translateY(-5px)}}
+@keyframes meetPulse{from{transform:scale(1)}to{transform:scale(1.035)}}
+@media(prefers-reduced-motion:reduce){.kid-face,.kid-arm,.meet-bubble{animation:none}}
+
 </style>
 </head>
 <body>
 <div class="heart">♡</div><div class="heart">✦</div><div class="heart">♡</div><div class="heart">✧</div>
 <main>
   <div class="topline">a tiny website • a very big secret</div>
+  <section class="meet-today" aria-label="Excited message">
+    <div class="meet-bubble">WE'RE GONNA MEET TODAY!! 🥳💗</div>
+    <div class="dancing-kid" aria-hidden="true"><span class="kid-arm left">🙌</span><span class="kid-face">🧒🏻</span><span class="kid-arm right">🙌</span></div>
+    <p>Somebody is doing a very happy dance because they get to see you today!!</p>
+  </section>
   <section class="hero">
     <div class="eyebrow">🎀 Operation: Birthday Girl 🎀</div>
     <h1>Someone's special day<br>is getting <span>closer.</span></h1>
@@ -395,8 +414,8 @@ secretBackdrop.addEventListener('click',e=>{if(e.target===secretBackdrop&&!secre
 
 
 
-// Day 21: Operation Bengaluru Date Escape — standalone date-builder mini-game
-(()=>{
+// Day 21: Operation Bengaluru Date Escape — initialise after the overlay markup is parsed
+document.addEventListener('DOMContentLoaded',()=>{
  const $=id=>document.getElementById(id);
  const overlay=$('dateEscapeOverlay'); if(!overlay)return;
  const rounds=[
@@ -410,7 +429,7 @@ secretBackdrop.addEventListener('click',e=>{if(e.target===secretBackdrop&&!secre
  function open(){round=0;picks.length=0;render();overlay.classList.add('show');overlay.setAttribute('aria-hidden','false');}
  function ticket(){const r=rounds.map((x,i)=>x.items[picks[i]]);$('dateStepLabel').textContent='MISSION COMPLETE';$('dateQuestion').textContent='Your Bengaluru date is ready! 💗';$('datePrompt').textContent='Madam, please review the very official plan you just created.';$('dateProgressBar').style.width='100%';$('dateOptions').hidden=true;$('dateNext').hidden=true;$('dateTicketResult').hidden=false;$('dateTicketResult').innerHTML=`<div class="date-ticket"><h3>🎟️ BENGALURU DATE PASS 💌</h3><div style="text-align:center;font-size:25px;font-weight:900;color:#c83d83">ADMIT TWO ❤️</div><p><b>📍 Destination:</b> ${r[0][1]} — ${r[0][2]}</p><p><b>🎡 Activity:</b> ${r[1][1]} — ${r[1][2]}</p><p><b>🍽️ Food:</b> ${r[2][1]} — ${r[2][2]}</p><p><b>🌙 Ending:</b> ${r[3][1]} — ${r[3][2]}</p><div class="ticket-foot">DATE VALIDITY: FOREVER<br>Madam, when are we going? 👀<br><small>Your favourite human is included. No extra charges. 😂💗</small></div><div style="text-align:center;font-size:11px;letter-spacing:.12em;margin-top:12px">TICKET NO. BLR-${String(Math.floor(1000+Math.random()*9000))}</div></div>`;$('dateAnother').hidden=false;}
  $('dateEscapeOpen').addEventListener('click',open);$('dateEscapeClose').addEventListener('click',()=>{overlay.classList.remove('show');overlay.setAttribute('aria-hidden','true');});$('dateNext').addEventListener('click',()=>{if(chosen<0)return;picks[round]=chosen;if(round<3){round++;render();}else ticket();});$('dateAnother').addEventListener('click',()=>{round=0;picks.length=0;render();});overlay.addEventListener('click',e=>{if(e.target===overlay){overlay.classList.remove('show');overlay.setAttribute('aria-hidden','true');}});
-})();
+});
 
 </script>
 
