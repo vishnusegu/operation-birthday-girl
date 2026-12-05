@@ -95,6 +95,11 @@ main{width:min(920px,92vw);margin:auto;padding:28px 0 60px;position:relative;z-i
 .decode-choices{display:grid;grid-template-columns:1fr;gap:10px;max-width:520px;margin:18px auto}.decode-choice{padding:14px;border:1.5px solid #f0c5d9;border-radius:16px;background:#fff;color:#86566d;font-weight:750;text-align:left;cursor:pointer}.decode-choice:hover,.decode-choice.selected{background:#ffe7f1;border-color:#df75a4}.decode-choice:focus-visible,.decode-start:focus-visible,.decode-next:focus-visible{outline:3px solid #b84b80;outline-offset:3px}.decode-feedback{min-height:25px;color:#b84b80;font-weight:800}.decode-letter{margin:18px auto;padding:22px;border:1px dashed #df8eb1;border-radius:20px;background:#fff2f8;line-height:1.8;max-width:520px}.decode-letter strong{color:#c83d83}.decode-hidden{display:none!important}
 @media(min-width:600px){.decode-choices{grid-template-columns:1fr 1fr}}
 
+
+/* Day 22 bonus: Girlfriend Complaint Department */
+.complaint-section{max-width:900px;margin:34px auto;padding:0 14px}.complaint-card{position:relative;overflow:hidden;text-align:center;padding:25px 18px;border:2px dashed #e9a9c5;border-radius:25px;background:linear-gradient(145deg,#fffafd,#fff0f6);box-shadow:0 12px 35px #a94e7620}.complaint-card:before{content:'OFFICIAL • VERY SERIOUS • TOTALLY LEGIT';display:block;font-size:10px;letter-spacing:.18em;color:#c17b9b;font-weight:900;margin-bottom:12px}.complaint-card h2{font:700 clamp(25px,5vw,34px) 'Playfair Display',serif;color:#c64d86;margin:5px}.complaint-card p{color:#946d80;line-height:1.55}.complaint-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin:18px 0}.complaint-option{border:1px solid #efc4d7;border-radius:15px;background:#fff;color:#8e5570;padding:12px;text-align:left;font-weight:700;cursor:pointer;transition:.18s}.complaint-option.selected{background:#ffe0ed;border:2px solid #db6b9e;transform:translateY(-2px);box-shadow:0 5px 12px #d76a9922}.complaint-submit,.complaint-action{border:0;border-radius:999px;padding:12px 19px;background:linear-gradient(135deg,#f77db4,#d94d91);color:#fff;font-weight:900;cursor:pointer;margin:5px}.complaint-submit:disabled{opacity:.45;cursor:not-allowed}.complaint-result{display:none;margin:18px auto 0;max-width:650px;padding:18px;border:2px solid #e9a7c4;border-radius:18px;background:#fff;animation:secretFade .35s ease}.complaint-result.show{display:block}.complaint-stamp{display:inline-block;border:3px solid #d84f7d;color:#d84f7d;font-weight:1000;letter-spacing:.12em;padding:7px 14px;transform:rotate(-7deg);border-radius:8px;margin:8px}.complaint-ticket{font:700 12px monospace;color:#a77a8f;letter-spacing:.08em}.complaint-result h3{color:#c64d86;font:700 24px 'Playfair Display',serif}.complaint-result p{color:#79576a}.complaint-hidden{display:none!important}
+@media(max-width:480px){.complaint-card{padding:21px 13px}.complaint-options{grid-template-columns:1fr}.complaint-option{text-align:center}}
+
 </style>
 </head>
 <body>
@@ -497,6 +502,50 @@ document.addEventListener('DOMContentLoaded',()=>{
   <button class="decode-close" id="decodeClose" type="button">BACK TO OUR WEBSITE ♡</button>
  </div>
 </div>
+
+
+<section class="section complaint-section" id="girlfriendComplaintDepartment">
+ <div class="complaint-card">
+  <div style="font-size:42px" aria-hidden="true">🏢 📋 💗</div>
+  <h2>🤡 Girlfriend Complaint Department</h2>
+  <p>Welcome to the official department for reporting your boyfriend's suspicious behaviour. Every complaint is taken VERY seriously. (Mostly.)</p>
+  <p><strong>What would you like to report today, Madam?</strong></p>
+  <div class="complaint-options" id="complaintOptions">
+   <button type="button" class="complaint-option" data-complaint="Boyfriend replies late">📱 Boyfriend replies late</button>
+   <button type="button" class="complaint-option" data-complaint="Boyfriend is irritating but cute">🙄 Boyfriend is irritating but cute</button>
+   <button type="button" class="complaint-option" data-complaint="Not enough attention received">🥺 Not enough attention received</button>
+   <button type="button" class="complaint-option" data-complaint="Boyfriend steals all my food">🍟 Boyfriend steals all my food</button>
+   <button type="button" class="complaint-option" data-complaint="He keeps disturbing me">😤 He keeps disturbing me</button>
+   <button type="button" class="complaint-option" data-complaint="Too much love. Cannot handle.">💗 Too much love. Cannot handle.</button>
+  </div>
+  <button class="complaint-submit" id="complaintSubmit" type="button" disabled>SUBMIT COMPLAINT 📮</button>
+  <div class="complaint-result" id="complaintResult" aria-live="polite">
+   <div class="complaint-ticket" id="complaintTicket"></div>
+   <div class="complaint-stamp">COMPLAINT APPROVED</div>
+   <h3>📢 Official Investigation Report</h3>
+   <p id="complaintSummary"></p>
+   <p><strong>Verdict:</strong> After a detailed investigation, the boyfriend is hereby found GUILTY of all charges. The department regrets that he is also ridiculously fond of you.</p>
+   <p><strong>Sentence:</strong> Lifetime subscription to annoying you, making you laugh and loving you. No cancellation allowed. 😂</p>
+   <button class="complaint-action" id="complaintEscalate" type="button">ESCALATE TO BOYFRIEND 🚨</button>
+   <button class="complaint-action" id="complaintCompensation" type="button">I WANT COMPENSATION 🎁</button>
+   <p id="complaintExtra" class="complaint-hidden"></p>
+   <button class="complaint-action" id="complaintAgain" type="button">FILE ANOTHER COMPLAINT ↻</button>
+  </div>
+ </div>
+</section>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const options=[...document.querySelectorAll('#complaintOptions .complaint-option')];
+ const submit=document.getElementById('complaintSubmit'),result=document.getElementById('complaintResult');
+ if(!submit||!result)return;
+ let selected='';
+ options.forEach(btn=>btn.addEventListener('click',()=>{selected=btn.dataset.complaint;options.forEach(x=>x.classList.toggle('selected',x===btn));submit.disabled=false;}));
+ submit.addEventListener('click',()=>{if(!selected)return;const ticket='BFA-'+Math.floor(1000+Math.random()*9000);document.getElementById('complaintTicket').textContent='CASE ID: '+ticket+' • DEPARTMENT OF BOYFRIEND AFFAIRS';document.getElementById('complaintSummary').textContent='Your complaint has been received: “'+selected+'”. Our highly qualified team (one very guilty boyfriend) has reviewed the evidence.';result.classList.add('show');submit.textContent='COMPLAINT FILED ✓';submit.disabled=true;result.scrollIntoView({behavior:'smooth',block:'center'});});
+ document.getElementById('complaintEscalate').addEventListener('click',()=>{const p=document.getElementById('complaintExtra');p.textContent='🚨 ESCALATION SUCCESSFUL: The boyfriend has been notified. His official response: “I plead guilty, but can I still get a hug?”';p.classList.remove('complaint-hidden');});
+ document.getElementById('complaintCompensation').addEventListener('click',()=>{const p=document.getElementById('complaintExtra');p.textContent='🎟️ COMPENSATION APPROVED: 1 virtual hug, unlimited attention, your favourite snack (subject to boyfriend not eating it first), and 100 kisses. Redeem anytime. 💗';p.classList.remove('complaint-hidden');});
+ document.getElementById('complaintAgain').addEventListener('click',()=>{selected='';options.forEach(x=>x.classList.remove('selected'));submit.disabled=true;submit.textContent='SUBMIT COMPLAINT 📮';result.classList.remove('show');document.getElementById('complaintExtra').classList.add('complaint-hidden');});
+});
+</script>
 
 </body>
 </html>
