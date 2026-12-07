@@ -100,22 +100,12 @@ main{width:min(920px,92vw);margin:auto;padding:28px 0 60px;position:relative;z-i
 .complaint-section{max-width:900px;margin:34px auto;padding:0 14px}.complaint-card{position:relative;overflow:hidden;text-align:center;padding:25px 18px;border:2px dashed #e9a9c5;border-radius:25px;background:linear-gradient(145deg,#fffafd,#fff0f6);box-shadow:0 12px 35px #a94e7620}.complaint-card:before{content:'OFFICIAL • VERY SERIOUS • TOTALLY LEGIT';display:block;font-size:10px;letter-spacing:.18em;color:#c17b9b;font-weight:900;margin-bottom:12px}.complaint-card h2{font:700 clamp(25px,5vw,34px) 'Playfair Display',serif;color:#c64d86;margin:5px}.complaint-card p{color:#946d80;line-height:1.55}.complaint-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin:18px 0}.complaint-option{border:1px solid #efc4d7;border-radius:15px;background:#fff;color:#8e5570;padding:12px;text-align:left;font-weight:700;cursor:pointer;transition:.18s}.complaint-option.selected{background:#ffe0ed;border:2px solid #db6b9e;transform:translateY(-2px);box-shadow:0 5px 12px #d76a9922}.complaint-submit,.complaint-action{border:0;border-radius:999px;padding:12px 19px;background:linear-gradient(135deg,#f77db4,#d94d91);color:#fff;font-weight:900;cursor:pointer;margin:5px}.complaint-submit:disabled{opacity:.45;cursor:not-allowed}.complaint-result{display:none;margin:18px auto 0;max-width:650px;padding:18px;border:2px solid #e9a7c4;border-radius:18px;background:#fff;animation:secretFade .35s ease}.complaint-result.show{display:block}.complaint-stamp{display:inline-block;border:3px solid #d84f7d;color:#d84f7d;font-weight:1000;letter-spacing:.12em;padding:7px 14px;transform:rotate(-7deg);border-radius:8px;margin:8px}.complaint-ticket{font:700 12px monospace;color:#a77a8f;letter-spacing:.08em}.complaint-result h3{color:#c64d86;font:700 24px 'Playfair Display',serif}.complaint-result p{color:#79576a}.complaint-hidden{display:none!important}
 @media(max-width:480px){.complaint-card{padding:21px 13px}.complaint-options{grid-template-columns:1fr}.complaint-option{text-align:center}}
 
-
-/* Day 23 — tiny mischief corner */
-.mischief-section{margin:28px 0;padding:clamp(22px,4vw,34px);border:1px solid #f1d7e1;border-radius:26px;background:linear-gradient(145deg,#fff7fa,#fffdf9);box-shadow:0 14px 38px rgba(179,112,141,.10);text-align:center;position:relative;overflow:hidden}
-.mischief-kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#c76d91}
-.mischief-section h2{font-family:'Playfair Display',serif;font-size:clamp(25px,4vw,34px);margin:9px 0;color:#704457}
-.mischief-copy{max-width:520px;margin:0 auto 18px;color:#8e6d7b;line-height:1.65}
-.mischief-btn{border:0;border-radius:999px;padding:14px 23px;background:linear-gradient(135deg,#d9799d,#bd5c82);color:#fff;font-weight:800;letter-spacing:.02em;box-shadow:0 9px 20px rgba(189,92,130,.22);cursor:pointer;transition:transform .18s,filter .18s}
-.mischief-btn:hover{transform:translateY(-2px) rotate(-1deg);filter:saturate(1.1)}
-.mischief-btn:focus-visible{outline:3px solid #e7a8bf;outline-offset:4px}
-.mischief-reply{display:none;max-width:560px;margin:20px auto 0;padding:18px;border-radius:18px;background:#fff;border:1px dashed #e8b7c9;color:#765064;line-height:1.7;animation:mischiefPop .35s ease both}
-.mischief-reply.show{display:block}
-.mischief-count{font-size:12px;color:#b17c91;margin-top:12px}
-@keyframes mischiefPop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(max-width:600px){.mischief-section{border-radius:20px;margin:22px 0;padding:22px 16px}.mischief-btn{width:100%;max-width:330px}}
-
 </style>
+
+/* Day 23: Boyfriend Courtroom */
+.court-card{max-width:850px;margin:28px auto;padding:26px 20px;text-align:center;border:1px solid #efc2d8;border-radius:28px;background:linear-gradient(145deg,#fffafd,#fff0f7);box-shadow:var(--shadow)}
+.court-card h2{font:700 clamp(25px,5vw,34px) 'Playfair Display',serif;color:#bd4e83}.court-card p{color:var(--muted);line-height:1.65}.court-open,.court-btn{border:0;border-radius:999px;padding:12px 20px;margin:7px;background:linear-gradient(135deg,#fa78b5,#d94d91);color:#fff;font-weight:900;cursor:pointer;box-shadow:0 5px 14px #d94d9130}.court-overlay{position:fixed;inset:0;z-index:14500;display:none;align-items:center;justify-content:center;padding:14px;background:radial-gradient(circle at top,#fff0f7,#eac0d5 80%);overflow:auto}.court-overlay.show{display:flex;animation:secretFade .3s ease}.court-panel{width:min(760px,100%);max-height:94vh;overflow:auto;padding:24px 18px;background:#fffafd;border:2px solid #efc3d9;border-radius:27px;box-shadow:0 20px 70px #9b527744;text-align:center;color:#805268}.court-panel h2{font:700 clamp(25px,5vw,36px) 'Playfair Display',serif;color:#c34e86}.court-panel h3{color:#b84b80}.court-charge{margin:8px auto;padding:12px;border:1px solid #f1cadd;border-radius:15px;background:#fff2f8;max-width:520px;font-weight:700}.court-stage{padding:14px;margin:14px 0;border-radius:20px;background:#fff2f8}.court-choice{display:block;width:100%;max-width:550px;margin:9px auto;padding:13px;border:1px solid #edc4d7;border-radius:15px;background:white;color:#89516b;font-weight:750;cursor:pointer}.court-choice.selected{background:#fbd9e9;border:2px solid #d94d91}.court-verdict{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.court-certificate{margin:18px auto;padding:22px 15px;max-width:550px;border:5px double #d879a5;border-radius:15px;background:linear-gradient(135deg,#fff,#fff0f7)}.court-certificate .seal{font-size:45px}.court-hidden{display:none!important}.court-close{border:0;background:transparent;color:#a66b85;text-decoration:underline;padding:12px;cursor:pointer}@media(prefers-reduced-motion:reduce){.court-overlay.show{animation:none}}
+
 </head>
 <body>
 <div class="heart">♡</div><div class="heart">✦</div><div class="heart">♡</div><div class="heart">✧</div>
@@ -226,16 +216,6 @@ main{width:min(920px,92vw);margin:auto;padding:28px 0 60px;position:relative;z-i
     <div class="hotline-card"><div class="hotline-icon">☎️</div><h3>Something important is calling...</h3><p>It might be someone who just wanted to hear you smile, cutie.</p><button class="hotline-open" id="openHotline" type="button">Answer a tiny call 💗</button></div>
   </section>
   <div class="footer">Made with <strong>♡</strong>, a little mischief, and an unreasonable amount of excitement. <button class="secret-star" id="secretStar" aria-label="A tiny hidden star">✦</button></div>
-
-<section class="mischief-section" id="boyfriendMischief" aria-labelledby="mischiefTitle">
- <div class="mischief-kicker">a tiny boyfriend trap · day 23</div>
- <h2 id="mischiefTitle">Whatever you do… don't press this. 🙃</h2>
- <p class="mischief-copy">Seriously. It's probably nothing. Definitely not a suspiciously cute button placed here by your boyfriend.</p>
- <button class="mischief-btn" id="mischiefButton" type="button">I PROMISE I WON'T CLICK 👀</button>
- <div class="mischief-count" id="mischiefCount" aria-live="polite">Suspicion level: 0%</div>
- <div class="mischief-reply" id="mischiefReply" role="status" aria-live="polite"></div>
-</section>
-
 </main>
 
 <div class="catch-overlay" id="catchOverlay" aria-hidden="true">
@@ -573,31 +553,33 @@ document.addEventListener('DOMContentLoaded',()=>{
 </script>
 
 
+<section class="section" id="boyfriendCourtroom">
+ <div class="section-heading"><h2>⚖️ The Boyfriend Courtroom</h2><p>Madam, your complaints have reached the highest court. Justice shall be served... dramatically.</p></div>
+ <div class="court-card"><div style="font-size:48px">👩‍⚖️ 🔨 💗</div><h2>THE PEOPLE vs. THE BOYFRIEND</h2><p>One accused boyfriend. Several suspicious offences. One very powerful judge (you).</p><button class="court-open" id="courtOpen" type="button">CALL THE COURT TO ORDER ⚖️</button></div>
+</section>
+<div class="court-overlay" id="courtOverlay" aria-hidden="true">
+ <div class="court-panel" role="dialog" aria-modal="true" aria-labelledby="courtTitle">
+  <div style="font-size:42px">⚖️ 🔨 👑</div><div id="courtStageLabel" style="font-size:11px;letter-spacing:.16em;font-weight:900;color:#c45b8d">HEARING 1 OF 3</div>
+  <h2 id="courtTitle">Court is now in session!</h2><p id="courtPrompt">All rise! The Honourable Birthday Girl is presiding.</p>
+  <div id="courtContent" class="court-stage">
+   <h3>📜 The charges against the boyfriend</h3>
+   <div class="court-charge">📱 Count 1: Replying late and blaming “busy”</div><div class="court-charge">🍟 Count 2: Stealing food without permission</div><div class="court-charge">🙄 Count 3: Excessive teasing and being irritatingly cute</div><div class="court-charge">💗 Count 4: Loving the judge an unreasonable amount</div>
+  </div>
+  <div id="courtActions"><button class="court-btn" id="courtContinue" type="button">HEAR THE DEFENCE 👨‍💼</button></div>
+  <button class="court-close" id="courtClose" type="button">Adjourn and return to website ♡</button>
+ </div>
+</div>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
- const btn=document.getElementById('mischiefButton');
- const reply=document.getElementById('mischiefReply');
- const count=document.getElementById('mischiefCount');
- if(!btn||!reply||!count)return;
- const stages=[
-  {label:'OKAY FINE, ONE CLICK 😇',count:'Suspicion level: 25%',message:'Aha. You clicked it. I knew curiosity would win. But this is your first warning. 😌'},
-  {label:'JUST ONE MORE? 🥺',count:'Suspicion level: 60%',message:'SECOND CLICK?! This is a serious case of button-related mischief. The boyfriend is taking notes… 😂'},
-  {label:'REVEAL THE SECRET 💗',count:'Suspicion level: 100%',message:'GOTCHA! There was no secret prize… except this: you are my favourite notification, my best plot twist, and the person I would choose in every silly little lifetime. Now come collect your real-life hug. ❤️'}
- ];
- let step=0;
- btn.addEventListener('click',()=>{
-  const item=stages[Math.min(step,stages.length-1)];
-  reply.textContent=item.message;
-  reply.classList.add('show');
-  count.textContent=item.count;
-  btn.textContent=item.label;
-  step++;
-  if(step>=stages.length){
-   btn.disabled=true;
-   btn.textContent='TRAP COMPLETE · HUG REQUIRED ❤️';
-   btn.style.opacity='.78';
-  }
- });
+ const $=id=>document.getElementById(id);const overlay=$('courtOverlay');if(!overlay)return;
+ const content=$('courtContent'),actions=$('courtActions');let stage=0,excuse='';
+ const show=()=>{overlay.classList.add('show');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';};
+ const hide=()=>{overlay.classList.remove('show');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';};
+ function renderDefence(){stage=1;$('courtStageLabel').textContent='HEARING 2 OF 3';$('courtTitle').textContent='The boyfriend wishes to speak!';$('courtPrompt').textContent='Your Honour, the accused has prepared some extremely weak explanations.';content.innerHTML='<h3>🎤 Choose his ridiculous defence</h3><button class="court-choice" data-excuse="My phone was testing my patience, Your Honour. I was testing yours.">📱 “My phone was testing my patience, Your Honour.”</button><button class="court-choice" data-excuse="The food looked lonely. I was only helping.">🍟 “The food looked lonely. I was only helping.”</button><button class="court-choice" data-excuse="I tease her because making her smile is my full-time job.">🙄 “I tease her because making her smile is my full-time job.”</button>';actions.innerHTML='<button class="court-btn" id="courtVerdictGo" disabled>DELIVER THE VERDICT ⚖️</button>';content.querySelectorAll('[data-excuse]').forEach(b=>b.addEventListener('click',()=>{excuse=b.dataset.excuse;content.querySelectorAll('[data-excuse]').forEach(x=>x.classList.toggle('selected',x===b));$('courtVerdictGo').disabled=false;}));$('courtVerdictGo').addEventListener('click',renderVerdict);}
+ function renderVerdict(){stage=2;$('courtStageLabel').textContent='FINAL HEARING • VERDICT';$('courtTitle').textContent='The court awaits your decision!';$('courtPrompt').textContent='The defence has been heard. (It was not very convincing.)';content.innerHTML='<h3>👩‍⚖️ Chief Justice, choose wisely</h3><p><strong>Defence presented:</strong> '+excuse+'</p><div class="court-verdict"><button class="court-btn" id="courtGuilty">GUILTY 😂</button><button class="court-btn" id="courtInnocent">NOT GUILTY 😇</button></div>';actions.innerHTML='';$('courtGuilty').addEventListener('click',()=>renderCertificate(true));$('courtInnocent').addEventListener('click',()=>renderCertificate(false));}
+ function renderCertificate(guilty){stage=3;$('courtStageLabel').textContent='CASE CLOSED • OFFICIAL RECORD';$('courtTitle').textContent=guilty?'JUSTICE HAS BEEN SERVED!':'A SHOCKING TURN OF EVENTS!';$('courtPrompt').textContent=guilty?'The accused has been found guilty on all counts.':'The judge has dismissed all charges because the accused is too cute. The judge is now under investigation. 😂';content.innerHTML='<div class="court-certificate"><div class="seal">'+(guilty?'🔨':'👑')+'</div><div style="letter-spacing:.14em;font-size:11px;font-weight:900">OFFICIAL BOYFRIEND COURT</div><h2 style="margin:8px 0">CONVICTION CERTIFICATE</h2><p>This certifies that <strong>THE BOYFRIEND</strong> is hereby '+(guilty?'GUILTY':'TOO CUTE TO PROSECUTE')+' of being hopelessly fond of the Birthday Girl.</p><h3>Sentence</h3><p>Lifetime supply of hugs • Unlimited attention duty • Mandatory daily compliments • No right to appeal 😂</p><div style="font-size:12px">Signed: The Honourable Chief Justice (YOU) 💗</div></div><p>Official court note: '+(guilty?'The accused pleads guilty, but requests one hug as bail.':'The court itself has been distracted by cuteness. Case postponed indefinitely.')+'</p>';actions.innerHTML='<button class="court-btn" id="courtReplay">REOPEN THE CASE ↻</button>'; $('courtReplay').addEventListener('click',reset);}
+ function reset(){stage=0;excuse='';$('courtStageLabel').textContent='HEARING 1 OF 3';$('courtTitle').textContent='Court is now in session!';$('courtPrompt').textContent='All rise! The Honourable Birthday Girl is presiding.';content.innerHTML='<h3>📜 The charges against the boyfriend</h3><div class="court-charge">📱 Count 1: Replying late and blaming “busy”</div><div class="court-charge">🍟 Count 2: Stealing food without permission</div><div class="court-charge">🙄 Count 3: Excessive teasing and being irritatingly cute</div><div class="court-charge">💗 Count 4: Loving the judge an unreasonable amount</div>';actions.innerHTML='<button class="court-btn" id="courtContinue">HEAR THE DEFENCE 👨‍💼</button>';$('courtContinue').addEventListener('click',renderDefence);}
+ $('courtOpen').addEventListener('click',()=>{show();reset();});$('courtClose').addEventListener('click',hide);overlay.addEventListener('click',e=>{if(e.target===overlay)hide();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('show'))hide();});
 });
 </script>
 
