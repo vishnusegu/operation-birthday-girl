@@ -582,5 +582,120 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 </script>
 
+
+<style id="loveBouquetDay25Styles">
+#loveBouquetDay25{--bouquet-ink:#653d58;--bouquet-pink:#f8dce8;--bouquet-rose:#d96e91;position:relative;isolation:isolate;max-width:900px;margin:42px auto;padding:clamp(22px,4vw,38px);border:1px solid #f0d7e3;border-radius:28px;background:linear-gradient(145deg,#fff9fc,#fff1f6 55%,#f8f3ff);color:var(--bouquet-ink);box-shadow:0 16px 45px rgba(132,76,111,.10);font-family:inherit;overflow:hidden}
+#loveBouquetDay25 *{box-sizing:border-box}
+#loveBouquetDay25 .lb-kicker{font-size:11px;letter-spacing:.18em;font-weight:900;color:#b36b8c;text-transform:uppercase}
+#loveBouquetDay25 h2{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:10px 0;color:#75445f}
+#loveBouquetDay25 .lb-intro{line-height:1.65;color:#87677a;max-width:620px}
+#loveBouquetDay25 .lb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:11px;margin:14px 0 23px}
+#loveBouquetDay25 .lb-choice{border:1px solid #efd5e1;background:#fff;border-radius:16px;padding:13px 10px;color:#70465e;cursor:pointer;text-align:center;font:inherit;transition:.18s ease;min-height:74px}
+#loveBouquetDay25 .lb-choice:hover{transform:translateY(-2px);border-color:#d98aaa}
+#loveBouquetDay25 .lb-choice[aria-pressed="true"]{border:2px solid #cf7196;background:#fff0f6;box-shadow:0 5px 15px #d98aaa25}
+#loveBouquetDay25 .lb-choice span{display:block;font-size:25px;margin-bottom:5px}
+#loveBouquetDay25 .lb-label{font-weight:850;font-size:13px;margin:20px 0 8px}
+#loveBouquetDay25 .lb-wraps{display:flex;flex-wrap:wrap;gap:9px}
+#loveBouquetDay25 .lb-wrap{width:42px;height:42px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #e4cbd8;cursor:pointer}
+#loveBouquetDay25 .lb-wrap[aria-pressed="true"]{box-shadow:0 0 0 3px #bd6e91}
+#loveBouquetDay25 .lb-select{width:100%;max-width:100%;border:1px solid #e8cbd9;border-radius:13px;padding:12px;background:white;color:#70465e;font:inherit}
+#loveBouquetDay25 .lb-create{display:block;width:100%;margin-top:22px;border:0;border-radius:999px;padding:15px 20px;background:linear-gradient(100deg,#d7789c,#a879b5);color:white;font-weight:900;letter-spacing:.06em;cursor:pointer;font:inherit}
+#loveBouquetDay25 .lb-result{display:none;margin-top:24px;padding:22px 16px;border-radius:22px;background:#fff;text-align:center;border:1px dashed #dba4bd}
+#loveBouquetDay25 .lb-result.show{display:block;animation:lbRise .55s ease both}
+#loveBouquetDay25 .lb-art{font-size:clamp(42px,8vw,70px);line-height:1.35;letter-spacing:5px;filter:drop-shadow(0 5px 5px #d98aaa25)}
+#loveBouquetDay25 .lb-note{font-family:Georgia,serif;font-size:clamp(17px,3vw,21px);line-height:1.55;color:#80516b;margin:13px auto;max-width:580px}
+#loveBouquetDay25 .lb-small{font-size:12px;color:#a17d91}
+#loveBouquetDay25 .lb-confetti{font-size:23px;letter-spacing:7px}
+@keyframes lbRise{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:520px){#loveBouquetDay25{margin:28px 10px;padding:21px 16px}#loveBouquetDay25 .lb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="loveBouquetDay25" aria-labelledby="loveBouquetTitle">
+  <div class="lb-kicker">Day 25 • A little flower shop, just for you</div>
+  <h2 id="loveBouquetTitle">Build Your Own Love Bouquet 💐</h2>
+  <p class="lb-intro">Pick the flowers, choose the wrapping, tie it with a message, and add a little note from your permanently booked florist. No payment needed. Your smile is the only currency here. 🤍</p>
+
+  <div class="lb-label">1. Choose your flowers</div>
+  <div class="lb-grid" id="lbFlowers">
+    <button class="lb-choice" type="button" data-flower="🌹" aria-pressed="true"><span>🌹</span>Classic roses</button>
+    <button class="lb-choice" type="button" data-flower="🌷" aria-pressed="false"><span>🌷</span>Pretty tulips</button>
+    <button class="lb-choice" type="button" data-flower="🌻" aria-pressed="false"><span>🌻</span>Sunny sunflowers</button>
+    <button class="lb-choice" type="button" data-flower="🌼" aria-pressed="false"><span>🌼</span>Happy daisies</button>
+    <button class="lb-choice" type="button" data-flower="🌸" aria-pressed="false"><span>🌸</span>Cherry blossoms</button>
+    <button class="lb-choice" type="button" data-flower="💐" aria-pressed="false"><span>💐</span>Florist's mix</button>
+  </div>
+
+  <div class="lb-label">2. Pick the wrapping colour</div>
+  <div class="lb-wraps" id="lbWraps" aria-label="Wrapping colour">
+    <button class="lb-wrap" type="button" data-wrap="#f5cbd9" aria-label="Blush pink" title="Blush pink" style="background:#f5cbd9" aria-pressed="true"></button>
+    <button class="lb-wrap" type="button" data-wrap="#d9c9f2" aria-label="Lavender" title="Lavender" style="background:#d9c9f2" aria-pressed="false"></button>
+    <button class="lb-wrap" type="button" data-wrap="#f1e5c9" aria-label="Cream" title="Cream" style="background:#f1e5c9" aria-pressed="false"></button>
+    <button class="lb-wrap" type="button" data-wrap="#cce5ef" aria-label="Baby blue" title="Baby blue" style="background:#cce5ef" aria-pressed="false"></button>
+    <button class="lb-wrap" type="button" data-wrap="#d5e6d1" aria-label="Sage green" title="Sage green" style="background:#d5e6d1" aria-pressed="false"></button>
+  </div>
+
+  <div class="lb-label">3. Choose the ribbon message</div>
+  <select class="lb-select" id="lbRibbon">
+    <option value="A little happiness, wrapped just for you 💗">A little happiness, wrapped just for you 💗</option>
+    <option value="To my favourite human, obviously 🌷">To my favourite human, obviously 🌷</option>
+    <option value="Warning: contains an unreasonable amount of love 😂">Warning: contains an unreasonable amount of love 😂</option>
+    <option value="For the girl who makes ordinary days lovely ✨">For the girl who makes ordinary days lovely ✨</option>
+  </select>
+
+  <div class="lb-label">4. Pick the note tucked inside</div>
+  <select class="lb-select" id="lbNote">
+    <option value="I could buy you a thousand flowers, but none would ever be as beautiful as the person receiving them. ❤️">Romantic — “I could buy you a thousand flowers…”</option>
+    <option value="If being adorable was a full-time job, you'd be CEO. I am just your overenthusiastic employee. 😂">Funny — “You'd be CEO of adorable…”</option>
+    <option value="On your happiest days and your messy days, I choose you. Every single time. 🤍">Sweet — “I choose you. Every single time.”</option>
+    <option value="This bouquet comes with unlimited hugs, terrible jokes, and one boyfriend who is completely yours. 🫶">Cute — “Unlimited hugs and terrible jokes…”</option>
+    <option value="No special occasion needed. I just wanted to remind you that you are loved, today and always. 🌸">Just because — “You are loved, today and always.”</option>
+  </select>
+
+  <button class="lb-create" type="button" id="lbCreate">CREATE MY BOUQUET ✨</button>
+  <div class="lb-result" id="lbResult" aria-live="polite">
+    <div class="lb-confetti">✨ 🌸 ✨</div>
+    <div class="lb-art" id="lbArt">🌹🌹🌹</div>
+    <div id="lbPaper" style="display:inline-block;padding:8px 18px;border-radius:12px;background:#f5cbd9;color:#80516b;font-weight:800">A little happiness, wrapped just for you 💗</div>
+    <p class="lb-note" id="lbFinalNote"></p>
+    <div class="lb-small">Handpicked with love • Delivered by your permanently booked florist, Vishnu 😂</div>
+    <div style="margin-top:12px"><button class="lb-choice" type="button" id="lbAgain">Make another bouquet ↻</button></div>
+  </div>
+</section>
+<script id="loveBouquetDay25Script">
+(function(){
+  const root=document.getElementById('loveBouquetDay25');
+  if(!root || root.dataset.ready==='yes') return;
+  root.dataset.ready='yes';
+  let flower='🌹', wrap='#f5cbd9';
+  const flowers=root.querySelectorAll('[data-flower]');
+  const wraps=root.querySelectorAll('[data-wrap]');
+  flowers.forEach(btn=>btn.addEventListener('click',()=>{
+    flowers.forEach(b=>b.setAttribute('aria-pressed','false'));
+    btn.setAttribute('aria-pressed','true'); flower=btn.dataset.flower;
+  }));
+  wraps.forEach(btn=>btn.addEventListener('click',()=>{
+    wraps.forEach(b=>b.setAttribute('aria-pressed','false'));
+    btn.setAttribute('aria-pressed','true'); wrap=btn.dataset.wrap;
+  }));
+  const result=root.querySelector('#lbResult');
+  root.querySelector('#lbCreate').addEventListener('click',()=>{
+    const ribbon=root.querySelector('#lbRibbon').value;
+    const note=root.querySelector('#lbNote').value;
+    const art=flower==='💐'?'🌹🌷🌼🌻':Array(5).fill(flower).join(' ');
+    root.querySelector('#lbArt').textContent=art;
+    root.querySelector('#lbPaper').textContent=ribbon;
+    root.querySelector('#lbPaper').style.background=wrap;
+    root.querySelector('#lbFinalNote').textContent=note;
+    result.classList.remove('show');
+    void result.offsetWidth;
+    result.classList.add('show');
+    result.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  root.querySelector('#lbAgain').addEventListener('click',()=>{
+    result.classList.remove('show');
+    root.querySelector('#lbCreate').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+})();
+</script>
+
 </body>
 </html>
