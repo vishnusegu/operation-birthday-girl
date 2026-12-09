@@ -813,5 +813,133 @@ document.addEventListener('DOMContentLoaded',()=>{
 })();
 </script>
 
+
+<style>
+#boyfriendQuiz{max-width:900px;margin:42px auto;padding:clamp(18px,4vw,34px);border-radius:28px;background:linear-gradient(145deg,#fff6f9,#f3efff);color:#654b5a;border:1px solid #f1dce8;box-shadow:0 14px 38px rgba(126,83,112,.1);font-family:inherit}
+#boyfriendQuiz *{box-sizing:border-box}
+#boyfriendQuiz .bq-head{text-align:center}
+#boyfriendQuiz .bq-kicker{font-size:.76rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800;color:#b56f91}
+#boyfriendQuiz h2{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.12;margin:8px 0;color:#714b61}
+#boyfriendQuiz .bq-intro{max-width:650px;margin:0 auto 22px;line-height:1.6;color:#806b78}
+#boyfriendQuiz .bq-panel{background:rgba(255,255,255,.82);border:1px solid #f0dce7;border-radius:22px;padding:clamp(16px,3vw,24px)}
+#boyfriendQuiz .bq-progress{height:9px;background:#f1e7ed;border-radius:99px;overflow:hidden;margin-bottom:18px}
+#boyfriendQuiz .bq-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#eea9c4,#c5a7ed);transition:width .25s}
+#boyfriendQuiz .bq-meta{display:flex;justify-content:space-between;gap:12px;font-size:.82rem;color:#987c8d;margin-bottom:10px}
+#boyfriendQuiz .bq-question{font-size:1.2rem;font-weight:800;color:#714b61;margin:0 0 16px}
+#boyfriendQuiz .bq-options{display:grid;gap:10px}
+#boyfriendQuiz .bq-option{width:100%;text-align:left;border:1px solid #ecd6e2;background:#fff;border-radius:14px;padding:13px 15px;color:#714b61;font:inherit;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+#boyfriendQuiz .bq-option:hover{transform:translateY(-1px);border-color:#d6a5c1;background:#fff8fb}
+#boyfriendQuiz .bq-option:focus-visible,#boyfriendQuiz button:focus-visible{outline:3px solid #b98be0;outline-offset:3px}
+#boyfriendQuiz .bq-option[disabled]{cursor:default;opacity:.78}
+#boyfriendQuiz .bq-option.bq-correct{border-color:#8ec6a3;background:#f0fff4}
+#boyfriendQuiz .bq-option.bq-wrong{border-color:#e6a1a1;background:#fff3f3}
+#boyfriendQuiz .bq-feedback{min-height:27px;margin:13px 0 0;font-size:.9rem;font-weight:650;color:#91627a}
+#boyfriendQuiz .bq-next,#boyfriendQuiz .bq-start{display:block;margin:18px auto 0;border:0;border-radius:99px;padding:13px 23px;background:#9d6e8d;color:white;font:inherit;font-weight:800;cursor:pointer}
+#boyfriendQuiz .bq-next[hidden],#boyfriendQuiz .bq-result[hidden],#boyfriendQuiz .bq-game[hidden],#boyfriendQuiz .bq-start[hidden]{display:none}
+#boyfriendQuiz .bq-result{text-align:center;padding:14px 4px}
+#boyfriendQuiz .bq-score{font-size:3rem;font-weight:900;color:#a46e91;line-height:1.1;margin:12px 0}
+#boyfriendQuiz .bq-certificate{margin:18px auto 0;max-width:560px;padding:20px;border:2px dashed #d7a8c1;border-radius:18px;background:linear-gradient(120deg,#fff5f8,#f7f1ff)}
+#boyfriendQuiz .bq-certificate strong{display:block;font-size:1.2rem;color:#80556e;margin-bottom:7px}
+#boyfriendQuiz .bq-retry{margin-top:18px;border:1px solid #e6cbd9;border-radius:99px;padding:11px 18px;background:#fff;color:#80556e;font:inherit;font-weight:750;cursor:pointer}
+#boyfriendQuiz .bq-small{font-size:.8rem;color:#9a8491;text-align:center;margin:14px 0 0}
+</style>
+<section id="boyfriendQuiz" aria-labelledby="bqTitle">
+  <div class="bq-head">
+    <div class="bq-kicker">Bonus game · Boyfriend knowledge test 😂</div>
+    <h2 id="bqTitle">How Well Do You Know Your Boyfriend?</h2>
+    <p class="bq-intro">A very serious examination conducted by the Department of Loving This Idiot. Five questions. No pressure. (Okay, a little pressure.)</p>
+  </div>
+  <div class="bq-panel">
+    <div id="bqIntro">
+      <div style="font-size:3.2rem;text-align:center">📝💗</div>
+      <p style="text-align:center;line-height:1.6">Answer five highly scientific questions about your favourite human. Your final score determines your official boyfriend-expert status.</p>
+      <button class="bq-start" type="button" id="bqStart">Start the examination ✨</button>
+    </div>
+    <div class="bq-game" id="bqGame" hidden>
+      <div class="bq-meta"><span id="bqCount">Question 1 of 5</span><span id="bqPoints">Score: 0</span></div>
+      <div class="bq-progress"><span id="bqProgress"></span></div>
+      <p class="bq-question" id="bqQuestion"></p>
+      <div class="bq-options" id="bqOptions"></div>
+      <p class="bq-feedback" id="bqFeedback" aria-live="polite"></p>
+      <button class="bq-next" id="bqNext" type="button" hidden>Next question →</button>
+    </div>
+    <div class="bq-result" id="bqResult" hidden aria-live="polite">
+      <div style="font-size:3.5rem" id="bqResultEmoji">🏆</div>
+      <h3 style="margin:8px 0;color:#714b61">Examination completed!</h3>
+      <div class="bq-score" id="bqScore">0 / 5</div>
+      <p id="bqVerdict"></p>
+      <div class="bq-certificate">
+        <strong>OFFICIAL BOYFRIEND EXPERT CERTIFICATE</strong>
+        Awarded to: The World's Favourite Girl 💗<br>
+        For patiently knowing and tolerating one adorable idiot.<br>
+        <span style="font-size:.82rem">Validity: Lifetime · Renewal: More hugs required</span>
+      </div>
+      <button class="bq-retry" type="button" id="bqRetry">Retake the very important exam ↻</button>
+    </div>
+  </div>
+  <p class="bq-small">Disclaimer: The examiner is biased, the questions are silly, and the boyfriend is very proud of you. 😂</p>
+</section>
+<script>
+(function(){
+ const root=document.getElementById('boyfriendQuiz');
+ if(!root||root.dataset.ready==='yes')return;
+ root.dataset.ready='yes';
+ const questions=[
+  {q:'What is this boyfriend most likely to call you?',a:['Mowa','Madam CEO','Your Majesty','All of the above'],correct:3,why:'Correct! His vocabulary is basically 90% affectionate nonsense. 😂'},
+  {q:'What does this boyfriend secretly want the most?',a:['A new phone','One more hour of sleep','Your attention and a hug','A lifetime supply of biryani'],correct:2,why:'Exactly. Attention from you is his favourite subscription. ❤️'},
+  {q:'When he says “just 5 minutes”, what does it usually mean?',a:['Exactly 5 minutes','A mysterious amount of time','He has disappeared into another dimension','All answers are possible'],correct:3,why:'A scientifically accurate answer. Time works differently in boyfriend-land. ⏳'},
+  {q:'What is his strongest relationship superpower?',a:['Making you laugh','Being dramatically cute','Finding new ways to miss you','All of these, obviously'],correct:3,why:'Look at you knowing your subject. Full marks for boyfriend appreciation. 🥹'},
+  {q:'What is the correct way to handle this boyfriend?',a:['Give him a hug','Feed him something tasty','Remind him you love him','All of the above, repeatedly'],correct:3,why:'Perfect. You have successfully decoded the boyfriend operating manual. 💗'}
+ ];
+ let index=0,score=0,answered=false;
+ const $=id=>root.querySelector('#'+id);
+ function start(){
+  index=0;score=0;answered=false;
+  $('bqIntro').hidden=true;$('bqResult').hidden=true;$('bqGame').hidden=false;
+  showQuestion();
+ }
+ function showQuestion(){
+  answered=false;
+  const item=questions[index];
+  $('bqCount').textContent='Question '+(index+1)+' of '+questions.length;
+  $('bqPoints').textContent='Score: '+score;
+  $('bqProgress').style.width=(index/questions.length*100)+'%';
+  $('bqQuestion').textContent=item.q;
+  $('bqFeedback').textContent='';
+  $('bqNext').hidden=true;
+  $('bqOptions').innerHTML='';
+  item.a.forEach((answer,i)=>{
+   const button=document.createElement('button');
+   button.type='button';button.className='bq-option';button.textContent=String.fromCharCode(65+i)+'. '+answer;
+   button.addEventListener('click',()=>choose(i,button));
+   $('bqOptions').appendChild(button);
+  });
+ }
+ function choose(choice,button){
+  if(answered)return;
+  answered=true;
+  const item=questions[index];
+  const buttons=[...$('bqOptions').querySelectorAll('button')];
+  buttons.forEach((b,i)=>{b.disabled=true;if(i===item.correct)b.classList.add('bq-correct');});
+  if(choice===item.correct){score++;$('bqFeedback').textContent=item.why;}
+  else{$('bqFeedback').textContent='Not quite! Correct answer: '+item.a[item.correct]+'. '+item.why;button.classList.add('bq-wrong');}
+  $('bqPoints').textContent='Score: '+score;
+  $('bqProgress').style.width=((index+1)/questions.length*100)+'%';
+  $('bqNext').textContent=index===questions.length-1?'Reveal my result 🏆':'Next question →';
+  $('bqNext').hidden=false;
+ }
+ function finish(){
+  $('bqGame').hidden=true;$('bqResult').hidden=false;
+  $('bqScore').textContent=score+' / '+questions.length;
+  const verdict=score===5?'PERFECT SCORE! You know this idiot better than he knows himself. He is one lucky boy. 🥹':score>=3?'Excellent work! You clearly pay attention to your favourite human. He owes you extra hugs. 💗':'Aww, some revision needed! Good news: your boyfriend is available for unlimited study sessions. 😂';
+  $('bqVerdict').textContent=verdict;
+  $('bqResultEmoji').textContent=score===5?'👑':score>=3?'🏆':'💌';
+ }
+ $('bqStart').addEventListener('click',start);
+ $('bqNext').addEventListener('click',()=>{if(index===questions.length-1)finish();else{index++;showQuestion();}});
+ $('bqRetry').addEventListener('click',start);
+})();
+</script>
+
 </body>
 </html>
