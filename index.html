@@ -941,5 +941,125 @@ document.addEventListener('DOMContentLoaded',()=>{
 })();
 </script>
 
+
+<style>
+#loveMartVending{--lm-ink:#704e61;max-width:920px;margin:42px auto;padding:clamp(18px,4vw,34px);border-radius:28px;background:linear-gradient(145deg,#fff2f7,#f3efff 62%,#fff8ed);color:var(--lm-ink);border:1px solid #f0dce7;box-shadow:0 14px 38px rgba(126,83,112,.11);font-family:inherit}
+#loveMartVending *{box-sizing:border-box}
+#loveMartVending .lm-head{text-align:center}
+#loveMartVending .lm-kicker{font-size:.76rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800;color:#b56f91}
+#loveMartVending h2{font-size:clamp(1.7rem,4vw,2.45rem);line-height:1.1;margin:8px 0;color:#714b61}
+#loveMartVending .lm-intro{max-width:660px;margin:0 auto 22px;line-height:1.6;color:#806b78}
+#loveMartVending .lm-machine{max-width:650px;margin:0 auto;background:linear-gradient(155deg,#f7c7d9,#e9d9fa 75%);border:5px solid #fff;border-radius:27px;padding:15px;box-shadow:0 12px 25px rgba(132,87,116,.16),inset 0 0 0 1px rgba(160,105,140,.18)}
+#loveMartVending .lm-sign{background:#fff8fc;border:2px solid #e9c3d5;border-radius:16px;text-align:center;padding:13px 10px;margin-bottom:13px}
+#loveMartVending .lm-sign strong{display:block;font-size:1.12rem;letter-spacing:.06em;color:#9c6380}
+#loveMartVending .lm-sign span{font-size:.78rem;color:#9a7a8c}
+#loveMartVending .lm-display{background:#fff;border:2px solid #e8c9d9;border-radius:18px;padding:14px;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin-bottom:13px;overflow:hidden}
+#loveMartVending .lm-display-icon{font-size:2.8rem;line-height:1.2}
+#loveMartVending .lm-display p{margin:6px 0 0;font-weight:700;color:#80556e}
+#loveMartVending .lm-display small{margin-top:4px;color:#9b8090}
+#loveMartVending .lm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#loveMartVending .lm-item{border:1px solid #e8cbd9;border-radius:16px;background:#fff;padding:13px 10px;min-height:112px;color:#704e61;font:inherit;cursor:pointer;text-align:center;transition:transform .16s,box-shadow .16s,border-color .16s}
+#loveMartVending .lm-item:hover:not(:disabled){transform:translateY(-2px);border-color:#d6a0bc;box-shadow:0 7px 14px rgba(125,83,111,.1)}
+#loveMartVending .lm-item:focus-visible,#loveMartVending button:focus-visible{outline:3px solid #b98be0;outline-offset:3px}
+#loveMartVending .lm-item:disabled{opacity:.5;cursor:not-allowed}
+#loveMartVending .lm-item .lm-emoji{display:block;font-size:1.8rem;margin-bottom:5px}
+#loveMartVending .lm-item strong{display:block;font-size:.9rem}
+#loveMartVending .lm-item small{display:block;margin-top:4px;font-size:.75rem;color:#9a7d8d}
+#loveMartVending .lm-machine-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:13px;flex-wrap:wrap}
+#loveMartVending .lm-coins{background:#fff8fc;border:1px solid #e8c8d8;border-radius:99px;padding:8px 13px;font-weight:800;font-size:.9rem}
+#loveMartVending .lm-refill{border:0;background:transparent;color:#80556e;text-decoration:underline;font:inherit;font-size:.83rem;cursor:pointer}
+#loveMartVending .lm-prize{display:none;margin:16px auto 0;max-width:650px;background:linear-gradient(120deg,#fff,#fff5fa);border:1px dashed #d9a9c2;border-radius:18px;padding:18px;text-align:center}
+#loveMartVending .lm-prize.lm-show{display:block;animation:lmPop .4s ease}
+#loveMartVending .lm-prize .lm-prize-emoji{font-size:2.5rem}
+#loveMartVending .lm-prize h3{margin:6px 0;color:#80556e}
+#loveMartVending .lm-prize p{margin:0;line-height:1.6}
+#loveMartVending .lm-history{margin:15px auto 0;max-width:650px;text-align:center;color:#927b89;font-size:.8rem}
+#loveMartVending .lm-empty{background:rgba(255,255,255,.75);border:1px dashed #d9a9c2;border-radius:16px;padding:14px;text-align:center;margin-top:13px;color:#80556e}
+#loveMartVending .lm-empty[hidden]{display:none}
+#loveMartVending .lm-small{text-align:center;color:#9a8491;font-size:.78rem;margin:14px 0 0}
+@keyframes lmPop{0%{transform:scale(.94);opacity:0}100%{transform:scale(1);opacity:1}}
+@media(min-width:620px){#loveMartVending .lm-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){#loveMartVending *,#loveMartVending *:before{animation:none!important;transition:none!important}}
+</style>
+<section id="loveMartVending" aria-labelledby="lmTitle">
+  <div class="lm-head">
+    <div class="lm-kicker">Day 31 · Your personal love shop 🪙</div>
+    <h2 id="lmTitle">LOVE MART – Boyfriend Vending Machine</h2>
+    <p class="lm-intro">Open 24/7, exclusively for one very special girl. You have five love coins. Spend them wisely… or don't. The boyfriend has unlimited feelings anyway. 😂❤️</p>
+  </div>
+  <div class="lm-machine">
+    <div class="lm-sign"><strong>💗 LOVE MART 💗</strong><span>OPEN 24/7 · EXCLUSIVELY FOR ONE GIRL</span></div>
+    <div class="lm-display" id="lmDisplay" aria-live="polite">
+      <div class="lm-display-icon" id="lmDisplayIcon">🎁</div>
+      <p id="lmDisplayTitle">Welcome, madam!</p>
+      <small id="lmDisplayText">Choose a surprise from the machine below.</small>
+    </div>
+    <div class="lm-grid" id="lmItems">
+      <button class="lm-item" type="button" data-lm-item="hug"><span class="lm-emoji">🫂</span><strong>Emergency Hug</strong><small>1 love coin · No expiry</small></button>
+      <button class="lm-item" type="button" data-lm-item="letter"><span class="lm-emoji">💌</span><strong>Mystery Love Letter</strong><small>2 love coins · Secret note</small></button>
+      <button class="lm-item" type="button" data-lm-item="roast"><span class="lm-emoji">😂</span><strong>Boyfriend Roast</strong><small>1 love coin · Handle with care</small></button>
+      <button class="lm-item" type="button" data-lm-item="date"><span class="lm-emoji">🎟️</span><strong>Date Coupon</strong><small>3 love coins · One cute date</small></button>
+      <button class="lm-item" type="button" data-lm-item="princess"><span class="lm-emoji">👑</span><strong>Princess Treatment</strong><small>4 love coins · VIP mode</small></button>
+      <button class="lm-item" type="button" data-lm-item="song"><span class="lm-emoji">🎶</span><strong>Personal Love Song</strong><small>2 love coins · One serenade</small></button>
+    </div>
+    <div class="lm-machine-foot"><div class="lm-coins" id="lmCoinCount">🪙 Love coins: 5</div><button class="lm-refill" id="lmRefill" type="button">Refill coins ↻</button></div>
+    <div class="lm-empty" id="lmEmpty" hidden><strong>🚨 INSUFFICIENT COINS!</strong><br>Don't worry, madam. Your boyfriend's love is unlimited and completely free. 😭❤️</div>
+  </div>
+  <div class="lm-prize" id="lmPrize" aria-live="polite"><div class="lm-prize-emoji" id="lmPrizeEmoji">💗</div><h3 id="lmPrizeTitle">Surprise dispensed!</h3><p id="lmPrizeText"></p></div>
+  <div class="lm-history" id="lmHistory">Your love-shop purchases will appear here. ✨</div>
+  <p class="lm-small">Terms & conditions: All hugs are redeemable. All kisses are non-refundable. Boyfriend is permanently booked. 😂</p>
+</section>
+<script>
+(function(){
+  const root=document.getElementById('loveMartVending');
+  if(!root||root.dataset.ready==='yes')return;
+  root.dataset.ready='yes';
+  const catalog={
+    hug:{cost:1,emoji:'🫂',title:'EMERGENCY HUG DISPENSED!',message:'One extra-long hug has been reserved just for you. No expiry date, no conditions. If your boyfriend were here, he would refuse to let go. ❤️'},
+    letter:{cost:2,emoji:'💌',title:'A SECRET LETTER FOR YOU',message:'If I could pause time, I would save all the little moments with you. Your smile, your silly talks, your random stories… every tiny thing becomes my favourite memory because it has you in it. I love you, madam. 🥹'},
+    roast:{cost:1,emoji:'😂',title:'BOYFRIEND ROAST UNLOCKED',message:'Breaking news: Local boyfriend caught being ridiculously dramatic, checking his phone every 2 minutes, and missing one girl like it is his full-time job. Authorities confirm: no cure available.'},
+    date:{cost:3,emoji:'🎟️',title:'ONE DATE COUPON!',message:'This coupon entitles you to one cute date planned by your boyfriend. You bring your pretty self; he will handle the planning, snacks and making you smile. Redeem whenever you like. 💗'},
+    princess:{cost:4,emoji:'👑',title:'PRINCESS TREATMENT: VIP MODE',message:'Your royal benefits include priority hugs, unlimited compliments, first choice of snacks, extra patience, and a personal human who thinks you are the best thing ever. Your Majesty, your boyfriend awaits. 👑'},
+    song:{cost:2,emoji:'🎶',title:'A LITTLE LOVE SERENADE',message:'La la la… this is a tiny imaginary song for the girl who makes ordinary days feel special. The singer may be slightly off-key, but the feelings are 100% genuine. 🎤❤️'}
+  };
+  let coins=5;
+  const purchases=[];
+  const $=id=>root.querySelector('#'+id);
+  function update(){
+    $('lmCoinCount').textContent='🪙 Love coins: '+coins;
+    root.querySelectorAll('[data-lm-item]').forEach(button=>{button.disabled=coins<catalog[button.dataset.lmItem].cost;});
+  }
+  function dispense(key){
+    const item=catalog[key];
+    if(coins<item.cost){
+      $('lmEmpty').hidden=false;
+      $('lmDisplayIcon').textContent='🚨';
+      $('lmDisplayTitle').textContent='Not enough love coins!';
+      $('lmDisplayText').textContent='Refill your coins or choose a smaller surprise.';
+      return;
+    }
+    coins-=item.cost;
+    purchases.push(item.title.replaceAll('!',''));
+    $('lmEmpty').hidden=true;
+    $('lmDisplayIcon').textContent='🎁';
+    $('lmDisplayTitle').textContent='Ka-chunk! Your surprise is ready.';
+    $('lmDisplayText').textContent='A little something, selected with love.';
+    $('lmPrizeEmoji').textContent=item.emoji;
+    $('lmPrizeTitle').textContent=item.title;
+    $('lmPrizeText').textContent=item.message;
+    $('lmPrize').classList.remove('lm-show');void $('lmPrize').offsetWidth;$('lmPrize').classList.add('lm-show');
+    $('lmHistory').textContent='Your purchases: '+purchases.join(' · ');
+    update();
+  }
+  root.querySelectorAll('[data-lm-item]').forEach(button=>button.addEventListener('click',()=>dispense(button.dataset.lmItem)));
+  $('lmRefill').addEventListener('click',()=>{
+    coins=5;purchases.length=0;$('lmEmpty').hidden=true;$('lmPrize').classList.remove('lm-show');
+    $('lmDisplayIcon').textContent='🪙';$('lmDisplayTitle').textContent='Coins refilled, madam!';$('lmDisplayText').textContent='Five fresh love coins. Go spoil yourself. 💗';
+    $('lmHistory').textContent='Your love-shop purchases will appear here. ✨';update();
+  });
+  update();
+})();
+</script>
+
 </body>
 </html>
