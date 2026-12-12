@@ -1092,5 +1092,95 @@ document.addEventListener('DOMContentLoaded',()=>{
 (function(){const root=document.getElementById('girlfriendGazette');if(!root||root.dataset.ready==='yes')return;root.dataset.ready='yes';root.querySelectorAll('.gg-headline').forEach(button=>button.addEventListener('click',()=>{const article=root.querySelector('#'+button.getAttribute('aria-controls'));const opening=!article.classList.contains('gg-open');article.classList.toggle('gg-open',opening);button.setAttribute('aria-expanded',String(opening));button.querySelector('.gg-plus').textContent=opening?'−':'＋';}));const reveal=root.querySelector('#ggRevealLetter');const letter=root.querySelector('#ggLetter');reveal.addEventListener('click',()=>{const opening=!letter.classList.contains('gg-open');letter.classList.toggle('gg-open',opening);reveal.setAttribute('aria-expanded',String(opening));reveal.textContent=opening?'Close your editor’s letter ✉️':'Open your editor’s letter 💌';});})();
 </script>
 
+
+<style>
+#dangerousGirlfriendWanted{max-width:900px;margin:42px auto;padding:clamp(16px,4vw,32px);border-radius:24px;background:linear-gradient(145deg,#fff2ed,#f9e8eb 58%,#f7f0e4);color:#402f30;font-family:Georgia,'Times New Roman',serif;box-shadow:0 14px 38px rgba(94,53,54,.13);border:1px solid #ead2cc}
+#dangerousGirlfriendWanted *{box-sizing:border-box}
+#dangerousGirlfriendWanted .dw-head{text-align:center}
+#dangerousGirlfriendWanted .dw-kicker{font:800 .72rem Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#a45c62}
+#dangerousGirlfriendWanted h2{font-size:clamp(1.8rem,5vw,3rem);line-height:1.05;margin:8px 0;color:#633b3e}
+#dangerousGirlfriendWanted .dw-intro{max-width:650px;margin:0 auto 20px;color:#80666a;line-height:1.55}
+#dangerousGirlfriendWanted .dw-poster{max-width:680px;margin:0 auto;background:#fff9e9;border:5px double #9e4e50;padding:clamp(15px,3vw,25px);box-shadow:0 10px 25px rgba(82,45,44,.13)}
+#dangerousGirlfriendWanted .dw-alert{text-align:center;color:#9d303b;font:900 clamp(2.3rem,8vw,4.7rem)/.95 Impact,'Arial Black',sans-serif;letter-spacing:.04em;text-shadow:2px 2px 0 #eac8a9;margin:3px 0 7px}
+#dangerousGirlfriendWanted .dw-sub{text-align:center;text-transform:uppercase;letter-spacing:.16em;font:800 .72rem Arial,sans-serif;color:#72514c;border-bottom:2px solid #a45a52;padding-bottom:12px}
+#dangerousGirlfriendWanted .dw-photo{margin:15px auto 12px;max-width:300px;min-height:150px;border:3px solid #a45a52;background:repeating-linear-gradient(135deg,#f3dfc9,#f3dfc9 10px,#f8eadb 10px,#f8eadb 20px);display:flex;align-items:center;justify-content:center;text-align:center;padding:18px}
+#dangerousGirlfriendWanted .dw-avatar{font-size:clamp(4.5rem,14vw,7rem);line-height:1.1}
+#dangerousGirlfriendWanted .dw-photo small{display:block;font:700 .7rem Arial,sans-serif;color:#805c54;margin-top:7px}
+#dangerousGirlfriendWanted .dw-name{text-align:center;font-size:clamp(1.45rem,4vw,2rem);font-weight:bold;color:#5b3438;margin:8px 0 3px}
+#dangerousGirlfriendWanted .dw-alias{text-align:center;font:italic .9rem Georgia,serif;color:#8b5d57;margin-bottom:13px}
+#dangerousGirlfriendWanted .dw-reward{background:#9d303b;color:#fff8e9;text-align:center;padding:10px 8px;margin:13px 0;font:900 1rem Arial,sans-serif;letter-spacing:.07em}
+#dangerousGirlfriendWanted .dw-section{font:900 .72rem Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9d303b;margin:13px 0 7px}
+#dangerousGirlfriendWanted .dw-charges{display:grid;grid-template-columns:1fr;gap:7px}
+#dangerousGirlfriendWanted .dw-charge{background:#f8eddf;border-left:3px solid #b96a62;padding:9px 11px;font-size:.95rem;line-height:1.35}
+#dangerousGirlfriendWanted .dw-charge strong{color:#754247}
+#dangerousGirlfriendWanted .dw-stamp{display:inline-block;border:3px solid #a94350;color:#a94350;padding:7px 12px;transform:rotate(-7deg);font:900 1rem 'Arial Black',Arial,sans-serif;letter-spacing:.12em;margin:14px auto 5px}
+#dangerousGirlfriendWanted .dw-stamp-wrap{text-align:center}
+#dangerousGirlfriendWanted .dw-case{text-align:center;font:.72rem Arial,sans-serif;color:#947c70;margin-top:9px}
+#dangerousGirlfriendWanted .dw-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:18px auto 0}
+#dangerousGirlfriendWanted .dw-btn{border:0;border-radius:99px;padding:12px 17px;background:#9d5260;color:#fff;font:700 .85rem Arial,sans-serif;cursor:pointer}
+#dangerousGirlfriendWanted .dw-btn.alt{background:#fffaf2;color:#80515a;border:1px solid #d9b9ad}
+#dangerousGirlfriendWanted .dw-btn:focus-visible{outline:3px solid #bc8290;outline-offset:3px}
+#dangerousGirlfriendWanted .dw-result{display:none;max-width:680px;margin:14px auto 0;padding:15px;background:#fffaf2;border:1px dashed #c98c87;border-radius:16px;text-align:center;line-height:1.6;color:#75484b}
+#dangerousGirlfriendWanted .dw-result.dw-show{display:block;animation:dwPop .35s ease}
+#dangerousGirlfriendWanted .dw-fine{text-align:center;color:#967d76;font:.76rem Arial,sans-serif;margin:14px 0 0}
+@keyframes dwPop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@media(min-width:600px){#dangerousGirlfriendWanted .dw-charges{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){#dangerousGirlfriendWanted *,#dangerousGirlfriendWanted *:before{animation:none!important;transition:none!important}}
+</style>
+<section id="dangerousGirlfriendWanted" aria-labelledby="dwTitle">
+  <div class="dw-head">
+    <div class="dw-kicker">Day 33 · Public safety announcement 😂</div>
+    <h2 id="dwTitle">Wanted: Extremely Dangerous Girlfriend</h2>
+    <p class="dw-intro">Authorities have issued a very serious warning. One girl has been reported stealing hearts, causing random smiling, and making one innocent boy completely useless around her.</p>
+  </div>
+  <div class="dw-poster">
+    <div class="dw-alert">WANTED!</div>
+    <div class="dw-sub">Approach with snacks · Do not attempt to return</div>
+    <div class="dw-photo"><div><div class="dw-avatar" aria-hidden="true">👑🥷🏻💗</div><small>ARTIST'S IMPRESSION · TOO CUTE FOR A MUGSHOT</small></div></div>
+    <div class="dw-name">THE GIRLFRIEND</div>
+    <div class="dw-alias">A.K.A. “The Heart Hijacker” · “Madam CEO” · “My Favourite Problem”</div>
+    <div class="dw-reward">REWARD: 0 RUPEES · BOYFRIEND REFUSES TO GIVE HER UP</div>
+    <div class="dw-section">Known criminal activities</div>
+    <div class="dw-charges">
+      <div class="dw-charge">💘 <strong>Grand Theft Heart:</strong> Stole one boy's heart. Refuses to return it. Court says: fair enough.</div>
+      <div class="dw-charge">📱 <strong>Phone Addiction:</strong> Caused suspect to check his phone every 11 seconds hoping for her message.</div>
+      <div class="dw-charge">😵 <strong>Public Distraction:</strong> Made suspect smile at his screen like he just won the lottery.</div>
+      <div class="dw-charge">🫂 <strong>Unlicensed Hug Distribution:</strong> Gives hugs that make the suspect forget what he was saying.</div>
+      <div class="dw-charge">🍟 <strong>Snack Theft:</strong> Steals fries from boyfriend's plate despite having her own. Repeated offence.</div>
+      <div class="dw-charge">🧠 <strong>Mind Occupation:</strong> Lives rent-free in suspect's head. Has redecorated. No plans to move out.</div>
+    </div>
+    <div class="dw-section">Last seen</div>
+    <p style="text-align:center;line-height:1.5;margin:0">Being adorable, pretending she did nothing, and asking “What?” while the boyfriend is still recovering. 😭</p>
+    <div class="dw-stamp-wrap"><div class="dw-stamp">GUILTY OF BEING CUTE</div></div>
+    <div class="dw-case">CASE NO. LOVE-143 · CLASSIFIED BY THE BOYFRIEND PROTECTION AGENCY</div>
+  </div>
+  <div class="dw-actions">
+    <button class="dw-btn" type="button" id="dwVerdict">Reveal the official verdict ⚖️</button>
+    <button class="dw-btn alt" type="button" id="dwPrint">Print wanted poster 🖨️</button>
+  </div>
+  <div class="dw-result" id="dwResult" aria-live="polite"><strong>⚖️ OFFICIAL COURT VERDICT</strong><br>Guilty on all charges. Sentence: Stay with this boyfriend forever, accept unlimited hugs, tolerate his terrible jokes, and never return the stolen heart.<br><br><strong>Appeal rejected.</strong> The judge is also in love with you. 😂❤️</div>
+  <p class="dw-fine">If found, do not contact the authorities. Just tell her that her boyfriend is waiting with snacks. 😂</p>
+</section>
+<script>
+(function(){
+  const root=document.getElementById('dangerousGirlfriendWanted');
+  if(!root||root.dataset.ready==='yes')return;
+  root.dataset.ready='yes';
+  const verdict=root.querySelector('#dwVerdict'),result=root.querySelector('#dwResult');
+  verdict.addEventListener('click',()=>{
+    const opening=!result.classList.contains('dw-show');
+    result.classList.toggle('dw-show',opening);
+    verdict.textContent=opening?'Hide the official verdict ↩':'Reveal the official verdict ⚖️';
+  });
+  root.querySelector('#dwPrint').addEventListener('click',()=>{
+    const win=window.open('','_blank','width=760,height=900');
+    if(!win){result.classList.add('dw-show');result.textContent='Pop-up blocked! You can still take a screenshot of this wanted poster. 😂';return;}
+    const styles=[...document.querySelectorAll('style')].map(s=>s.innerHTML).join('\n');
+    win.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Wanted: The Girlfriend</title><style>'+styles+'body{background:#fff;padding:20px}#dangerousGirlfriendWanted{margin:0 auto;box-shadow:none}</style></head><body>'+root.querySelector('.dw-poster').outerHTML+'</body></html>');
+    win.document.close();win.focus();setTimeout(()=>win.print(),350);
+  });
+})();
+</script>
+
 </body>
 </html>
