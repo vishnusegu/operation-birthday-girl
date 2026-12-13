@@ -1176,7 +1176,130 @@ document.addEventListener('DOMContentLoaded',()=>{
     const win=window.open('','_blank','width=760,height=900');
     if(!win){result.classList.add('dw-show');result.textContent='Pop-up blocked! You can still take a screenshot of this wanted poster. 😂';return;}
     const styles=[...document.querySelectorAll('style')].map(s=>s.innerHTML).join('\n');
-    win.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Wanted: The Girlfriend</title><style>'+styles+'body{background:#fff;padding:20px}#dangerousGirlfriendWanted{margin:0 auto;box-shadow:none}</style></head><body>'+root.querySelector('.dw-poster').outerHTML+'</body></html>');
+    win.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Wanted: The Girlfriend</title><style>'+styles+'body{background:#fff;padding:20px}#dangerousGirlfriendWanted{margin:0 auto;box-shadow:none}</style></head><body>'+root.querySelector('.dw-poster').outerHTML+'
+<!-- DAY 34: GIRLFRIEND'S EMERGENCY CONTROL ROOM -->
+<style>
+#bgDay34ControlRoom{--d34-ink:#44364d;--d34-pink:#f7dce8;--d34-lilac:#e9e1fa;--d34-card:#fffafd;color:var(--d34-ink);margin:48px auto;padding:clamp(18px,4vw,34px);max-width:1050px;border:2px solid #ead8e8;border-radius:26px;background:linear-gradient(145deg,#fff8fb,#f5f0ff);box-shadow:0 14px 38px #73557a18;font-family:inherit}
+#bgDay34ControlRoom *{box-sizing:border-box}
+#bgDay34ControlRoom .d34-kicker{letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;font-weight:800;color:#98769a}
+#bgDay34ControlRoom h2{font-size:clamp(1.65rem,4vw,2.5rem);line-height:1.12;margin:9px 0;color:#503c58}
+#bgDay34ControlRoom .d34-intro{max-width:690px;line-height:1.65;color:#6d5c72}
+#bgDay34ControlRoom .d34-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#bgDay34ControlRoom .d34-badge{background:#fff;border:1px solid #e8d8e9;padding:9px 13px;border-radius:999px;font-size:.8rem;font-weight:750}
+#bgDay34ControlRoom .d34-console{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:24px 0}
+#bgDay34ControlRoom .d34-btn{width:100%;min-height:132px;text-align:left;border:1px solid #eadce9;border-radius:18px;background:#fff;padding:17px;color:#4f4056;cursor:pointer;box-shadow:0 5px 14px #6a4b6b0b;transition:transform .18s,box-shadow .18s;font:inherit}
+#bgDay34ControlRoom .d34-btn:hover{transform:translateY(-3px);box-shadow:0 10px 20px #6a4b6b18}
+#bgDay34ControlRoom .d34-btn:focus-visible{outline:3px solid #9872b5;outline-offset:3px}
+#bgDay34ControlRoom .d34-emoji{display:block;font-size:1.8rem;margin-bottom:9px}
+#bgDay34ControlRoom .d34-btn strong{display:block;font-size:1rem;margin-bottom:5px}
+#bgDay34ControlRoom .d34-btn small{display:block;line-height:1.45;color:#806f84}
+#bgDay34ControlRoom .d34-screen{background:#302a3c;color:#fdf6ff;border-radius:18px;padding:20px;min-height:145px;box-shadow:inset 0 0 0 1px #ffffff12}
+#bgDay34ControlRoom .d34-screen-label{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#d8bce7}
+#bgDay34ControlRoom .d34-message{font-size:1.08rem;line-height:1.55;margin:12px 0 0}
+#bgDay34ControlRoom .d34-log{font-size:.78rem;color:#d5c8dc;margin-top:12px}
+#bgDay34ControlRoom .d34-danger{margin-top:20px;border:1px dashed #d68a9d;background:#fff4f5;border-radius:18px;padding:17px}
+#bgDay34ControlRoom .d34-danger button{border:0;border-radius:999px;background:#a63d58;color:white;padding:11px 17px;font:inherit;font-weight:800;cursor:pointer}
+#bgDay34ControlRoom .d34-danger p{margin:8px 0 0;color:#76515f;line-height:1.5}
+#bgDay34ControlRoom .d34-final{display:none;margin-top:18px;padding:18px;border-radius:16px;background:#f0e8ff;text-align:center}
+#bgDay34ControlRoom .d34-final strong{display:block;font-size:1.25rem;letter-spacing:.04em}
+#bgDay34ControlRoom .d34-reset{margin-top:14px;background:transparent;border:1px solid #d9c8df;color:#69556f;border-radius:999px;padding:8px 13px;cursor:pointer;font:inherit}
+@media(max-width:520px){#bgDay34ControlRoom .d34-btn{min-height:112px}}
+</style>
+
+<section id="bgDay34ControlRoom" aria-labelledby="d34-title">
+  <div class="d34-top">
+    <div>
+      <div class="d34-kicker">Day 34 · Official boyfriend management department</div>
+      <h2 id="d34-title">Girlfriend's Emergency Control Room 🚨</h2>
+    </div>
+    <span class="d34-badge">OPERATOR: THE BOSS LADY 👑</span>
+  </div>
+  <p class="d34-intro">Welcome, Madam. One boyfriend has been assigned to your department. He is adorable, slightly confused, occasionally hungry, and requires regular supervision. Choose an emergency below to operate the system.</p>
+
+  <div class="d34-console">
+    <button class="d34-btn" type="button" data-d34="miss">
+      <span class="d34-emoji">🧸</span><strong>Boyfriend is missing me</strong>
+      <small>Dispatch one premium virtual hug immediately.</small>
+    </button>
+    <button class="d34-btn" type="button" data-d34="hungry">
+      <span class="d34-emoji">🍕</span><strong>Boyfriend is hungry</strong>
+      <small>Activate snack protocol. Serious situation.</small>
+    </button>
+    <button class="d34-btn" type="button" data-d34="annoying">
+      <span class="d34-emoji">🔇</span><strong>Boyfriend is being annoying</strong>
+      <small>Put his imaginary system in silent mode.</small>
+    </button>
+    <button class="d34-btn" type="button" data-d34="attention">
+      <span class="d34-emoji">📣</span><strong>Madam needs attention</strong>
+      <small>Generate an urgent batch of compliments.</small>
+    </button>
+    <button class="d34-btn" type="button" data-d34="overthink">
+      <span class="d34-emoji">🌀</span><strong>Boyfriend is overthinking</strong>
+      <small>Run the calm-down patch and restore common sense.</small>
+    </button>
+    <button class="d34-btn" type="button" data-d34="reboot">
+      <span class="d34-emoji">🔄</span><strong>Boyfriend is acting dumb</strong>
+      <small>Restart boyfriend.exe. Keep all feelings intact.</small>
+    </button>
+  </div>
+
+  <div class="d34-screen" role="status" aria-live="polite">
+    <div class="d34-screen-label">Live system response</div>
+    <p class="d34-message" id="d34-message">SYSTEM READY. Madam, please select an emergency. The boyfriend is standing by… probably looking for snacks.</p>
+    <div class="d34-log" id="d34-log">CONTROL ROOM LOG · Awaiting first command</div>
+  </div>
+
+  <div class="d34-danger">
+    <div class="d34-kicker">Restricted command · Level 999</div>
+    <h3 style="margin:7px 0 8px">⚠️ DO NOT TOUCH THIS BUTTON</h3>
+    <button type="button" id="d34-secret">I AM THE BOSS. PRESSING IT.</button>
+    <p>Only authorised girlfriends may proceed. The system administrator accepts no responsibility for excessive cuteness.</p>
+  </div>
+
+  <div class="d34-final" id="d34-final">
+    <strong>💗 SYSTEM STATUS: PERMANENTLY YOURS</strong>
+    Madam, you now have complete administrative access over one boyfriend. Please use your powers responsibly. (We know you won't.)
+  </div>
+  <button class="d34-reset" type="button" id="d34-reset">Reset control room</button>
+</section>
+
+<script>
+(function(){
+  const root=document.getElementById('bgDay34ControlRoom');
+  if(!root || root.dataset.ready==='yes') return;
+  root.dataset.ready='yes';
+  const message=root.querySelector('#d34-message');
+  const log=root.querySelector('#d34-log');
+  const final=root.querySelector('#d34-final');
+  const replies={
+    miss:['HUG DEPLOYED! 🧸 A warm virtual hug is on its way. Delivery status: wrapped in 100% boyfriend affection.','HUG UNIT'],
+    hungry:['SNACK ALERT! 🍟 Boyfriend has been instructed to eat something before he starts making dramatic decisions. Madam may also claim one bite.','FOOD SERVICES'],
+    annoying:['SILENT MODE ACTIVATED. 🔇 Boyfriend.exe will now think carefully before speaking. Estimated duration: until Madam smiles.','BEHAVIOUR CONTROL'],
+    attention:['ATTENTION PACKAGE DELIVERED! 💌 You are pretty, precious, funny, brilliant, and suspiciously good at stealing this boy’s focus.','COMPLIMENT DEPARTMENT'],
+    overthink:['CALM PATCH INSTALLED. 🌷 Deep breath. One thing at a time. Boyfriend has been reminded that Madam is on his team, not his enemy.','EMOTIONAL SUPPORT'],
+    reboot:['REBOOT COMPLETE! 🔄 Boyfriend.exe is running normally. Memory restored: loves Madam, misses Madam, and still has no idea how he got this lucky.','TECHNICAL SUPPORT']
+  };
+  root.querySelectorAll('[data-d34]').forEach(btn=>btn.addEventListener('click',()=>{
+    const item=replies[btn.dataset.d34];
+    if(!item) return;
+    message.textContent=item[0];
+    log.textContent='CONTROL ROOM LOG · '+item[1]+' · Command executed successfully';
+    final.style.display='none';
+  }));
+  root.querySelector('#d34-secret').addEventListener('click',()=>{
+    message.textContent='🚨 SYSTEM FAILURE! Boyfriend has fallen in love with you AGAIN. Restarting feelings… 100% complete. ERROR: This condition cannot be fixed. It is permanent. 💗';
+    log.textContent='CONTROL ROOM LOG · SECRET COMMAND · Feelings overload detected';
+    final.style.display='block';
+  });
+  root.querySelector('#d34-reset').addEventListener('click',()=>{
+    message.textContent='SYSTEM READY. Madam, please select an emergency. The boyfriend is standing by… probably looking for snacks.';
+    log.textContent='CONTROL ROOM LOG · Reset complete · Awaiting next command';
+    final.style.display='none';
+  });
+})();
+</script>
+
+</body></html>');
     win.document.close();win.focus();setTimeout(()=>win.print(),350);
   });
 })();
