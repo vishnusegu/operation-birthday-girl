@@ -1182,6 +1182,8 @@ document.addEventListener('DOMContentLoaded',()=>{
 })();
 </script>
 
+
+
 <!-- DAY 34: GIRLFRIEND'S EMERGENCY CONTROL ROOM -->
 <style>
 #bgDay34ControlRoom{--d34-ink:#44364d;--d34-pink:#f7dce8;--d34-lilac:#e9e1fa;--d34-card:#fffafd;color:var(--d34-ink);margin:48px auto;padding:clamp(18px,4vw,34px);max-width:1050px;border:2px solid #ead8e8;border-radius:26px;background:linear-gradient(145deg,#fff8fb,#f5f0ff);box-shadow:0 14px 38px #73557a18;font-family:inherit}
@@ -1304,12 +1306,114 @@ document.addEventListener('DOMContentLoaded',()=>{
 })();
 </script>
 
-</body></html>');
-    win.document.close();win.focus();setTimeout(()=>win.print(),350);
+<!-- DAY 36: FORTUNE COOKIE FACTORY + UNEXPECTED ADVENTURES -->
+<style>
+#bgDay36FortuneFactory{max-width:1050px;margin:48px auto;padding:clamp(18px,4vw,34px);border:2px solid #ead8e8;border-radius:26px;background:linear-gradient(145deg,#fff9f5,#f5f0ff);color:#4d3c55;box-shadow:0 14px 38px #73557a18;font-family:inherit}
+#bgDay36FortuneFactory *{box-sizing:border-box}
+#bgDay36FortuneFactory .d36-kicker{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#98769a}
+#bgDay36FortuneFactory h2{font-size:clamp(1.65rem,4vw,2.45rem);line-height:1.12;margin:9px 0;color:#503c58}
+#bgDay36FortuneFactory .d36-intro{max-width:700px;line-height:1.65;color:#6d5c72}
+#bgDay36FortuneFactory .d36-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:23px}
+#bgDay36FortuneFactory .d36-card{background:#fff;border:1px solid #eadce9;border-radius:20px;padding:20px;box-shadow:0 6px 18px #6a4b6b0b}
+#bgDay36FortuneFactory .d36-icon{font-size:2.25rem;display:block;margin-bottom:8px}
+#bgDay36FortuneFactory h3{margin:4px 0 8px;font-size:1.2rem;color:#59425f}
+#bgDay36FortuneFactory .d36-card p{color:#786a7d;line-height:1.5;font-size:.93rem}
+#bgDay36FortuneFactory .d36-action{border:0;border-radius:999px;background:#8c668f;color:#fff;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 5px 12px #8c668f25}
+#bgDay36FortuneFactory .d36-action:hover{filter:brightness(1.06);transform:translateY(-1px)}
+#bgDay36FortuneFactory .d36-action:focus-visible{outline:3px solid #bd91c8;outline-offset:3px}
+#bgDay36FortuneFactory .d36-result{margin-top:16px;min-height:118px;border-radius:16px;padding:17px;background:#fff7fb;border:1px dashed #e2c5dc;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.6;color:#614d67}
+#bgDay36FortuneFactory .d36-result strong{display:block;color:#795580;margin-bottom:5px}
+#bgDay36FortuneFactory .d36-cookie{font-size:2.7rem;display:block;transition:transform .25s}
+#bgDay36FortuneFactory .d36-cookie.d36-crack{animation:d36shake .55s ease}
+#bgDay36FortuneFactory .d36-adventure{background:#f5f1ff;border-color:#ded3f0}
+#bgDay36FortuneFactory .d36-adventure .d36-result{background:#fff;border-color:#d8c8ee}
+#bgDay36FortuneFactory .d36-foot{font-size:.8rem;color:#8b7b90;margin-top:16px;text-align:center}
+@keyframes d36shake{0%,100%{transform:rotate(0) scale(1)}20%{transform:rotate(-13deg) scale(1.12)}40%{transform:rotate(13deg) scale(1.12)}60%{transform:rotate(-8deg)}80%{transform:rotate(8deg)}}
+@media(prefers-reduced-motion:reduce){#bgDay36FortuneFactory .d36-cookie.d36-crack{animation:none}}
+</style>
+
+<section id="bgDay36FortuneFactory" aria-labelledby="d36-title">
+  <div class="d36-kicker">Day 36 · A little luck, a little mischief</div>
+  <h2 id="d36-title">The Fortune Cookie Factory 🥠</h2>
+  <p class="d36-intro">Madam, your daily fortunes have arrived! Crack a cookie for a prediction from your extremely biased boyfriend. Or let the Adventure Department plan a completely unexpected little outing.</p>
+
+  <div class="d36-grid">
+    <article class="d36-card">
+      <span class="d36-icon" id="d36-cookieIcon" aria-hidden="true">🥠</span>
+      <h3>Fortune Cookie</h3>
+      <p>One tiny cookie. One questionable prediction. Absolutely no scientific evidence.</p>
+      <button class="d36-action" type="button" id="d36-crack">Crack My Cookie ✨</button>
+      <div class="d36-result" id="d36-fortune" role="status" aria-live="polite">Your fortune is hiding inside. Go on, crack it!</div>
+    </article>
+
+    <article class="d36-card d36-adventure">
+      <span class="d36-icon" aria-hidden="true">🎟️</span>
+      <h3>Unexpected Adventure</h3>
+      <p>Feeling spontaneous? Get a random mini-adventure for the two of you.</p>
+      <button class="d36-action" type="button" id="d36-adventureBtn">Surprise Our Day 🚀</button>
+      <div class="d36-result" id="d36-adventure" role="status" aria-live="polite">Your next little adventure is waiting to be discovered.</div>
+    </article>
+  </div>
+  <div class="d36-foot">Official disclaimer: Boyfriend may insist that every adventure includes snacks. 🧁</div>
+</section>
+
+<script>
+(function(){
+  const root=document.getElementById('bgDay36FortuneFactory');
+  if(!root || root.dataset.ready==='yes') return;
+  root.dataset.ready='yes';
+
+  const fortunes=[
+    'A handsome idiot is thinking about you right now. Unfortunately, he is your boyfriend. 😂',
+    'Today you will look exceptionally beautiful. Scientists are still investigating why. ✨',
+    'Your snack luck is excellent. You may legally claim one bite of anything your boyfriend orders. 🍟',
+    'Warning: Someone may randomly miss you and become extra annoying. 📱',
+    'Your lucky number is 1. That is the number of boys allowed to love you. ❤️',
+    'A surprise smile is heading your way. Source: your boyfriend being silly again. 🙈',
+    'The universe has confirmed it: you are the favourite notification on one boy’s phone. 💌',
+    'Your future contains laughter, good food, and someone asking “Are you hungry?” every 20 minutes. 🥹'
+  ];
+  const adventures=[
+    ['The Mystery Snack Mission','Pick a snack neither of you has tried before. Rate it like two very serious food critics. 🍡'],
+    ['The Colour Hunt','Choose a colour. Go for a little walk and find five things in that colour. Bonus points for a matching dessert. 🌸'],
+    ['The No-Plan Mini Date','Flip a coin to decide: left or right at the next turn. Keep wandering until you find a cute place to stop. 🗺️'],
+    ['The Photo Detective','Take turns clicking three random pictures. The other person has to invent a dramatic backstory for each one. 📸'],
+    ['The Playlist Swap','Each of you picks one song for the other. Listen together and explain the choice. 🎧'],
+    ['The Dessert Expedition','Find a new dessert place, order one thing to share, and argue politely about who gets the last bite. 🍰'],
+    ['The Tiny Tourist Day','Pretend you are tourists in your own city. Visit one place you have both passed but never explored. 🎟️'],
+    ['The Secret Compliment Walk','During a short walk, each person must give the other three compliments without repeating a word. 💗'],
+    ['The Bookstore Challenge','Pick a book cover for each other. Explain why that cover matches the other person. 📚'],
+    ['The Sunset Pause','Find a peaceful spot, put phones away for ten minutes, and just enjoy being together. 🌇']
+  ];
+
+  const fortuneBox=root.querySelector('#d36-fortune');
+  const cookie=root.querySelector('#d36-cookieIcon');
+  const adventureBox=root.querySelector('#d36-adventure');
+  let lastFortune=-1, lastAdventure=-1;
+
+  function pickDifferent(list,last){
+    if(list.length<2) return 0;
+    let n=Math.floor(Math.random()*list.length);
+    while(n===last) n=Math.floor(Math.random()*list.length);
+    return n;
+  }
+
+  root.querySelector('#d36-crack').addEventListener('click',function(){
+    const n=pickDifferent(fortunes,lastFortune);
+    lastFortune=n;
+    cookie.classList.remove('d36-crack');
+    void cookie.offsetWidth;
+    cookie.classList.add('d36-crack');
+    fortuneBox.innerHTML='<div><strong>🥠 Your fortune says…</strong>'+fortunes[n]+'</div>';
+  });
+
+  root.querySelector('#d36-adventureBtn').addEventListener('click',function(){
+    const n=pickDifferent(adventures,lastAdventure);
+    lastAdventure=n;
+    adventureBox.innerHTML='<div><strong>'+adventures[n][0]+'</strong>'+adventures[n][1]+'</div>';
   });
 })();
 </script>
-
 
 </body>
 </html>
