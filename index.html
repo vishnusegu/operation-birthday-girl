@@ -1541,5 +1541,164 @@ document.addEventListener('DOMContentLoaded',()=>{
 </script>
 
 
+
+
+
+<!-- DAY 38A: BOYFRIEND'S BROWSER HISTORY -->
+<style>
+#bgDay38BrowserHistory{max-width:1000px;margin:48px auto;padding:clamp(18px,4vw,34px);border:2px solid #e7d8ed;border-radius:26px;background:linear-gradient(145deg,#fff9fc,#f3f0ff);color:#4e3d58;box-shadow:0 14px 38px #73557a18;font-family:inherit}
+#bgDay38BrowserHistory *{box-sizing:border-box}
+#bgDay38BrowserHistory .d38-kicker{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#98769a}
+#bgDay38BrowserHistory h2{font-size:clamp(1.65rem,4vw,2.35rem);line-height:1.12;margin:9px 0;color:#503c58}
+#bgDay38BrowserHistory .d38-intro{max-width:700px;line-height:1.65;color:#6d5c72}
+#bgDay38BrowserHistory .d38-browser{overflow:hidden;border:1px solid #e7d9e9;border-radius:18px;background:#fff;box-shadow:0 8px 22px #63466b10;margin-top:20px}
+#bgDay38BrowserHistory .d38-browserbar{display:flex;align-items:center;gap:7px;padding:12px 15px;background:#f3edf5;border-bottom:1px solid #e8dfea}
+#bgDay38BrowserHistory .d38-dot{width:9px;height:9px;border-radius:50%;background:#d9a9bf}
+#bgDay38BrowserHistory .d38-address{flex:1;min-width:0;margin-left:8px;padding:7px 12px;border-radius:999px;background:#fff;color:#88798d;font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bgDay38BrowserHistory .d38-searches{padding:17px;display:grid;gap:9px}
+#bgDay38BrowserHistory .d38-search{width:100%;text-align:left;border:1px solid #eee3ef;border-radius:13px;background:#fff;padding:13px 15px;color:#55445d;font:inherit;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#bgDay38BrowserHistory .d38-search:hover,#bgDay38BrowserHistory .d38-search[aria-pressed="true"]{background:#fff5fa;border-color:#dcb8d5}
+#bgDay38BrowserHistory .d38-search:focus-visible,#bgDay38BrowserHistory .d38-secret:focus-visible{outline:3px solid #bd91c8;outline-offset:3px}
+#bgDay38BrowserHistory .d38-search small{color:#a18ba4;font-size:.72rem;white-space:nowrap}
+#bgDay38BrowserHistory .d38-answer{min-height:88px;margin:0 17px 17px;padding:16px;border-radius:14px;background:#f8f3fb;color:#68536f;line-height:1.6}
+#bgDay38BrowserHistory .d38-answer strong{display:block;margin-bottom:5px;color:#795580}
+#bgDay38BrowserHistory .d38-secret{display:block;margin:0 17px 17px;border:1px dashed #c79ab9;background:#fff4f8;color:#8d5474;border-radius:999px;padding:10px 15px;font:inherit;font-weight:800;cursor:pointer}
+#bgDay38BrowserHistory .d38-foot{margin-top:13px;text-align:center;color:#8b7b90;font-size:.8rem}
+</style>
+
+<section id="bgDay38BrowserHistory" aria-labelledby="d38-browser-title">
+  <div class="d38-kicker">Day 38 · Incognito mode failed spectacularly</div>
+  <h2 id="d38-browser-title">Boyfriend's Browser History 💻</h2>
+  <p class="d38-intro">Madam, we recovered the boyfriend's recent searches. He claims these are for research purposes. The investigation team is not convinced. Tap a search to inspect the results.</p>
+  <div class="d38-browser">
+    <div class="d38-browserbar">
+      <span class="d38-dot"></span><span class="d38-dot"></span><span class="d38-dot"></span>
+      <div class="d38-address">🔒 boyfriend-brain.local / recent-searches</div>
+    </div>
+    <div class="d38-searches">
+      <button class="d38-search" type="button" data-history="hungry" aria-pressed="false"><span>🔎 How to know if girlfriend is hungry?</span><small>Just now</small></button>
+      <button class="d38-search" type="button" data-history="smile" aria-pressed="false"><span>🔎 100 ways to make her smile</span><small>2 min ago</small></button>
+      <button class="d38-search" type="button" data-history="okay" aria-pressed="false"><span>🔎 Is saying “okay” dangerous?</span><small>5 min ago</small></button>
+      <button class="d38-search" type="button" data-history="survive" aria-pressed="false"><span>🔎 How to survive when she says “nothing”</span><small>Yesterday</small></button>
+      <button class="d38-search" type="button" data-history="text" aria-pressed="false"><span>🔎 Should I text her again or act normal?</span><small>Yesterday</small></button>
+      <button class="d38-search" type="button" data-history="gift" aria-pressed="false"><span>🔎 Cute surprise ideas for my favourite human</span><small>Last week</small></button>
+    </div>
+    <div class="d38-answer" id="d38-historyAnswer" role="status" aria-live="polite"><strong>Search results will appear here…</strong>Choose any suspicious search above.</div>
+    <button class="d38-secret" id="d38-secretTab" type="button">🗂️ OPEN SECRET TAB · DO NOT OPEN</button>
+  </div>
+  <div class="d38-foot">Browser privacy report: 0% privacy, 100% girlfriend-related activity. 😂</div>
+</section>
+
+<script>
+(function(){
+  const root=document.getElementById('bgDay38BrowserHistory');
+  if(!root || root.dataset.ready==='yes') return;
+  root.dataset.ready='yes';
+  const answer=root.querySelector('#d38-historyAnswer');
+  const details={
+    hungry:['🥪 Investigation result','If she says “I am not hungry”, offer food anyway. If she says “I am hungry”, already start looking for snacks. This is an advanced survival technique.'],
+    smile:['😊 Search results','Step 1: Send a silly message. Step 2: Remind her she is adorable. Step 3: Repeat until smile detected.'],
+    okay:['⚠️ Critical warning','The word “okay” has 47 possible meanings. Context is unavailable. Proceed with kindness, snacks and extreme caution.'],
+    survive:['🕵️ Survival guide','Do not panic. Listen carefully. Ask gently. Never reply “then why are you saying nothing?” The research team strongly advises against it.'],
+    text:['📱 Expert recommendation','Text her. You miss her. Acting mysterious is unnecessary and frankly exhausting.'],
+    gift:['🎁 Search results','Ideas include flowers, a tiny surprise, her favourite snack, and reminding her that she is loved every single day.']
+  };
+  root.querySelectorAll('[data-history]').forEach(btn=>btn.addEventListener('click',()=>{
+    root.querySelectorAll('[data-history]').forEach(b=>b.setAttribute('aria-pressed','false'));
+    btn.setAttribute('aria-pressed','true');
+    const item=details[btn.dataset.history];
+    if(item) answer.innerHTML='<div><strong>'+item[0]+'</strong>'+item[1]+'</div>';
+  }));
+  root.querySelector('#d38-secretTab').addEventListener('click',()=>{
+    root.querySelectorAll('[data-history]').forEach(b=>b.setAttribute('aria-pressed','false'));
+    answer.innerHTML='<div><strong>🔐 SECRET TAB FOUND</strong>Search history deleted. Unfortunately, thoughts about you cannot be deleted. You are permanently pinned to the top of this idiot’s mind. ❤️</div>';
+  });
+})();
+</script>
+
+<!-- DAY 38B: GIRLFRIEND'S TV REMOTE -->
+<style>
+#bgDay38TvRemote{max-width:1000px;margin:48px auto;padding:clamp(18px,4vw,34px);border:2px solid #e8d8e9;border-radius:26px;background:linear-gradient(145deg,#fff8f6,#f5f0ff);color:#4e3d58;box-shadow:0 14px 38px #73557a18;font-family:inherit}
+#bgDay38TvRemote *{box-sizing:border-box}
+#bgDay38TvRemote .d38-kicker{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#98769a}
+#bgDay38TvRemote h2{font-size:clamp(1.65rem,4vw,2.35rem);line-height:1.12;margin:9px 0;color:#503c58}
+#bgDay38TvRemote .d38-intro{max-width:700px;line-height:1.65;color:#6d5c72}
+#bgDay38TvRemote .d38-tv-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(210px,.75fr);gap:18px;align-items:stretch;margin-top:22px}
+#bgDay38TvRemote .d38-screen{min-height:300px;border:9px solid #4c4055;border-radius:24px;background:linear-gradient(145deg,#352d40,#59415f);color:#fff7ff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;box-shadow:0 12px 25px #4b3c551f}
+#bgDay38TvRemote .d38-screen-icon{font-size:3rem;margin-bottom:10px}
+#bgDay38TvRemote .d38-screen-label{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#e0c4e7}
+#bgDay38TvRemote .d38-screen-message{font-size:1.12rem;line-height:1.55;margin:12px 0 0;max-width:450px}
+#bgDay38TvRemote .d38-screen-sub{font-size:.8rem;color:#d8c9df;margin-top:12px}
+#bgDay38TvRemote .d38-remote{background:#fff;border:1px solid #e8dce9;border-radius:23px;padding:17px;box-shadow:0 8px 22px #63466b10}
+#bgDay38TvRemote .d38-remote-head{text-align:center;font-size:.75rem;font-weight:850;letter-spacing:.12em;color:#8b718e;margin-bottom:14px}
+#bgDay38TvRemote .d38-controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#bgDay38TvRemote .d38-control{min-height:82px;border:1px solid #eaddec;border-radius:15px;background:#fff8fc;color:#5c4962;padding:10px 8px;font:inherit;font-size:.83rem;font-weight:750;cursor:pointer}
+#bgDay38TvRemote .d38-control span{display:block;font-size:1.45rem;margin-bottom:5px}
+#bgDay38TvRemote .d38-control:hover{background:#f7eaf4;border-color:#d9b8d5}
+#bgDay38TvRemote .d38-control:focus-visible,#bgDay38TvRemote .d38-power:focus-visible{outline:3px solid #bd91c8;outline-offset:3px}
+#bgDay38TvRemote .d38-power{display:block;width:100%;margin-top:10px;border:0;border-radius:999px;background:#6c536f;color:white;padding:11px 14px;font:inherit;font-weight:850;cursor:pointer}
+#bgDay38TvRemote .d38-remote-note{font-size:.76rem;color:#927f96;text-align:center;margin:13px 0 0;line-height:1.45}
+@media(max-width:650px){#bgDay38TvRemote .d38-tv-layout{grid-template-columns:1fr}#bgDay38TvRemote .d38-screen{min-height:240px}}
+</style>
+
+<section id="bgDay38TvRemote" aria-labelledby="d38-tv-title">
+  <div class="d38-kicker">Day 38 · Madam has the remote now</div>
+  <h2 id="d38-tv-title">Girlfriend's TV Remote 📺</h2>
+  <p class="d38-intro">One boyfriend. One television. One very powerful remote. Madam, you are now authorised to control this man's imaginary settings. Please use your powers irresponsibly.</p>
+  <div class="d38-tv-layout">
+    <div class="d38-screen" role="status" aria-live="polite">
+      <div class="d38-screen-icon" id="d38-tvIcon">📺</div>
+      <div class="d38-screen-label" id="d38-tvLabel">BOYFRIEND CHANNEL · LIVE</div>
+      <p class="d38-screen-message" id="d38-tvMessage">Welcome, Boss Lady. Select a button on your remote to control the boyfriend.</p>
+      <div class="d38-screen-sub" id="d38-tvSub">Current settings: Slightly annoying · Completely in love</div>
+    </div>
+    <div class="d38-remote">
+      <div class="d38-remote-head">♡ OFFICIAL GIRLFRIEND REMOTE ♡</div>
+      <div class="d38-controls">
+        <button class="d38-control" type="button" data-tv="mute"><span>🔇</span>Mute his jokes</button>
+        <button class="d38-control" type="button" data-tv="romance"><span>💗</span>Romance +100</button>
+        <button class="d38-control" type="button" data-tv="snacks"><span>🍟</span>Snack mode</button>
+        <button class="d38-control" type="button" data-tv="hug"><span>🧸</span>Hug delivery</button>
+        <button class="d38-control" type="button" data-tv="replay"><span>🔁</span>Replay cute moment</button>
+        <button class="d38-control" type="button" data-tv="drama"><span>🎭</span>Drama mode</button>
+      </div>
+      <button class="d38-power" type="button" id="d38-tvPower">⏻ POWER OFF BOYFRIEND</button>
+      <p class="d38-remote-note">Fictional remote only. Actual boyfriend remains fully operational and may still ask for snacks.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  const root=document.getElementById('bgDay38TvRemote');
+  if(!root || root.dataset.ready==='yes') return;
+  root.dataset.ready='yes';
+  const icon=root.querySelector('#d38-tvIcon');
+  const label=root.querySelector('#d38-tvLabel');
+  const message=root.querySelector('#d38-tvMessage');
+  const sub=root.querySelector('#d38-tvSub');
+  const responses={
+    mute:['🔇','SILENT MODE ACTIVATED','Boyfriend’s terrible jokes have been muted. He is now communicating through dramatic eye contact.','Volume: 0 · Love: Still maximum'],
+    romance:['💗','ROMANCE LEVEL: 1000%','Warning: Boyfriend is now sending extra compliments and looking at you like you invented the stars.','Romance: Maximum · Dignity: Slightly reduced'],
+    snacks:['🍟','SNACK MODE ACTIVATED','Boyfriend has been dispatched to locate snacks. Madam gets first choice and the biggest portion.','Snack priority: Girlfriend first'],
+    hug:['🧸','HUG DELIVERY DISPATCHED','A giant virtual hug is on its way. Estimated arrival: immediately. Please keep arms available.','Delivery status: Wrapped in affection'],
+    replay:['🔁','REPLAYING FAVOURITE MOMENT','Playing the memory of the first time he realised you were someone very special. He would choose that moment again.','Replay count: Unlimited'],
+    drama:['🎭','DRAMA MODE: ON','Boyfriend is staring out of an imaginary rainy window, whispering: “She has not replied in 4 minutes…”','Drama level: Award-winning']
+  };
+  root.querySelectorAll('[data-tv]').forEach(btn=>btn.addEventListener('click',()=>{
+    const r=responses[btn.dataset.tv];
+    if(!r)return;
+    icon.textContent=r[0];label.textContent=r[1];message.textContent=r[2];sub.textContent=r[3];
+  }));
+  root.querySelector('#d38-tvPower').addEventListener('click',()=>{
+    icon.textContent='💤';
+    label.textContent='BOYFRIEND: SLEEP MODE';
+    message.textContent='Boyfriend has powered down. Just kidding. He is still thinking about you in the background. This device cannot uninstall love.';
+    sub.textContent='Power: Fake OFF · Love: Permanently ON';
+  });
+})();
+</script>
+
+
 </body>
 </html>
