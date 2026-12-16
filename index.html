@@ -1415,5 +1415,131 @@ document.addEventListener('DOMContentLoaded',()=>{
 })();
 </script>
 
+
+
+
+<!-- DAY 37: WHAT'S INSIDE BOYFRIEND'S HEAD -->
+<style>
+#bgDay37BrainScan{max-width:1000px;margin:48px auto;padding:clamp(18px,4vw,34px);border:2px solid #e8d8ee;border-radius:26px;background:linear-gradient(145deg,#fff8fc,#f2efff);color:#4e3d58;box-shadow:0 14px 38px #73557a18;font-family:inherit}
+#bgDay37BrainScan *{box-sizing:border-box}
+#bgDay37BrainScan .d37-kicker{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#98769a}
+#bgDay37BrainScan h2{font-size:clamp(1.65rem,4vw,2.4rem);line-height:1.12;margin:9px 0;color:#503c58}
+#bgDay37BrainScan .d37-intro{max-width:700px;line-height:1.65;color:#6d5c72}
+#bgDay37BrainScan .d37-lab{display:grid;grid-template-columns:minmax(170px,.8fr) minmax(240px,1.2fr);gap:20px;align-items:center;margin-top:22px}
+#bgDay37BrainScan .d37-brain-wrap{display:grid;place-items:center;min-height:210px;background:#fff;border:1px solid #eadce9;border-radius:22px;padding:16px}
+#bgDay37BrainScan .d37-brain{font-size:clamp(5rem,13vw,8rem);line-height:1;filter:drop-shadow(0 8px 8px #a77ba533);display:block}
+#bgDay37BrainScan .d37-brain.d37-scanning{animation:d37pulse .65s ease-in-out infinite alternate}
+#bgDay37BrainScan .d37-console{background:#302a3c;color:#fff7ff;border-radius:20px;padding:20px;min-height:210px;display:flex;flex-direction:column;justify-content:center}
+#bgDay37BrainScan .d37-console-label{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#d9bfe6}
+#bgDay37BrainScan .d37-status{font-size:1.05rem;line-height:1.5;margin:10px 0}
+#bgDay37BrainScan .d37-progress{height:9px;border-radius:99px;background:#5d5268;overflow:hidden;margin:8px 0 14px}
+#bgDay37BrainScan .d37-progress span{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#f5b8d3,#c7a8f2);transition:width .18s}
+#bgDay37BrainScan .d37-scan{align-self:flex-start;border:0;border-radius:999px;background:#edc4dc;color:#50364f;padding:12px 18px;font:inherit;font-weight:850;cursor:pointer}
+#bgDay37BrainScan .d37-scan:disabled{opacity:.65;cursor:wait}
+#bgDay37BrainScan .d37-result{margin-top:16px;min-height:100px;border-radius:16px;padding:17px;background:#fff7fb;border:1px dashed #e2c5dc;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.6;color:#614d67}
+#bgDay37BrainScan .d37-result strong{display:block;color:#795580;margin-bottom:5px}
+#bgDay37BrainScan .d37-count{margin-top:12px;text-align:center;font-size:.8rem;color:#897990}
+#bgDay37BrainScan .d37-note{margin-top:16px;text-align:center;color:#897990;font-size:.8rem}
+@keyframes d37pulse{from{transform:scale(1) rotate(-4deg)}to{transform:scale(1.1) rotate(4deg)}}
+@media(max-width:620px){#bgDay37BrainScan .d37-lab{grid-template-columns:1fr}#bgDay37BrainScan .d37-brain-wrap{min-height:150px}}
+@media(prefers-reduced-motion:reduce){#bgDay37BrainScan .d37-brain.d37-scanning{animation:none}#bgDay37BrainScan .d37-progress span{transition:none}}
+</style>
+
+<section id="bgDay37BrainScan" aria-labelledby="d37-title">
+  <div class="d37-kicker">Day 37 · Classified boyfriend research facility</div>
+  <h2 id="d37-title">What's Going On Inside Boyfriend's Head? 🧠</h2>
+  <p class="d37-intro">Madam, we have obtained temporary access to the boyfriend's brain. The scan may reveal random thoughts, snack-related distractions, and an unreasonable amount of thinking about one particular girl.</p>
+
+  <div class="d37-lab">
+    <div class="d37-brain-wrap">
+      <span class="d37-brain" id="d37-brain" aria-hidden="true">🧠</span>
+    </div>
+    <div class="d37-console">
+      <div class="d37-console-label">Boyfriend brain scanner · Live diagnostics</div>
+      <p class="d37-status" id="d37-status" role="status" aria-live="polite">Scanner ready. Madam, press the button to investigate the suspicious amount of love.</p>
+      <div class="d37-progress" aria-hidden="true"><span id="d37-progressFill"></span></div>
+      <button class="d37-scan" id="d37-scanBtn" type="button">SCAN BOYFRIEND'S BRAIN 🔍</button>
+    </div>
+  </div>
+
+  <div class="d37-result" id="d37-result" aria-live="polite">🔒 Scan results are classified. Only the girlfriend has clearance.</div>
+  <div class="d37-count" id="d37-count">Scans completed: 0 · Secret discoveries: 0</div>
+  <p class="d37-note">Research disclaimer: Results are scientifically questionable but emotionally accurate. 😂❤️</p>
+</section>
+
+<script>
+(function(){
+  const root=document.getElementById('bgDay37BrainScan');
+  if(!root || root.dataset.ready==='yes') return;
+  root.dataset.ready='yes';
+  const scanBtn=root.querySelector('#d37-scanBtn');
+  const brain=root.querySelector('#d37-brain');
+  const status=root.querySelector('#d37-status');
+  const fill=root.querySelector('#d37-progressFill');
+  const result=root.querySelector('#d37-result');
+  const count=root.querySelector('#d37-count');
+  const thoughts=[
+    'I wonder what she is doing right now. 🤔',
+    'Should I text her? Wait… I literally just texted her. 📱',
+    'Food is important. But she is more important. Slightly. 🍕',
+    'I hope she is smiling. I should do something silly. 😊',
+    'How did I get so lucky? No, seriously. How? 🍀',
+    'Need to remember that one tiny thing she mentioned three weeks ago. 📝',
+    'If she says “I am fine”, investigate gently. This is advanced boyfriend science. 🕵️',
+    'I should plan something nice for her. And maybe get dessert. 🍰',
+    'Her laugh is my favourite background music. 🎶',
+    'I wonder if she knows how much I adore her. (The answer is: probably not enough.) 💗'
+  ];
+  let scans=0, secrets=0, lastThought=-1, busy=false;
+  function chooseThought(){
+    let n=Math.floor(Math.random()*thoughts.length);
+    if(thoughts.length>1){while(n===lastThought)n=Math.floor(Math.random()*thoughts.length);}
+    lastThought=n;
+    return thoughts[n];
+  }
+  scanBtn.addEventListener('click',()=>{
+    if(busy)return;
+    busy=true;
+    scanBtn.disabled=true;
+    brain.classList.add('d37-scanning');
+    result.textContent='Analysing boyfriend thoughts… please do not feed the brain snacks during scanning.';
+    const stages=[
+      [12,'Connecting to boyfriend.exe…'],
+      [37,'Downloading random thoughts… 37%'],
+      [68,'Detecting snack cravings… 68%'],
+      [91,'Checking girlfriend-related brain activity… 91%'],
+      [100,'Scan complete. Preparing highly confidential results…']
+    ];
+    let i=0;
+    fill.style.width='0%';
+    function nextStage(){
+      if(i>=stages.length){
+        scans++;
+        const rare=Math.random()<0.20;
+        if(rare){
+          secrets++;
+          result.innerHTML='<div><strong>🚨 RARE SECRET CONFESSION UNLOCKED</strong>Warning: 99.9% of available brain space is occupied by one girl. System refuses to uninstall her. 💗</div>';
+          status.textContent='ALERT: Excessive girlfriend occupation detected. No treatment recommended.';
+        }else{
+          result.innerHTML='<div><strong>🧠 Thought successfully recovered…</strong>'+chooseThought()+'</div>';
+          status.textContent='Scan complete. Brain is functioning normally-ish. Girlfriend remains the top priority.';
+        }
+        count.textContent='Scans completed: '+scans+' · Secret discoveries: '+secrets;
+        brain.classList.remove('d37-scanning');
+        scanBtn.disabled=false;
+        busy=false;
+        return;
+      }
+      const stage=stages[i++];
+      fill.style.width=stage[0]+'%';
+      status.textContent=stage[1];
+      window.setTimeout(nextStage,stage[0]===100?280:420);
+    }
+    nextStage();
+  });
+})();
+</script>
+
+
 </body>
 </html>
