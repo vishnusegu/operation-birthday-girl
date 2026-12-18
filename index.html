@@ -1700,5 +1700,213 @@ document.addEventListener('DOMContentLoaded',()=>{
 </script>
 
 
+
+
+
+<!-- DAY 39: BOYFRIEND BUG TRACKER -->
+<style>
+#bgDay39BugTracker{max-width:1020px;margin:48px auto;padding:clamp(18px,4vw,34px);border:2px solid #e4d9ed;border-radius:26px;background:linear-gradient(145deg,#fff9fc,#f1f0ff);color:#4d3d57;box-shadow:0 14px 38px #73557a18;font-family:inherit}
+#bgDay39BugTracker *{box-sizing:border-box}
+#bgDay39BugTracker .d39-kicker{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#98769a}
+#bgDay39BugTracker h2{font-size:clamp(1.65rem,4vw,2.4rem);line-height:1.12;margin:9px 0;color:#503c58}
+#bgDay39BugTracker .d39-intro{max-width:720px;line-height:1.65;color:#6d5c72}
+#bgDay39BugTracker .d39-topline{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+#bgDay39BugTracker .d39-pill{border:1px solid #e6dbea;background:#fff;border-radius:999px;padding:8px 12px;font-size:.76rem;font-weight:800;color:#796580}
+#bgDay39BugTracker .d39-dashboard{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(240px,.9fr);gap:16px;margin-top:20px}
+#bgDay39BugTracker .d39-list{display:grid;gap:9px}
+#bgDay39BugTracker .d39-ticket{display:grid;grid-template-columns:1fr auto;gap:7px 12px;text-align:left;border:1px solid #e9dfeb;border-radius:15px;background:#fff;padding:13px 15px;color:#58465f;font:inherit;cursor:pointer}
+#bgDay39BugTracker .d39-ticket:hover,#bgDay39BugTracker .d39-ticket[aria-pressed="true"]{border-color:#cdaed2;background:#fff7fc}
+#bgDay39BugTracker .d39-ticket:focus-visible,#bgDay39BugTracker .d39-action:focus-visible{outline:3px solid #bd91c8;outline-offset:3px}
+#bgDay39BugTracker .d39-ticket strong{font-size:.88rem}
+#bgDay39BugTracker .d39-ticket small{grid-column:1;color:#88798d;font-size:.77rem}
+#bgDay39BugTracker .d39-status{align-self:center;font-size:.68rem;font-weight:850;border-radius:999px;padding:5px 8px;background:#f4eafa;color:#80558b;white-space:nowrap}
+#bgDay39BugTracker .d39-status.d39-critical{background:#fff0f1;color:#a54f60}
+#bgDay39BugTracker .d39-status.d39-wontfix{background:#fff5e8;color:#946a32}
+#bgDay39BugTracker .d39-panel{border-radius:18px;background:#302a3c;color:#fff7ff;padding:19px;min-height:260px;display:flex;flex-direction:column}
+#bgDay39BugTracker .d39-panel-label{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#d9bfe6}
+#bgDay39BugTracker .d39-panel h3{font-size:1.1rem;margin:10px 0 7px}
+#bgDay39BugTracker .d39-panel p{font-size:.9rem;line-height:1.55;color:#e2d7e7;margin:5px 0 12px}
+#bgDay39BugTracker .d39-panel .d39-evidence{margin-top:auto;padding:12px;border-radius:12px;background:#ffffff12;color:#f3e8f7;font-size:.82rem;line-height:1.5}
+#bgDay39BugTracker .d39-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+#bgDay39BugTracker .d39-action{border:0;border-radius:999px;background:#8c668f;color:white;padding:10px 14px;font:inherit;font-size:.82rem;font-weight:850;cursor:pointer}
+#bgDay39BugTracker .d39-action.alt{background:#eaddec;color:#634d6c}
+#bgDay39BugTracker .d39-action:disabled{opacity:.55;cursor:not-allowed}
+#bgDay39BugTracker .d39-output{margin-top:15px;padding:14px;border:1px dashed #d9c5df;border-radius:14px;background:#fff8fc;color:#68536f;line-height:1.55;min-height:68px}
+#bgDay39BugTracker .d39-cert{display:none;margin-top:18px;padding:22px;border:2px solid #d7c2e4;border-radius:18px;background:linear-gradient(135deg,#fff,#f5edff);text-align:center}
+#bgDay39BugTracker .d39-cert strong{display:block;font-size:clamp(1.1rem,3vw,1.5rem);color:#674d76;margin:8px 0}
+#bgDay39BugTracker .d39-cert p{line-height:1.55;color:#76677d;margin:7px 0}
+#bgDay39BugTracker .d39-cert-mark{font-size:2rem}
+#bgDay39BugTracker .d39-foot{margin-top:15px;text-align:center;color:#8b7b90;font-size:.78rem}
+@media(max-width:680px){#bgDay39BugTracker .d39-dashboard{grid-template-columns:1fr}#bgDay39BugTracker .d39-panel{min-height:220px}}
+</style>
+
+<section id="bgDay39BugTracker" aria-labelledby="d39-title">
+  <div class="d39-kicker">Day 39 · Girlfriend quality assurance division</div>
+  <h2 id="d39-title">Boyfriend Bug Tracker 🐛</h2>
+  <p class="d39-intro">Welcome, QA Lead Madam. One boyfriend has been deployed to production without sufficient testing. Your mission: inspect the reported defects, reproduce the issues, and decide whether this build deserves lifetime support.</p>
+
+  <div class="d39-topline">
+    <span class="d39-pill">PROJECT: BOYFRIEND.EXE</span>
+    <span class="d39-pill">QA LEAD: MADAM 👑</span>
+    <span class="d39-pill" id="d39-openCount">OPEN ISSUES: 5</span>
+  </div>
+
+  <div class="d39-dashboard">
+    <div class="d39-list" aria-label="Reported boyfriend bugs">
+      <button class="d39-ticket" type="button" data-bug="reels" aria-pressed="false">
+        <strong>BF-001 · Sends too many reels</strong><span class="d39-status d39-wontfix">WON'T FIX</span>
+        <small>Suspect keeps forwarding videos with “literally us”.</small>
+      </button>
+      <button class="d39-ticket" type="button" data-bug="missing" aria-pressed="false">
+        <strong>BF-002 · Misses girlfriend excessively</strong><span class="d39-status">BY DESIGN</span>
+        <small>Background process runs 24 hours a day.</small>
+      </button>
+      <button class="d39-ticket" type="button" data-bug="fries" aria-pressed="false">
+        <strong>BF-003 · Steals her food</strong><span class="d39-status d39-critical">CRITICAL</span>
+        <small>Claims he only wanted “one tiny bite”.</small>
+      </button>
+      <button class="d39-ticket" type="button" data-bug="jokes" aria-pressed="false">
+        <strong>BF-004 · Makes terrible jokes</strong><span class="d39-status d39-wontfix">KNOWN ISSUE</span>
+        <small>Laughs at his own jokes before finishing them.</small>
+      </button>
+      <button class="d39-ticket" type="button" data-bug="love" aria-pressed="false">
+        <strong>BF-005 · Falls in love every day</strong><span class="d39-status">WORKING AS INTENDED</span>
+        <small>Repeatedly chooses the same favourite person.</small>
+      </button>
+    </div>
+
+    <div class="d39-panel" aria-live="polite">
+      <div class="d39-panel-label">Selected issue · Awaiting inspection</div>
+      <h3 id="d39-bugTitle">Choose a bug ticket</h3>
+      <p id="d39-bugDesc">Tap any issue on the left to inspect its suspicious behaviour and available test actions.</p>
+      <div class="d39-evidence" id="d39-evidence">EVIDENCE LOCKER · No evidence selected yet.</div>
+      <div class="d39-actions">
+        <button class="d39-action" id="d39-repro" type="button" disabled>REPRODUCE BUG 🔁</button>
+        <button class="d39-action alt" id="d39-assign" type="button" disabled>ASSIGN TO BOYFRIEND 📋</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="d39-output" id="d39-output" role="status" aria-live="polite">QA CONSOLE: Select a ticket to begin testing. Madam's decisions will be treated as final.</div>
+
+  <div class="d39-actions">
+    <button class="d39-action alt" id="d39-secret" type="button">🔐 CHECK SECRET ADMIN TICKET</button>
+    <button class="d39-action" id="d39-certificateBtn" type="button">GENERATE QA CERTIFICATE 🏆</button>
+  </div>
+
+  <div class="d39-cert" id="d39-certificate">
+    <div class="d39-cert-mark">🏆 🐛 🏆</div>
+    <div class="d39-kicker">Official certification · Boyfriend quality assurance</div>
+    <strong>Certified Girlfriend QA Engineer</strong>
+    <p>Successfully tested one boyfriend. Found 143 issues. Still approved for lifetime deployment.</p>
+    <p><b>Final verdict:</b> Approved for production. Known issues accepted. No replacement required. ❤️</p>
+    <div class="d39-kicker">Signed · The Boyfriend Development Team</div>
+  </div>
+
+  <p class="d39-foot">Testing note: This boyfriend may contain bugs, but all affection-related features are working as intended. 😂</p>
+</section>
+
+<script>
+(function(){
+  const root=document.getElementById('bgDay39BugTracker');
+  if(!root || root.dataset.ready==='yes') return;
+  root.dataset.ready='yes';
+
+  const bugs={
+    reels:{
+      title:'BF-001 · Reels delivery overload',
+      desc:'The boyfriend sends reels at an unreasonable frequency, often followed by “this is literally us”.',
+      evidence:'EVIDENCE: 17 reels sent in one evening. 16 contained couples. One was a cat falling off a sofa.',
+      reproduce:'TEST RESULT: Reproduced successfully. Boyfriend sent another reel while the test was running.',
+      assign:'ASSIGNED: Boyfriend must reduce reel volume by 3%. Compliance expected to fail within 24 hours.'
+    },
+    missing:{
+      title:'BF-002 · Excessive missing-you process',
+      desc:'A background service keeps checking whether girlfriend is available, happy, hydrated and thinking of him.',
+      evidence:'EVIDENCE: “I miss you” process active even during a 4-minute conversation break.',
+      reproduce:'TEST RESULT: Reproduced. Asked where she was, despite already knowing she was right there.',
+      assign:'ASSIGNED: Boyfriend ordered to redirect some missing-you energy into planning a cute surprise. No guarantees.'
+    },
+    fries:{
+      title:'BF-003 · Unauthorised French-fry access',
+      desc:'Boyfriend repeatedly steals food from girlfriend’s plate after claiming he does not want any.',
+      evidence:'EVIDENCE: Own fries untouched. Girlfriend’s fries mysteriously reduced by 62%.',
+      reproduce:'TEST RESULT: Reproduced. Boyfriend said “just one” and took three. Critical offence confirmed.',
+      assign:'ASSIGNED: Boyfriend must order an extra portion and surrender the first bite to Madam.'
+    },
+    jokes:{
+      title:'BF-004 · Joke quality below expectations',
+      desc:'Boyfriend makes jokes that are objectively questionable but laughs as if he has won an award.',
+      evidence:'EVIDENCE: Three puns detected. Boyfriend laughed at all three. Girlfriend requested compensation.',
+      reproduce:'TEST RESULT: Reproduced. Joke was so bad that the testing team briefly lost network connectivity.',
+      assign:'ASSIGNED: Boyfriend must attend comedy training. Attendance optional; terrible jokes likely to continue.'
+    },
+    love:{
+      title:'BF-005 · Repeated girlfriend selection',
+      desc:'Boyfriend continues choosing the same girl as his favourite person, every day, without checking alternatives.',
+      evidence:'EVIDENCE: 100% affection uptime. No uninstall option found. Backup copies also in love.',
+      reproduce:'TEST RESULT: Reproduced. Asked him to choose again. He chose her again. And again.',
+      assign:'ASSIGNED: No fix required. Product team confirms this is a permanent feature.'
+    }
+  };
+
+  const title=root.querySelector('#d39-bugTitle');
+  const desc=root.querySelector('#d39-bugDesc');
+  const evidence=root.querySelector('#d39-evidence');
+  const output=root.querySelector('#d39-output');
+  const repro=root.querySelector('#d39-repro');
+  const assign=root.querySelector('#d39-assign');
+  const certificate=root.querySelector('#d39-certificate');
+  let selected=null;
+  let inspected=0;
+
+  function chooseBug(id,button){
+    selected=id;
+    const bug=bugs[id];
+    root.querySelectorAll('[data-bug]').forEach(b=>b.setAttribute('aria-pressed','false'));
+    button.setAttribute('aria-pressed','true');
+    title.textContent=bug.title;
+    desc.textContent=bug.desc;
+    evidence.textContent=bug.evidence;
+    repro.disabled=false;
+    assign.disabled=false;
+    output.textContent='TICKET OPENED: '+id.toUpperCase()+'. Madam, run a reproduction test or assign the issue to the boyfriend.';
+    inspected++;
+    root.querySelector('#d39-openCount').textContent='TICKETS INSPECTED: '+inspected+'/5';
+  }
+
+  root.querySelectorAll('[data-bug]').forEach(button=>{
+    button.addEventListener('click',()=>chooseBug(button.dataset.bug,button));
+  });
+
+  repro.addEventListener('click',()=>{
+    if(!selected)return;
+    output.textContent=bugs[selected].reproduce;
+  });
+
+  assign.addEventListener('click',()=>{
+    if(!selected)return;
+    output.textContent=bugs[selected].assign;
+  });
+
+  root.querySelector('#d39-secret').addEventListener('click',()=>{
+    title.textContent='BF-143 · PERMANENT GIRLFRIEND OCCUPATION';
+    desc.textContent='A mysterious system behaviour has been detected. Boyfriend cannot stop loving girlfriend.';
+    evidence.textContent='SECRET EVIDENCE: 99.9% of available brain space is occupied by one girl. Remaining 0.1% is reserved for snacks.';
+    repro.disabled=false;
+    assign.disabled=false;
+    selected='love';
+    output.textContent='SECRET ADMIN TICKET UNLOCKED: Developers investigated. This is not a bug. It is a permanent feature. ❤️';
+  });
+
+  root.querySelector('#d39-certificateBtn').addEventListener('click',()=>{
+    certificate.style.display='block';
+    certificate.scrollIntoView({behavior:'smooth',block:'nearest'});
+    output.textContent='CERTIFICATE GENERATED: Madam is officially authorised to test, roast and approve this boyfriend for lifetime deployment.';
+  });
+})();
+</script>
+
+
 </body>
 </html>
