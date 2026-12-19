@@ -1908,5 +1908,146 @@ document.addEventListener('DOMContentLoaded',()=>{
 </script>
 
 
+
+<!-- DAY 40: CATCH THE BOYFRIEND -->
+<section id="day40-catch-boyfriend" aria-label="Day 40 Catch the Boyfriend game">
+<style>
+#day40-catch-boyfriend{--cb-ink:#50364d;--cb-pink:#f7d9e7;--cb-rose:#c85d87;--cb-cream:#fff9f2;color:var(--cb-ink);margin:34px auto;padding:clamp(18px,3vw,30px);max-width:980px;border:2px solid #f0c8d9;border-radius:26px;background:linear-gradient(145deg,#fff9f4,#fff0f6 55%,#f5eaff);font-family:inherit;box-shadow:0 12px 35px #8b49621a;position:relative;overflow:hidden}
+#day40-catch-boyfriend *{box-sizing:border-box}
+#day40-catch-boyfriend .cb-kicker{font-size:12px;letter-spacing:2px;font-weight:800;color:#b45b83;text-transform:uppercase}
+#day40-catch-boyfriend h2{font-size:clamp(25px,4vw,38px);line-height:1.12;margin:8px 0;color:#59364f}
+#day40-catch-boyfriend .cb-sub{margin:8px 0 18px;color:#795c70}
+#day40-catch-boyfriend .cb-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0}
+#day40-catch-boyfriend .cb-stat{background:#fff;border:1px solid #f1d5e1;border-radius:14px;padding:10px;text-align:center}
+#day40-catch-boyfriend .cb-stat small{display:block;font-size:11px;color:#98758b;text-transform:uppercase;letter-spacing:1px}
+#day40-catch-boyfriend .cb-stat strong{font-size:21px}
+#day40-catch-boyfriend .cb-arena{height:320px;position:relative;border:2px dashed #e8b6cc;border-radius:20px;background:radial-gradient(circle at 20% 25%,#fff 0 2px,transparent 3px),linear-gradient(135deg,#ffeaf2,#f8eaff);background-size:28px 28px,auto;overflow:hidden;touch-action:manipulation}
+#day40-catch-boyfriend .cb-arena:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#ffffff66,transparent 55%);pointer-events:none}
+#day40-catch-boyfriend .cb-target{position:absolute;z-index:2;left:42%;top:40%;min-width:82px;min-height:82px;border:0;border-radius:24px;background:#fff;box-shadow:0 7px 18px #9b527633;font-size:43px;cursor:pointer;transition:left .18s ease,top .18s ease,transform .15s ease;touch-action:manipulation}
+#day40-catch-boyfriend .cb-target:active{transform:scale(.88)}
+#day40-catch-boyfriend .cb-hint{position:absolute;z-index:1;bottom:12px;left:12px;right:12px;text-align:center;font-size:12px;color:#916c83;pointer-events:none}
+#day40-catch-boyfriend .cb-message{min-height:52px;margin:12px 0;padding:12px 14px;border-radius:14px;background:#fff;color:#68465e;border:1px solid #f2d8e4;font-weight:650;text-align:center;display:flex;align-items:center;justify-content:center}
+#day40-catch-boyfriend .cb-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+#day40-catch-boyfriend .cb-btn{border:0;border-radius:999px;padding:12px 22px;background:#bd5c86;color:white;font-weight:800;cursor:pointer;box-shadow:0 5px 12px #bd5c862b}
+#day40-catch-boyfriend .cb-btn.secondary{background:#fff;color:#995174;border:1px solid #e9bfd0;box-shadow:none}
+#day40-catch-boyfriend .cb-btn:focus-visible,#day40-catch-boyfriend .cb-target:focus-visible{outline:3px solid #7041a0;outline-offset:3px}
+#day40-catch-boyfriend .cb-overlay{position:absolute;z-index:5;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:#fff9f2eF;text-align:center}
+#day40-catch-boyfriend .cb-panel{max-width:480px;background:white;padding:24px;border:1px solid #f0cada;border-radius:22px;box-shadow:0 12px 30px #70415b20}
+#day40-catch-boyfriend .cb-panel h3{font-size:25px;margin:4px 0 10px}
+#day40-catch-boyfriend .cb-panel p{color:#795c70;line-height:1.5}
+#day40-catch-boyfriend .cb-hidden{display:none!important}
+#day40-catch-boyfriend .cb-progress{height:9px;background:#f2dce6;border-radius:99px;overflow:hidden;margin:10px 0 14px}
+#day40-catch-boyfriend .cb-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#d4779d,#a77ad5);transition:width .2s}
+#day40-catch-boyfriend .cb-foot{font-size:12px;text-align:center;color:#9b7b90;margin:12px 0 0}
+@media(max-width:560px){#day40-catch-boyfriend .cb-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#day40-catch-boyfriend .cb-arena{height:290px}#day40-catch-boyfriend .cb-target{min-width:74px;min-height:74px}}
+</style>
+<div class="cb-kicker">Operation: Birthday Girl · Day 40</div>
+<h2>🎮 Catch the Boyfriend!</h2>
+<p class="cb-sub">A tiny boyfriend. A very suspicious amount of running away. Madam, your mission is to catch this fellow. 😂</p>
+<div class="cb-stats" aria-live="polite">
+ <div class="cb-stat"><small>Score</small><strong id="cb-score">0</strong></div>
+ <div class="cb-stat"><small>Lives</small><strong id="cb-lives">❤️❤️❤️</strong></div>
+ <div class="cb-stat"><small>Level</small><strong id="cb-level">1 / 3</strong></div>
+ <div class="cb-stat"><small>Time</small><strong id="cb-time">45s</strong></div>
+</div>
+<div class="cb-progress" aria-label="Game progress"><span id="cb-progress"></span></div>
+<div class="cb-arena" id="cb-arena">
+ <button class="cb-target" id="cb-target" type="button" aria-label="Catch the running boyfriend">🏃🏻‍♂️</button>
+ <div class="cb-hint" id="cb-hint">Tap the boyfriend before he escapes!</div>
+ <div class="cb-overlay" id="cb-overlay">
+  <div class="cb-panel">
+   <div style="font-size:48px">🏃🏻‍♂️💨</div>
+   <h3>Catch me if you can!</h3>
+   <p><b>Level 1:</b> Catch him 5 times.<br><b>Level 2:</b> Stop the snack thief 5 times.<br><b>Level 3:</b> Catch him through 3 ridiculous excuses.<br><br>You have 45 seconds and 3 lives. Every escape costs one heart!</p>
+   <button class="cb-btn" id="cb-start" type="button">START CHASING 💗</button>
+  </div>
+ </div>
+</div>
+<div class="cb-message" id="cb-message" aria-live="polite">“You can't catch me, I'm too handsome!” — the audacity of this man.</div>
+<div class="cb-actions">
+ <button class="cb-btn secondary" id="cb-restart" type="button">↻ Restart game</button>
+</div>
+<p class="cb-foot">Warning: This game may cause uncontrollable laughing and one very tired boyfriend. 😂</p>
+</section>
+<script>
+(function(){
+ const root=document.getElementById('day40-catch-boyfriend'); if(!root || root.dataset.ready) return; root.dataset.ready='1';
+ const $=id=>root.querySelector('#'+id);
+ const arena=$('cb-arena'), target=$('cb-target'), overlay=$('cb-overlay');
+ const scoreEl=$('cb-score'), livesEl=$('cb-lives'), levelEl=$('cb-level'), timeEl=$('cb-time'), progress=$('cb-progress'), message=$('cb-message'), hint=$('cb-hint');
+ const startBtn=$('cb-start'), restartBtn=$('cb-restart');
+ const levels=[
+  {name:'Catch me!',goal:5,emoji:'🏃🏻‍♂️',hint:'He is doing cardio to avoid commitment. Catch him!'},
+  {name:'Snack thief!',goal:5,emoji:'🍕',hint:'He stole your snacks. Recover the evidence!'},
+  {name:'Excuse mode!',goal:3,emoji:'🙈',hint:'He has an excuse for everything. Catch this professional!'}
+ ];
+ const excuses=['“Network issue, madam!” 📶','“I was just checking if you would chase me!” 😭','“My legs moved without permission!” 🏃','“I thought this was hide-and-seek!” 🙃'];
+ let score=0,lives=3,level=0,within=0,time=45,active=false,timer=null,escapeTimer=null;
+ function say(t){message.textContent=t}
+ function update(){
+  scoreEl.textContent=score; livesEl.textContent='❤️'.repeat(lives)+'🖤'.repeat(3-lives);
+  levelEl.textContent=(level+1)+' / 3'; timeEl.textContent=time+'s';
+  const total=levels.slice(0,level).reduce((a,x)=>a+x.goal,0)+within;
+  progress.style.width=(total/13*100)+'%';
+ }
+ function move(){
+  const maxX=Math.max(0,arena.clientWidth-target.offsetWidth-12), maxY=Math.max(0,arena.clientHeight-target.offsetHeight-48);
+  target.style.left=(8+Math.random()*Math.max(0,maxX-8))+'px';
+  target.style.top=(8+Math.random()*Math.max(0,maxY-8))+'px';
+ }
+ function scheduleEscape(){
+  clearTimeout(escapeTimer);
+  if(!active)return;
+  escapeTimer=setTimeout(()=>{
+   if(!active)return;
+   lives--; update();
+   say(level===1?'He escaped with the samosa. THEFT! 😭':level===2?'“I was only going to get water!” — excuse rejected.':'He ran away to avoid a serious relationship discussion. 😂');
+   if(lives<=0){finish(false);return}
+   move(); scheduleEscape();
+  },2300);
+ }
+ function nextLevel(){
+  level++; within=0;
+  if(level>=3){finish(true);return}
+  target.textContent=levels[level].emoji; hint.textContent=levels[level].hint;
+  say(level===1?'LEVEL 2 UNLOCKED: He has stolen your snacks. Get them back! 🍕':'LEVEL 3 UNLOCKED: Excuse generator activated. No excuses accepted! 🙄');
+  update(); move(); scheduleEscape();
+ }
+ function finish(won){
+  active=false; clearInterval(timer);clearTimeout(escapeTimer);
+  target.classList.add('cb-hidden'); overlay.classList.remove('cb-hidden');
+  const best=Math.max(score,Number(localStorage.getItem('cb40Best')||0));
+  try{localStorage.setItem('cb40Best',String(best))}catch(e){}
+  overlay.innerHTML='<div class="cb-panel"><div style="font-size:52px">'+(won?'🏆💗':'😭💨')+'</div><h3>'+(won?'BOYFRIEND CAPTURED!':'THE BOYFRIEND ESCAPED!')+'</h3><p>'+(won?'Congratulations Madam! You caught your boyfriend. Unfortunately, he has no return policy. Lifetime warranty only. 😂❤️':'He escaped this round, Madam! But don’t worry, this fellow is still yours. One more chase? 😂')+'</p><p><b>Final score: '+score+' · Best score: '+best+'</b></p><button class="cb-btn" id="cb-play-again" type="button">PLAY AGAIN 💞</button></div>';
+  $('cb-play-again').addEventListener('click',start);
+  say(won?'Mission complete. Boyfriend successfully retained for lifetime deployment. ❤️':'Mission failed. Boyfriend has requested a rematch.');
+  update();
+ }
+ function start(){
+  clearInterval(timer);clearTimeout(escapeTimer);
+  score=0;lives=3;level=0;within=0;time=45;active=true;
+  overlay.classList.add('cb-hidden');target.classList.remove('cb-hidden');
+  target.textContent=levels[0].emoji;hint.textContent=levels[0].hint;
+  say('GO GO GO! He is making a run for it! 😂');update();move();scheduleEscape();
+  timer=setInterval(()=>{if(!active)return;time--;update();if(time<=0)finish(false)},1000);
+ }
+ target.addEventListener('click',()=>{
+  if(!active)return;
+  clearTimeout(escapeTimer);score++;within++;update();
+  const success=[
+   ['“Aiyo! You are fast!” 😳','“Madam, please respect my athletic talent!” 🏃'],
+   ['“HEY! That was my pizza!” 🍕','“Snack security has failed!” 😭'],
+   excuses
+  ][level];
+  say(success[(score+within+Math.floor(Math.random()*success.length))%success.length]);
+  if(within>=levels[level].goal){nextLevel();return}
+  move();scheduleEscape();
+ });
+ startBtn.addEventListener('click',start);
+ restartBtn.addEventListener('click',start);
+ update();
+})();
+</script>
+
 </body>
 </html>
