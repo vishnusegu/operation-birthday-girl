@@ -2193,5 +2193,425 @@ document.addEventListener('DOMContentLoaded',()=>{
 })();
 </script>
 
+
+<!-- DAY 42: BOYFRIEND DELIVERY SERVICE -->
+<section id="day42-boyfriend-delivery" aria-label="Day 42 Boyfriend Delivery Service game">
+<style>
+#day42-boyfriend-delivery{--bd-ink:#59394d;--bd-pink:#d94e83;max-width:1050px;margin:36px auto;padding:clamp(16px,3vw,30px);border:2px solid #efc4d5;border-radius:25px;background:linear-gradient(145deg,#fffaf4,#ffedf4 60%,#f1edff);color:var(--bd-ink);font-family:inherit;box-shadow:0 14px 36px #8b49621c;overflow:hidden}
+#day42-boyfriend-delivery *{box-sizing:border-box}
+#day42-boyfriend-delivery .bd-kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:850;color:#b45b83}
+#day42-boyfriend-delivery h2{font-size:clamp(25px,4vw,38px);margin:7px 0;color:#71354f;line-height:1.1}
+#day42-boyfriend-delivery .bd-intro{margin:7px 0 17px;color:#805d70}
+#day42-boyfriend-delivery .bd-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
+#day42-boyfriend-delivery .bd-stat{background:#fff;border:1px solid #f1cfdd;border-radius:14px;padding:10px;text-align:center}
+#day42-boyfriend-delivery .bd-stat small{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#a06e85}
+#day42-boyfriend-delivery .bd-stat strong{font-size:21px}
+#day42-boyfriend-delivery .bd-arena{height:390px;position:relative;overflow:hidden;border:3px solid #fff;border-radius:19px;background:linear-gradient(180deg,#d9efff 0 43%,#b9df9f 43% 100%);box-shadow:inset 0 0 0 1px #e8c2d2;touch-action:none}
+#day42-boyfriend-delivery .bd-sun{position:absolute;right:8%;top:8%;font-size:38px}
+#day42-boyfriend-delivery .bd-cloud{position:absolute;top:12%;font-size:28px;opacity:.8}
+#day42-boyfriend-delivery .bd-road{position:absolute;left:0;right:0;bottom:0;height:30%;background:repeating-linear-gradient(90deg,#d6b8a5 0 44px,#cba995 44px 88px);border-top:5px solid #fff8}
+#day42-boyfriend-delivery .bd-road:after{content:"";position:absolute;left:0;right:0;top:48%;border-top:3px dashed #fff9}
+#day42-boyfriend-delivery .bd-home{position:absolute;right:2%;top:7%;font-size:clamp(45px,7vw,68px);filter:drop-shadow(0 4px 3px #775)}
+#day42-boyfriend-delivery .bd-home-label{position:absolute;right:1.5%;top:24%;background:#fff;padding:4px 8px;border-radius:9px;font-size:11px;font-weight:800}
+#day42-boyfriend-delivery .bd-player{position:absolute;left:8%;top:72%;z-index:4;font-size:clamp(36px,5vw,48px);line-height:1;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 3px #5234);transition:top .08s linear,left .08s linear;user-select:none}
+#day42-boyfriend-delivery .bd-item{position:absolute;z-index:2;transform:translate(-50%,-50%);font-size:clamp(25px,4vw,35px);filter:drop-shadow(0 2px 2px #5234);user-select:none}
+#day42-boyfriend-delivery .bd-heart{animation:bdFloat 1.5s ease-in-out infinite}
+#day42-boyfriend-delivery .bd-obstacle{font-size:clamp(28px,4vw,38px)}
+@keyframes bdFloat{0%,100%{transform:translate(-50%,-50%) translateY(0)}50%{transform:translate(-50%,-50%) translateY(-7px)}}
+#day42-boyfriend-delivery .bd-bubble{position:absolute;z-index:5;left:50%;top:4%;transform:translateX(-50%);background:#fffdf7;border:1px solid #e8c0d0;border-radius:14px;padding:7px 12px;font-size:12px;font-weight:750;text-align:center;max-width:75%;box-shadow:0 3px 9px #5734481c}
+#day42-boyfriend-delivery .bd-controls{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+#day42-boyfriend-delivery .bd-control{width:52px;height:48px;border:1px solid #e7b8ca;border-radius:14px;background:#fff;color:#9b456a;font-size:22px;font-weight:900;cursor:pointer;touch-action:none}
+#day42-boyfriend-delivery .bd-btn{border:0;border-radius:999px;padding:12px 19px;background:#d94e83;color:white;font-weight:850;cursor:pointer;box-shadow:0 4px 12px #d94e8333}
+#day42-boyfriend-delivery .bd-btn.alt{background:#fff;color:#a34e70;border:1px solid #e9bfd0;box-shadow:none}
+#day42-boyfriend-delivery .bd-message{min-height:48px;padding:11px 14px;border:1px solid #f1cfdd;background:#fff;border-radius:13px;text-align:center;color:#79586c;font-weight:650}
+#day42-boyfriend-delivery .bd-overlay{position:fixed;inset:0;z-index:99999;background:#321a2dcc;display:flex;align-items:center;justify-content:center;padding:18px}
+#day42-boyfriend-delivery .bd-modal{width:100%;max-width:530px;max-height:90vh;overflow:auto;background:linear-gradient(145deg,#fffaf5,#ffeaf2);border:2px solid #f2bfd0;border-radius:24px;padding:24px;text-align:center;box-shadow:0 20px 60px #1c0c1880}
+#day42-boyfriend-delivery .bd-modal h3{font-size:27px;color:#a63866;margin:5px 0 10px}
+#day42-boyfriend-delivery .bd-modal p{color:#70485d;line-height:1.5}
+#day42-boyfriend-delivery .bd-hidden{display:none!important}
+#day42-boyfriend-delivery .bd-foot{font-size:12px;text-align:center;color:#9b7b90;margin:12px 0 0}
+@media(max-width:550px){#day42-boyfriend-delivery .bd-arena{height:340px}#day42-boyfriend-delivery .bd-stats{grid-template-columns:repeat(3,1fr)}#day42-boyfriend-delivery .bd-stat strong{font-size:17px}}
+</style>
+<div class="bd-kicker">Operation: Birthday Girl · Day 42</div>
+<h2>🚚 Boyfriend Delivery Service</h2>
+<p class="bd-intro">Madam has to reach home safely. Guide this tiny boyfriend, collect 5 hearts and dodge the nonsense on the way! 😂❤️</p>
+<div class="bd-stats" aria-live="polite">
+ <div class="bd-stat"><small>Hearts collected</small><strong id="bd-score">0 / 5</strong></div>
+ <div class="bd-stat"><small>Lives left</small><strong id="bd-lives">❤️❤️❤️</strong></div>
+ <div class="bd-stat"><small>Time left</small><strong id="bd-time">60s</strong></div>
+</div>
+<div class="bd-arena" id="bd-arena" aria-label="Game area. Move the boyfriend with arrow keys or the direction buttons.">
+ <div class="bd-sun">☀️</div><div class="bd-cloud" style="left:12%">☁️</div><div class="bd-cloud" style="left:54%;top:18%">☁️</div>
+ <div class="bd-road"></div><div class="bd-home">🏡</div><div class="bd-home-label">MADAM'S HOME</div>
+ <div class="bd-bubble" id="bd-bubble">Collect all 5 hearts to unlock the home! 💗</div>
+ <div class="bd-player" id="bd-player" aria-label="Boyfriend player">🏃🏻‍♂️</div>
+ <div class="bd-item bd-heart" data-type="heart" style="left:18%;top:29%">💗</div>
+ <div class="bd-item bd-heart" data-type="heart" style="left:38%;top:62%">💗</div>
+ <div class="bd-item bd-heart" data-type="heart" style="left:55%;top:30%">💗</div>
+ <div class="bd-item bd-heart" data-type="heart" style="left:72%;top:67%">💗</div>
+ <div class="bd-item bd-heart" data-type="heart" style="left:88%;top:43%">💗</div>
+ <div class="bd-item bd-obstacle" data-type="obstacle" data-joke="Aiyo, snack distraction! 🍕" style="left:29%;top:43%">🍕</div>
+ <div class="bd-item bd-obstacle" data-type="obstacle" data-joke="Reels trap! Put the phone down, sir. 📱" style="left:48%;top:77%">📱</div>
+ <div class="bd-item bd-obstacle" data-type="obstacle" data-joke="Chores are chasing you now. 🧹" style="left:67%;top:25%">🧹</div>
+ <div class="bd-item bd-obstacle" data-type="obstacle" data-joke="The cat has blocked the route. Negotiate politely. 🐱" style="left:82%;top:79%">🐱</div>
+</div>
+<div class="bd-controls" aria-label="Movement controls">
+ <button class="bd-control" data-move="up" type="button" aria-label="Move up">↑</button>
+ <button class="bd-control" data-move="left" type="button" aria-label="Move left">←</button>
+ <button class="bd-control" data-move="down" type="button" aria-label="Move down">↓</button>
+ <button class="bd-control" data-move="right" type="button" aria-label="Move right">→</button>
+ <button class="bd-btn alt" id="bd-start" type="button">▶ Start / Resume</button>
+ <button class="bd-btn alt" id="bd-restart" type="button">↻ Restart</button>
+</div>
+<div class="bd-message" id="bd-message" aria-live="polite">Use arrow keys or the buttons. Collect 5 hearts and avoid the obstacles!</div>
+<p class="bd-foot">Boyfriend navigation skills: questionable. Love delivery commitment: permanent. 😂</p>
+<div class="bd-overlay" id="bd-overlay" role="dialog" aria-modal="true" aria-labelledby="bd-modal-title">
+ <div class="bd-modal">
+  <div style="font-size:48px">🚚💗🏡</div>
+  <h3 id="bd-modal-title">Madam's Home Delivery!</h3>
+  <p>Guide your tiny boyfriend across the route. Collect all 5 hearts, avoid the obstacles and reach the house. You have 3 lives and 60 seconds.</p>
+  <p><b>Controls:</b> Arrow keys on desktop or the direction buttons on mobile.</p>
+  <button class="bd-btn" id="bd-begin" type="button">START DELIVERY 💞</button>
+ </div>
+</div>
+</section>
+<script>
+(function(){
+ const root=document.getElementById('day42-boyfriend-delivery');if(!root||root.dataset.ready)return;root.dataset.ready='1';
+ const $=id=>root.querySelector('#'+id),arena=$('bd-arena'),player=$('bd-player'),bubble=$('bd-bubble'),overlay=$('bd-overlay');
+ const hearts=[...root.querySelectorAll('[data-type="heart"]')],obstacles=[...root.querySelectorAll('[data-type="obstacle"]')];
+ let x=8,y=72,score=0,lives=3,time=60,active=false,finished=false,tick=null,keys={};
+ const step=3.0;
+ function say(s){$('bd-message').textContent=s}
+ function update(){
+  $('bd-score').textContent=score+' / 5';$('bd-lives').textContent='❤️'.repeat(lives)+'🖤'.repeat(3-lives);$('bd-time').textContent=time+'s';
+  player.style.left=x+'%';player.style.top=y+'%';
+ }
+ function center(el){const r=el.getBoundingClientRect(),a=arena.getBoundingClientRect();return {x:(r.left+r.width/2-a.left)/a.width*100,y:(r.top+r.height/2-a.top)/a.height*100}}
+ function hit(el){const p=center(el),dx=(x-p.x)*arena.clientWidth/100,dy=(y-p.y)*arena.clientHeight/100;return Math.hypot(dx,dy)<31}
+ function end(won){
+  if(finished)return;finished=true;active=false;clearInterval(tick);
+  overlay.classList.remove('bd-hidden');
+  if(won){
+   $('bd-modal-title').textContent='DELIVERY SUCCESSFUL! 🏡❤️';
+   overlay.querySelector('.bd-modal').innerHTML='<div style="font-size:52px">🏡💗🥹</div><h3 id="bd-modal-title">DELIVERY SUCCESSFUL!</h3><p><b>Madam has reached home safely.</b></p><p>This boyfriend has lost all his energy, but is still available for unlimited lifetime service. 😂❤️</p><div style="font-size:42px;margin:12px">🛋️ 💑 🧸</div><p>Secret reward unlocked: your little home together. May it always be full of laughter, snacks and love. ❤️</p><button class="bd-btn" id="bd-play-again" type="button">PLAY AGAIN 💞</button>';
+  }else{
+   $('bd-modal-title').textContent='DELIVERY DELAYED! 😭';
+   overlay.querySelector('.bd-modal').innerHTML='<div style="font-size:52px">🚧😭</div><h3 id="bd-modal-title">DELIVERY DELAYED!</h3><p>The boyfriend got distracted. Madam is still waiting, and this fellow has requested one more chance. 😂</p><button class="bd-btn" id="bd-play-again" type="button">TRY AGAIN 💗</button>';
+  }
+  $('bd-play-again').addEventListener('click',resetAndStart);
+ }
+ function collide(){
+  for(const h of hearts){if(!h.classList.contains('bd-collected')&&hit(h)){h.classList.add('bd-collected');h.style.visibility='hidden';score++;bubble.textContent='Heart collected! '+score+'/5 💗';say(['One heart secured. Boyfriend confidence +10. 😂','Awww, another heart for Madam! ❤️','Heart collected. Delivery is getting romantic. 🥹'][score%3]);if(score===5){bubble.textContent='All hearts collected! Now reach the house! 🏡';say('All 5 hearts collected! Head to Madam’s home on the right. 🏡');}}}
+  for(const o of obstacles){if(o.style.visibility!=='hidden'&&hit(o)){o.style.visibility='hidden';lives--;say(o.dataset.joke+' Lost one life!');bubble.textContent='Ouch! '+lives+' lives left.';if(lives<=0){end(false);return}}}
+  if(score===5&&x>91&&y<34){end(true)}
+  update();
+ }
+ function move(dx,dy){if(!active||finished)return;x=Math.max(5,Math.min(96,x+dx));y=Math.max(10,Math.min(91,y+dy));collide()}
+ function reset(){
+  clearInterval(tick);active=false;finished=false;score=0;lives=3;time=60;x=8;y=72;keys={};
+  hearts.forEach(h=>{h.classList.remove('bd-collected');h.style.visibility='visible'});
+  obstacles.forEach(o=>o.style.visibility='visible');
+  overlay.classList.add('bd-hidden');$('bd-start').textContent='▶ Start / Resume';bubble.textContent='Collect all 5 hearts to unlock the home! 💗';say('Use arrow keys or the buttons. Collect 5 hearts and avoid the obstacles!');update();
+ }
+ function start(){
+  if(finished)reset();if(active)return;active=true;$('bd-start').textContent='⏸ Running';
+  tick=setInterval(()=>{if(!active)return;time--;update();if(time<=0)end(false);},1000);
+ }
+ function resetAndStart(){reset();start()}
+ $('bd-begin').addEventListener('click',()=>{overlay.classList.add('bd-hidden');start()});
+ $('bd-start').addEventListener('click',()=>{if(active){active=false;clearInterval(tick);$('bd-start').textContent='▶ Resume';say('Paused. Take your time, Madam. 💗')}else start()});
+ $('bd-restart').addEventListener('click',resetAndStart);
+ root.querySelectorAll('[data-move]').forEach(btn=>{
+  const dir=btn.dataset.move,delta={up:[0,-step],down:[0,step],left:[-step,0],right:[step,0]}[dir];
+  btn.addEventListener('click',()=>move(...delta));
+  btn.addEventListener('pointerdown',e=>{e.preventDefault();move(...delta)});
+ });
+ const keyMap={ArrowUp:[0,-step],ArrowDown:[0,step],ArrowLeft:[-step,0],ArrowRight:[step,0],w:[0,-step],s:[0,step],a:[-step,0],d:[step,0]};
+ document.addEventListener('keydown',e=>{if(!root.isConnected||!active||!keyMap[e.key])return;e.preventDefault();move(...keyMap[e.key])});
+ update();
+})();
+</script>
+
+
+<!-- DAY 42: BOYFRIEND DELIVERY SERVICE V2 ARCADE UPGRADE -->
+<style>
+#day42-boyfriend-delivery{display:none!important}
+#day42-delivery-v2{max-width:1080px;margin:36px auto;padding:clamp(15px,3vw,28px);border:2px solid #efbfd1;border-radius:26px;background:linear-gradient(145deg,#fffaf5,#ffedf4 58%,#f1edff);color:#603b50;font-family:inherit;box-shadow:0 14px 36px #8b49621c;overflow:hidden}
+#day42-delivery-v2 *{box-sizing:border-box}
+#day42-delivery-v2 .v2-kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:850;color:#b45b83}
+#day42-delivery-v2 h2{font-size:clamp(25px,4vw,39px);margin:7px 0;color:#71354f;line-height:1.1}
+#day42-delivery-v2 .v2-intro{margin:7px 0 15px;color:#805d70}
+#day42-delivery-v2 .v2-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:13px 0}
+#day42-delivery-v2 .v2-stat{background:#fff;border:1px solid #f1cfdd;border-radius:14px;padding:10px;text-align:center}
+#day42-delivery-v2 .v2-stat small{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#a06e85;font-weight:800}
+#day42-delivery-v2 .v2-stat strong{font-size:20px}
+#day42-delivery-v2 .v2-canvas-wrap{position:relative;border:3px solid white;border-radius:19px;overflow:hidden;background:#bce5f3;box-shadow:0 7px 20px #773c571c}
+#day42-delivery-v2 canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:none}
+#day42-delivery-v2 .v2-level-tag{position:absolute;top:10px;left:10px;background:#fffdf0eF;padding:6px 10px;border-radius:12px;font-size:12px;font-weight:850;pointer-events:none}
+#day42-delivery-v2 .v2-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:13px 0}
+#day42-delivery-v2 .v2-pad{display:flex;gap:8px;align-items:center}
+#day42-delivery-v2 .v2-control{width:52px;height:48px;border:1px solid #e7b8ca;border-radius:14px;background:#fff;color:#98476b;font-size:21px;font-weight:900;cursor:pointer;touch-action:none;user-select:none}
+#day42-delivery-v2 .v2-control.jump{width:auto;padding:0 16px;background:#d94e83;color:white;border:0}
+#day42-delivery-v2 .v2-btn{border:0;border-radius:999px;padding:11px 18px;background:#d94e83;color:white;font-weight:850;cursor:pointer}
+#day42-delivery-v2 .v2-btn.alt{background:#fff;color:#a34e70;border:1px solid #e9bfd0}
+#day42-delivery-v2 .v2-message{min-height:47px;padding:11px 14px;border:1px solid #f1cfdd;background:#fff;border-radius:13px;text-align:center;color:#79586c;font-weight:650}
+#day42-delivery-v2 .v2-tip{font-size:12px;color:#98778b;text-align:center;margin:9px 0}
+#day42-delivery-v2 .v2-overlay{position:fixed;inset:0;z-index:999999;background:#321a2dcc;display:flex;align-items:center;justify-content:center;padding:18px}
+#day42-delivery-v2 .v2-modal{width:100%;max-width:540px;max-height:90vh;overflow:auto;background:linear-gradient(145deg,#fffaf5,#ffeaf2);border:2px solid #f2bfd0;border-radius:24px;padding:24px;text-align:center;box-shadow:0 20px 60px #1c0c1880}
+#day42-delivery-v2 .v2-modal h3{font-size:27px;color:#a63866;margin:5px 0 10px}
+#day42-delivery-v2 .v2-modal p{color:#70485d;line-height:1.5}
+#day42-delivery-v2 .v2-hidden{display:none!important}
+@media(max-width:600px){#day42-delivery-v2 .v2-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#day42-delivery-v2 .v2-controls{justify-content:center}#day42-delivery-v2 canvas{aspect-ratio:4/3}}
+</style>
+<section id="day42-delivery-v2" aria-label="Day 42 Boyfriend Delivery Service arcade game">
+<div class="v2-kicker">Operation: Birthday Girl · Day 42 · Arcade upgrade</div>
+<h2>🚚 Boyfriend Delivery Service 2.0</h2>
+<p class="v2-intro">Three chaotic levels. Ten hearts. One very determined idiot trying to get Madam home. 😂❤️</p>
+<div class="v2-stats" aria-live="polite">
+ <div class="v2-stat"><small>Hearts</small><strong id="v2-hearts">0 / 10</strong></div>
+ <div class="v2-stat"><small>Lives</small><strong id="v2-lives">❤️❤️❤️</strong></div>
+ <div class="v2-stat"><small>Level</small><strong id="v2-level">1 / 3</strong></div>
+ <div class="v2-stat"><small>Time</small><strong id="v2-time">90s</strong></div>
+</div>
+<div class="v2-canvas-wrap">
+ <div class="v2-level-tag" id="v2-level-name">LEVEL 1 · THE STREETS</div>
+ <canvas id="v2-canvas" width="900" height="500" aria-label="Side-scrolling platform game. Move and jump to collect hearts and avoid obstacles."></canvas>
+</div>
+<div class="v2-controls">
+ <div class="v2-pad">
+  <button class="v2-control" data-key="ArrowLeft" type="button" aria-label="Move left">←</button>
+  <button class="v2-control" data-key="ArrowRight" type="button" aria-label="Move right">→</button>
+  <button class="v2-control jump" data-key="Space" type="button" aria-label="Jump">JUMP ⤴</button>
+ </div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap">
+  <button class="v2-btn alt" id="v2-pause" type="button">⏸ Pause</button>
+  <button class="v2-btn alt" id="v2-restart" type="button">↻ Restart</button>
+ </div>
+</div>
+<div class="v2-message" id="v2-message" aria-live="polite">Collect the hearts, jump over obstacles and reach the finish gate!</div>
+<p class="v2-tip">Desktop: ← → to move, SPACE / ↑ to jump. Mobile: use the buttons. Collect hearts before reaching the gate!</p>
+<div class="v2-overlay" id="v2-overlay" role="dialog" aria-modal="true" aria-labelledby="v2-modal-title">
+ <div class="v2-modal">
+  <div style="font-size:48px">🚚💗🏡</div>
+  <h3 id="v2-modal-title">Madam's Home Delivery!</h3>
+  <p>Welcome to the upgraded delivery mission. Run through three levels, collect all 10 hearts and jump over the obstacles.</p>
+  <p><b>Controls:</b> Arrow keys to move, Space or ↑ to jump. On mobile, use the on-screen buttons.</p>
+  <button class="v2-btn" id="v2-start" type="button">START DELIVERY 💞</button>
+ </div>
+</div>
+</section>
+<script>
+(function(){
+ const root=document.getElementById('day42-delivery-v2');if(!root||root.dataset.ready)return;root.dataset.ready='1';
+ const $=id=>root.querySelector('#'+id),canvas=$('v2-canvas'),ctx=canvas.getContext('2d'),overlay=$('v2-overlay');
+ const W=900,H=500,ground=405;
+ const levels=[
+  {name:'LEVEL 1 · THE STREETS',sky:'#bfe9f4',ground:'#8bc77e',obstacles:[{x:360,e:'🍕',w:45},{x:650,e:'📱',w:42}],hearts:[170,285,475]},
+  {name:'LEVEL 2 · CHAOS ZONE',sky:'#d8d2ff',ground:'#a4c78d',obstacles:[{x:250,e:'🐱',w:48},{x:470,e:'🧹',w:48},{x:700,e:'🍕',w:45}],hearts:[145,365,590]},
+  {name:'LEVEL 3 · FINAL JOURNEY',sky:'#ffd9e6',ground:'#9acb91',obstacles:[{x:300,e:'📱',w:45},{x:525,e:'🐱',w:48},{x:740,e:'🧹',w:48}],hearts:[170,430,650,820]}
+ ];
+ let level=0,score=0,lives=3,time=90,worldX=0,playerY=ground-48,vy=0,grounded=true,active=false,ended=false,raf=0,last=0,keys={},levelHearts=[],hitObs=new Set(),toast='Ready, delivery boy?',toastTime=0;
+ const totalDistance=980,playerX=155;
+ function message(s){$('v2-message').textContent=s;toast=s;toastTime=2.3}
+ function setupLevel(){levelHearts=levels[level].hearts.map(x=>({x,y:ground-75,got:false}));hitObs=new Set();worldX=0;playerY=ground-48;vy=0;grounded=true;$('v2-level-name').textContent=levels[level].name;draw()}
+ function stats(){$('v2-hearts').textContent=score+' / 10';$('v2-lives').textContent='❤️'.repeat(lives)+'🖤'.repeat(3-lives);$('v2-level').textContent=(level+1)+' / 3';$('v2-time').textContent=time+'s'}
+ function rounded(x,y,w,h,r,fill){ctx.fillStyle=fill;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+ function draw(){
+  const cfg=levels[level];ctx.clearRect(0,0,W,H);
+  const grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,cfg.sky);grad.addColorStop(1,'#fff1e9');ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#fff9';for(let i=0;i<5;i++){let cx=((i*230-worldX*.18)%1100+1100)%1100-80;ctx.beginPath();ctx.arc(cx,90+(i%2)*35,24,0,Math.PI*2);ctx.arc(cx+25,82+(i%2)*35,31,0,Math.PI*2);ctx.arc(cx+55,93+(i%2)*35,22,0,Math.PI*2);ctx.fill()}
+  // distant buildings and trees
+  for(let i=0;i<12;i++){let bx=((i*150-worldX*.35)%1800+1800)%1800-50;ctx.fillStyle=['#f4b7c7','#f6d29a','#b6c9eb'][i%3];ctx.fillRect(bx,245+(i%3)*28,70,160);ctx.fillStyle='#fff9';for(let j=0;j<3;j++)ctx.fillRect(bx+12+j*18,265+(i%3)*28,9,13)}
+  ctx.fillStyle=cfg.ground;ctx.fillRect(0,ground,W,H-ground);ctx.fillStyle='#6fae68';ctx.fillRect(0,ground, W,8);
+  ctx.fillStyle='#fff8';for(let i=0;i<16;i++){let tx=((i*90-worldX*.9)%1100+1100)%1100;ctx.fillRect(tx,ground+45,42,5)}
+  // route gate
+  const gateScreen=playerX+(totalDistance-worldX);
+  if(gateScreen>-80&&gateScreen<W+80){ctx.font='64px serif';ctx.textAlign='center';ctx.fillText('🏡',gateScreen,ground-22);ctx.font='bold 15px system-ui';ctx.fillStyle='#71354f';ctx.fillText('FINISH',gateScreen,ground+28)}
+  // collectibles
+  levelHearts.forEach(h=>{if(h.got)return;let sx=playerX+(h.x-worldX);if(sx>-30&&sx<W+30){ctx.font='34px serif';ctx.textAlign='center';ctx.fillText('💗',sx,h.y+Math.sin(Date.now()/220+h.x)*5)}});
+  // obstacles
+  cfg.obstacles.forEach((o,i)=>{if(hitObs.has(i))return;let sx=playerX+(o.x-worldX);if(sx>-50&&sx<W+50){ctx.font='39px serif';ctx.textAlign='center';ctx.fillText(o.e,sx,ground-8)}});
+  // player shadow and chibi
+  ctx.fillStyle='#54364b33';ctx.beginPath();ctx.ellipse(playerX,ground+3,28,7,0,0,Math.PI*2);ctx.fill();
+  ctx.font='47px serif';ctx.textAlign='center';ctx.fillText(grounded?'🏃🏻‍♂️':'🤸🏻‍♂️',playerX,playerY+45);
+  // progress line
+  rounded(20,18,190,9,6,'#ffffffaa');rounded(20,18,190*Math.min(1,worldX/totalDistance),9,6,'#e94e83');
+  if(toastTime>0){rounded(280,18,340,42,14,'#fffdf0eF');ctx.fillStyle='#69394f';ctx.font='bold 16px system-ui';ctx.textAlign='center';ctx.fillText(toast,450,45)}
+ }
+ function finish(won){
+  if(ended)return;ended=true;active=false;cancelAnimationFrame(raf);
+  const modal=overlay.querySelector('.v2-modal');overlay.classList.remove('v2-hidden');
+  if(won){$('v2-modal-title').textContent='DELIVERY SUCCESSFUL! ❤️';modal.innerHTML='<div style="font-size:54px">🏡💗🥹</div><h3 id="v2-modal-title">DELIVERY SUCCESSFUL!</h3><p><b>Madam has reached home safely.</b></p><p>This idiot might get lost in life, but he will never stop finding his way back to you.</p><p><b>Lifetime delivery service activated. No cancellation allowed. 😂❤️</b></p><div style="font-size:42px">🛋️ 💑 🧸</div><button class="v2-btn" id="v2-again" type="button">PLAY AGAIN 💞</button>'}
+  else{modal.innerHTML='<div style="font-size:52px">🚧😭</div><h3 id="v2-modal-title">DELIVERY DELAYED!</h3><p>The boyfriend got distracted. Madam is still waiting, and this fellow has requested one more chance. 😂</p><button class="v2-btn" id="v2-again" type="button">TRY AGAIN 💗</button>'}
+  $('v2-again').addEventListener('click',resetStart);message(won?'Mission complete! Lifetime delivery service is now active. ❤️':'Delivery delayed. One more attempt, mowa!');
+ }
+ function levelComplete(){
+  if(level===2){finish(true);return}
+  active=false;level++;message('Level cleared! New route unlocked. Keep going! 💗');setupLevel();active=true;last=performance.now();raf=requestAnimationFrame(loop)
+ }
+ function update(dt){
+  if(keys.ArrowRight||keys.d)worldX+=230*dt;
+  if(keys.ArrowLeft||keys.a)worldX-=180*dt;
+  worldX=Math.max(0,Math.min(totalDistance,worldX));
+  if((keys.Space||keys.ArrowUp||keys.w)&&grounded){vy=-590;grounded=false}
+  vy+=1450*dt;playerY+=vy*dt;
+  if(playerY>=ground-48){playerY=ground-48;vy=0;grounded=true}
+  const pxWorld=worldX;
+  levelHearts.forEach(h=>{if(!h.got&&Math.abs((h.x-pxWorld))<42&&playerY>ground-130){h.got=true;score++;message(['Heart collected! Boyfriend confidence +10. 😂','Another heart for Madam! ❤️','Love delivery loading... 🥹'][score%3]);stats()}});
+  levels[level].obstacles.forEach((o,i)=>{if(hitObs.has(i))return;if(Math.abs(o.x-pxWorld)<38&&playerY>ground-100){hitObs.add(i);lives--;stats();message(['Aiyo, snack distraction! 🍕','Reels trap! Just one more? 📱','This cat has more attitude than me! 🐱','Madam, konchem slow ga! 😭'][i%4]);if(lives<=0){finish(false)}}});
+  if(worldX>=totalDistance){if(levelHearts.every(h=>h.got)){levelComplete()}else{worldX=totalDistance-5;message('Collect every heart in this level before reaching the gate! 💗')}}
+  if(toastTime>0)toastTime-=dt;
+ }
+ function loop(now){if(!active||ended)return;const dt=Math.min(.04,(now-last)/1000||0);last=now;update(dt);draw();raf=requestAnimationFrame(loop)}
+ function start(){if(ended)reset();if(active)return;active=true;last=performance.now();raf=requestAnimationFrame(loop)}
+ function reset(){cancelAnimationFrame(raf);active=false;ended=false;level=0;score=0;lives=3;time=90;keys={};toastTime=0;setupLevel();stats();$('v2-pause').textContent='⏸ Pause';overlay.classList.add('v2-hidden');}
+ function resetStart(){reset();start()}
+ $('v2-start').addEventListener('click',(e)=>{e.preventDefault();e.stopPropagation();overlay.classList.add('v2-hidden');start();message('Delivery started! Run, jump and collect those hearts, mowa! 💗')});
+ $('v2-restart').addEventListener('click',resetStart);
+ $('v2-pause').addEventListener('click',()=>{if(!active){start();return}active=false;cancelAnimationFrame(raf);$('v2-pause').textContent='▶ Resume';message('Paused. Take a tiny break, Madam. 💗')});
+ root.querySelectorAll('[data-key]').forEach(btn=>{
+  const k=btn.dataset.key;
+  const down=e=>{e.preventDefault();keys[k]=true};
+  const up=e=>{e.preventDefault();keys[k]=false};
+  btn.addEventListener('pointerdown',down);btn.addEventListener('pointerup',up);btn.addEventListener('pointerleave',up);btn.addEventListener('pointercancel',up);
+ });
+ function keyDown(e){if(!root.isConnected||!active)return;if(['ArrowLeft','ArrowRight','ArrowUp',' ','Spacebar','a','d','w'].includes(e.key)){e.preventDefault();keys[e.key===' '?'Space':e.key]=true}}
+ function keyUp(e){keys[e.key===' '?'Space':e.key]=false}
+ window.addEventListener('keydown',keyDown);window.addEventListener('keyup',keyUp);
+ let countdown=setInterval(()=>{if(!root.isConnected){clearInterval(countdown);window.removeEventListener('keydown',keyDown);window.removeEventListener('keyup',keyUp);return}if(active&&!ended){time--;stats();if(time<=0)finish(false)}},1000);
+ reset();overlay.classList.remove('v2-hidden');draw();
+})();
+</script>
+
+
+<style>
+#day42-boyfriend-delivery,#day42-delivery-v2{display:none!important}
+</style>
+
+<!-- DAY 43: BOYFRIEND USER MANUAL -->
+<style>
+#day43-boyfriend-manual{max-width:1050px;margin:38px auto;padding:clamp(17px,3vw,32px);border:2px solid #edc4d3;border-radius:27px;background:linear-gradient(145deg,#fffaf4,#ffedf4 58%,#f1edff);color:#5e3b50;font-family:inherit;box-shadow:0 14px 38px #8b49621c}
+#day43-boyfriend-manual *{box-sizing:border-box}
+#day43-boyfriend-manual .um-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#day43-boyfriend-manual .um-kicker{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:900;color:#b45b83}
+#day43-boyfriend-manual .um-stamp{border:2px dashed #d8799d;color:#b64f7b;padding:7px 11px;border-radius:10px;font-size:11px;font-weight:900;transform:rotate(3deg)}
+#day43-boyfriend-manual h2{font-size:clamp(27px,4vw,42px);line-height:1.08;color:#71354f;margin:13px 0 8px}
+#day43-boyfriend-manual .um-sub{color:#89677b;margin:0 0 19px;line-height:1.6}
+#day43-boyfriend-manual .um-cover{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:center;padding:clamp(17px,3vw,27px);border-radius:22px;background:#fff;border:1px solid #f0d3df;box-shadow:0 8px 22px #a75b7b12}
+#day43-boyfriend-manual .um-cover-art{text-align:center;font-size:clamp(65px,10vw,105px);padding:10px}
+#day43-boyfriend-manual .um-cover h3{font-size:clamp(22px,3vw,30px);color:#a3436d;margin:0 0 8px}
+#day43-boyfriend-manual .um-cover p{line-height:1.6;color:#79596d;margin:0}
+#day43-boyfriend-manual .um-tag{display:inline-block;margin-top:13px;padding:7px 11px;border-radius:999px;background:#ffe8f0;color:#a3436d;font-size:12px;font-weight:850}
+#day43-boyfriend-manual .um-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:15px}
+#day43-boyfriend-manual .um-card{background:#fff;border:1px solid #f0d3df;border-radius:18px;padding:17px;min-width:0}
+#day43-boyfriend-manual .um-card .um-icon{font-size:29px;margin-bottom:5px}
+#day43-boyfriend-manual .um-card h3{font-size:17px;color:#a3436d;margin:3px 0 8px}
+#day43-boyfriend-manual .um-card p,#day43-boyfriend-manual .um-card li{font-size:14px;line-height:1.55;color:#73566a}
+#day43-boyfriend-manual .um-card ul{padding-left:19px;margin:7px 0 0}
+#day43-boyfriend-manual .um-wide{grid-column:1/-1}
+#day43-boyfriend-manual .um-warning{background:#fff3d9;border-color:#f0d8a7}
+#day43-boyfriend-manual .um-warning h3{color:#94652d}
+#day43-boyfriend-manual .um-review{font-family:Georgia,serif;font-size:18px;line-height:1.6;color:#71465b}
+#day43-boyfriend-manual .um-stars{color:#e6a43b;letter-spacing:3px;font-size:19px}
+#day43-boyfriend-manual .um-footer{text-align:center;padding:19px 10px 4px;color:#a06d87;font-size:12px;font-weight:750}
+#day43-boyfriend-manual .um-seal{display:inline-block;border:2px solid #d8799d;border-radius:50%;width:74px;height:74px;line-height:1.15;padding-top:17px;color:#b64f7b;font-size:11px;font-weight:900;transform:rotate(-10deg);margin:8px}
+@media(max-width:650px){#day43-boyfriend-manual .um-cover{grid-template-columns:1fr;gap:4px;text-align:center}#day43-boyfriend-manual .um-grid{grid-template-columns:1fr}#day43-boyfriend-manual .um-wide{grid-column:auto}}
+</style>
+<section id="day43-boyfriend-manual" aria-label="Day 43 Boyfriend User Manual">
+ <div class="um-top">
+  <div class="um-kicker">Operation: Birthday Girl · Day 43</div>
+  <div class="um-stamp">OFFICIAL-ish DOCUMENT</div>
+ </div>
+ <h2>📖 The Boyfriend User Manual</h2>
+ <p class="um-sub">A very important guide for operating, maintaining and occasionally tolerating the boyfriend you accidentally adopted. 😂</p>
+ <div class="um-cover">
+  <div>
+   <div class="um-kicker">Model no. BF-001 · Edition: Forever</div>
+   <h3>Introducing… Your Boyfriend!</h3>
+   <p>A limited-edition human model. Comes with unlimited affection, questionable jokes and a suspiciously large amount of love for one particular girl.</p>
+   <span class="um-tag">100% yours · Non-transferable</span>
+  </div>
+  <div class="um-cover-art" aria-hidden="true">🧍🏻‍♂️💗📦</div>
+ </div>
+ <div class="um-grid">
+  <article class="um-card">
+   <div class="um-icon">⚙️</div>
+   <h3>1. Product Specifications</h3>
+   <ul>
+    <li>Operating system: Boyfriend OS 1.0</li>
+    <li>Processor: 2 brain cells, both thinking about you</li>
+    <li>Storage: Unlimited memories of Madam</li>
+    <li>Battery: Recharges with food and your hugs</li>
+    <li>GPS: Automatically finds you, even in a crowd</li>
+   </ul>
+  </article>
+  <article class="um-card">
+   <div class="um-icon">🔌</div>
+   <h3>2. First-Time Setup</h3>
+   <ul>
+    <li>Step 1: Say his name.</li>
+    <li>Step 2: Wait for the silly smile.</li>
+    <li>Step 3: Give one compliment.</li>
+    <li>Step 4: Watch confidence increase by 300%.</li>
+    <li>Step 5: Remind him who the boss is.</li>
+   </ul>
+  </article>
+  <article class="um-card">
+   <div class="um-icon">🍕</div>
+   <h3>3. Feeding Instructions</h3>
+   <p>For best performance, provide snacks at regular intervals. If he says “I'm not hungry” but keeps looking at your food, please share one bite. He will ask for “just one more” approximately 17 times.</p>
+  </article>
+  <article class="um-card">
+   <div class="um-icon">💞</div>
+   <h3>4. Available Operating Modes</h3>
+   <ul>
+    <li><b>Romantic mode:</b> Activated by your smile.</li>
+    <li><b>Clown mode:</b> Runs automatically. Cannot be disabled.</li>
+    <li><b>Protective mode:</b> Always on.</li>
+    <li><b>Missing-you mode:</b> Activates 4 minutes after goodbye.</li>
+    <li><b>Sleepy mode:</b> Says “5 more minutes” repeatedly.</li>
+   </ul>
+  </article>
+  <article class="um-card um-warning">
+   <div class="um-icon">⚠️</div>
+   <h3>5. Troubleshooting</h3>
+   <ul>
+    <li><b>Problem:</b> Boyfriend is acting dumb. <b>Fix:</b> Restart with a hug.</li>
+    <li><b>Problem:</b> Too many silly jokes. <b>Fix:</b> One warning look. Results may vary.</li>
+    <li><b>Problem:</b> Says “nothing is wrong”. <b>Fix:</b> Check whether he is hungry or sleepy.</li>
+    <li><b>Problem:</b> Keeps staring at you. <b>Fix:</b> No fix available. This is a permanent feature.</li>
+   </ul>
+  </article>
+  <article class="um-card">
+   <div class="um-icon">🧼</div>
+   <h3>6. Care & Maintenance</h3>
+   <ul>
+    <li>Handle with occasional hugs.</li>
+    <li>Compliment at least once a day.</li>
+    <li>Do not leave unattended near a food menu.</li>
+    <li>Recharge with quality time.</li>
+    <li>Keep away from unnecessary overthinking.</li>
+   </ul>
+  </article>
+  <article class="um-card um-wide">
+   <div class="um-icon">⭐</div>
+   <h3>7. Verified Customer Review</h3>
+   <div class="um-stars">★★★★★</div>
+   <p class="um-review">“A little dramatic, sometimes silly, occasionally annoying… but somehow my favourite person. Would keep this model forever. No exchange needed.”</p>
+   <p><b>— Madam, the only authorised reviewer</b></p>
+  </article>
+  <article class="um-card um-wide" style="text-align:center">
+   <div class="um-icon">📜</div>
+   <h3>8. Warranty & Ownership</h3>
+   <p>Covered by a lifetime warranty for love, loyalty, hugs and showing up. Warranty remains valid through silly fights, bad jokes, sleepy mornings and all the ordinary days in between.</p>
+   <div class="um-seal">PROPERTY<br>OF<br>MADAM 💗</div>
+   <p><b>Return policy:</b> Not accepted. Replacement parts: Not available. Owner: You. Forever.</p>
+  </article>
+ </div>
+ <div class="um-footer">PLEASE READ CAREFULLY. THIS BOYFRIEND IS VERY MUCH IN LOVE WITH HIS OWNER. 😂❤️</div>
+</section>
+<!-- END DAY 43 -->
+
 </body>
 </html>
