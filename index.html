@@ -2701,5 +2701,123 @@ document.addEventListener('DOMContentLoaded',()=>{
 </script>
 <!-- END DAY 44 -->
 
+
+<!-- DAY 45: BIRTHDAY GRAND FINALE -->
+<style>
+#day45-birthday-finale{max-width:1120px;margin:42px auto;padding:clamp(12px,2.5vw,26px);border-radius:28px;background:linear-gradient(145deg,#260b20,#5b102c 48%,#250b24);color:#fff5e9;overflow:hidden;position:relative;box-shadow:0 18px 48px #3b092d44}
+#day45-birthday-finale *{box-sizing:border-box}
+#day45-birthday-finale .bf-kicker{text-align:center;color:#ffd9a0;letter-spacing:3px;text-transform:uppercase;font-size:11px;font-weight:900}
+#day45-birthday-finale h2{text-align:center;font-family:Georgia,serif;font-size:clamp(27px,4.6vw,48px);line-height:1.1;color:#ffe5b2;margin:10px 0 8px;text-shadow:0 3px 18px #ffb35b66}
+#day45-birthday-finale .bf-intro{text-align:center;color:#f4c9d8;line-height:1.6;margin:0 auto 18px;max-width:680px}
+#day45-birthday-finale .bf-stage{height:clamp(430px,58vw,610px);position:relative;overflow:hidden;border:2px solid #d9a75f;border-radius:20px;background:radial-gradient(ellipse at 50% 65%,#9b3455 0,#4b1234 55%,#19091d 100%);isolation:isolate}
+#day45-birthday-finale .bf-stage:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 8%,#ffd78a08 8.2% 8.5%);pointer-events:none}
+#day45-birthday-finale .bf-lights{position:absolute;top:0;left:0;right:0;height:12px;background:repeating-linear-gradient(90deg,#ffe7a5 0 5px,transparent 5px 28px);filter:drop-shadow(0 0 9px #ffd36a);z-index:5}
+#day45-birthday-finale .bf-curtain{position:absolute;top:0;bottom:0;width:50%;z-index:8;background:repeating-linear-gradient(90deg,#7c102d 0 22px,#a51e40 22px 42px,#6d0b2c 42px 62px);box-shadow:inset -12px 0 20px #2b061c88,inset 12px 0 20px #f36b7540;transition:transform 2.1s cubic-bezier(.2,.7,.1,1);display:flex;align-items:center;justify-content:center}
+#day45-birthday-finale .bf-curtain.left{left:0;border-right:4px solid #e6b86a}
+#day45-birthday-finale .bf-curtain.right{right:0;border-left:4px solid #e6b86a}
+#day45-birthday-finale .bf-curtain.left:after,#day45-birthday-finale .bf-curtain.right:after{content:"";position:absolute;top:0;bottom:0;width:18px;background:linear-gradient(90deg,#f7d58c,#a96b36,#f8dfa0);opacity:.8}
+#day45-birthday-finale .bf-curtain.left:after{right:0}#day45-birthday-finale .bf-curtain.right:after{left:0}
+#day45-birthday-finale.opened .bf-curtain.left{transform:translateX(-101%)}#day45-birthday-finale.opened .bf-curtain.right{transform:translateX(101%)}
+#day45-birthday-finale .bf-curtain-label{font-family:Georgia,serif;font-size:clamp(18px,3vw,30px);font-weight:bold;color:#ffe2a3;text-shadow:0 2px 8px #270516;text-align:center;padding:10px}
+#day45-birthday-finale .bf-show{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 15%;opacity:0;transform:scale(.92);transition:opacity 1s ease .7s,transform 1s ease .7s;z-index:3}
+#day45-birthday-finale.opened .bf-show{opacity:1;transform:scale(1)}
+#day45-birthday-finale .bf-crown{font-size:clamp(48px,8vw,82px);filter:drop-shadow(0 0 16px #ffdc82);animation:bfFloat 2.2s ease-in-out infinite}
+#day45-birthday-finale .bf-wish{font-family:Georgia,serif;font-size:clamp(25px,4.3vw,48px);font-weight:bold;line-height:1.2;color:#ffe5ae;text-shadow:0 3px 18px #ffb45c77;margin:10px 0}
+#day45-birthday-finale .bf-message{font-size:clamp(14px,2vw,19px);line-height:1.65;color:#fff0e8;max-width:650px;margin:8px auto}
+#day45-birthday-finale .bf-sign{font-family:Georgia,serif;font-style:italic;color:#ffd5df;font-size:clamp(15px,2vw,20px);margin-top:12px}
+#day45-birthday-finale .bf-drummer{position:absolute;z-index:4;bottom:38px;font-size:clamp(45px,7vw,76px);animation:bfDrum .42s ease-in-out infinite alternate;filter:drop-shadow(0 4px 8px #170515)}
+#day45-birthday-finale .bf-drummer.left{left:2%}.bf-drummer.right{right:2%;animation-delay:.2s}
+#day45-birthday-finale .bf-drum-caption{position:absolute;z-index:4;bottom:14px;color:#ffd9a0;font-size:10px;letter-spacing:1px;font-weight:900}
+#day45-birthday-finale .bf-drum-caption.left{left:2%}#day45-birthday-finale .bf-drum-caption.right{right:2%}
+#day45-birthday-finale canvas{position:absolute;inset:0;width:100%;height:100%;z-index:10;pointer-events:none}
+#day45-birthday-finale .bf-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+#day45-birthday-finale button{border:1px solid #f7d18b;border-radius:999px;background:linear-gradient(135deg,#ffe5a9,#e9a95e);color:#54152e;padding:12px 19px;font-weight:900;cursor:pointer;box-shadow:0 5px 16px #e9a95e33}
+#day45-birthday-finale .bf-foot{text-align:center;color:#e9b9c9;font-size:12px;margin:12px 0 0}
+@keyframes bfFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+@keyframes bfDrum{from{transform:rotate(-9deg) translateY(0)}to{transform:rotate(9deg) translateY(-5px)}}
+@media(max-width:560px){#day45-birthday-finale .bf-show{padding:24px 17%}#day45-birthday-finale .bf-drummer{bottom:42px}#day45-birthday-finale .bf-drum-caption{font-size:8px}}
+@media(prefers-reduced-motion:reduce){#day45-birthday-finale *{animation:none!important;transition:none!important}}
+</style>
+<section id="day45-birthday-finale" aria-label="Birthday grand finale">
+ <div class="bf-kicker">Operation: Birthday Girl · Day 45 · The Grand Finale</div>
+ <h2>🎆 THE BIGGEST CELEBRATION IS FOR YOU 🎆</h2>
+ <p class="bf-intro">Madam, please take your seat. The whole website is celebrating today… and this little show has been arranged for one very special person. ❤️</p>
+ <div class="bf-stage" id="bf-stage">
+<div class="bf-entry" id="bf-entry">
+ <div class="bf-spot"></div>
+ <div style="font-size:clamp(42px,7vw,68px);position:relative">✨👑✨</div>
+ <div class="bf-entry-name">MADAM CUTIEEE!</div>
+ <p class="bf-entry-sub">Your grand birthday celebration is ready. The whole stage is waiting for you…</p>
+ <button type="button" id="bf-grand-entry">Make My Grand Entry ✨</button>
+</div>
+<div class="bf-crowd-label">EVERYBODY SCREAM… MADAM IS HERE!!! 🎉</div>
+<div class="bf-crowd" aria-hidden="true"><span>🙌</span><span>🎉</span><span>🥳</span><span>👏</span><span>💃</span><span>🎊</span><span>👏</span><span>🙌</span></div>
+
+
+  <div class="bf-lights"></div>
+  <div class="bf-show">
+   <div class="bf-crown">👑✨</div>
+   <div class="bf-wish">HAPPY BIRTHDAY<br> MADAM CUTIEEE! 💖</div>
+   <p class="bf-message">From the kid who is always waiting for you…<br>and loves you forever. 🥹❤️</p>
+   <div style="font-size:clamp(28px,5vw,52px);margin-top:8px">🎂🌹💝🎉</div>
+   <div class="bf-sign">You are today's star, and every day's favourite person.</div>
+  </div>
+  <div class="bf-drummer left" aria-hidden="true">🥁🧑🏻‍🎤</div>
+  <div class="bf-drummer right" aria-hidden="true">🧑🏻‍🎤🥁</div>
+  <div class="bf-drum-caption left">MADAM'S BAND</div><div class="bf-drum-caption right">FULL VOLUME FOR YOU</div>
+  <div class="bf-curtain left"><div class="bf-curtain-label">A SHOW<br>FOR MADAM 💗</div></div>
+  <div class="bf-curtain right"><div class="bf-curtain-label">TA-DAAA!<br>🎉🎉🎉</div></div>
+  <canvas id="bf-fireworks" aria-hidden="true"></canvas>
+ </div>
+ <div class="bf-encore" id="bf-encore"><h3>💗 MADAM, ONE MORE THING…</h3><p>The show may end, the lights may go off and the curtains may close… but this idiot's love for you never does. You're my favourite person, today and every day. 🥹❤️</p><button type="button" class="bf-encore-btn" id="bf-encore-close">Keep this love forever 💞</button></div>
+ <div class="bf-actions"><button type="button" id="bf-replay">🎆 Play the celebration again</button></div>
+ <p class="bf-foot">No tickets needed. Front-row seat reserved for Madam. The band has been practising all year. 😂❤️</p>
+</section>
+<script>
+(function(){
+ const root=document.getElementById('day45-birthday-finale');if(!root||root.dataset.ready)return;root.dataset.ready='1';
+ const canvas=root.querySelector('#bf-fireworks'),ctx=canvas.getContext('2d'),stage=root.querySelector('#bf-stage');
+ let particles=[],raf=0,started=false,opened=false,startAt=0;
+ function resize(){const r=stage.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.floor(r.width*dpr));canvas.height=Math.max(1,Math.floor(r.height*dpr));ctx.setTransform(dpr,0,0,dpr,0,0)}
+ function burst(x,y){const colors=['#ffd36b','#ff7ca8','#fff0c2','#f58bca','#a9e8ff','#ffffff'];for(let i=0;i<58;i++){const a=Math.random()*Math.PI*2,s=1.2+Math.random()*4.2;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:55+Math.random()*35,color:colors[Math.floor(Math.random()*colors.length)],r:1.5+Math.random()*2.8})}}
+ function frame(t){const w=stage.clientWidth,h=stage.clientHeight;ctx.clearRect(0,0,w,h);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.99;p.life--;ctx.globalAlpha=Math.min(1,p.life/24);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;if(particles.length)raf=requestAnimationFrame(frame);else raf=0}
+ function launch(){const w=stage.clientWidth,h=stage.clientHeight;burst(w*.18,h*.27);burst(w*.82,h*.25);burst(w*.5,h*.18);if(!raf)raf=requestAnimationFrame(frame)}
+ function show(){if(opened)return;opened=true;root.classList.add('opened');setTimeout(()=>{launch();setTimeout(launch,550);setTimeout(launch,1100);setTimeout(launch,1750);setTimeout(launch,2400)},650)}
+ function start(){opened=false;root.classList.remove('opened','entry-gone');root.querySelector('#bf-encore').classList.remove('show');particles=[];if(raf)cancelAnimationFrame(raf);ctx.clearRect(0,0,canvas.width,canvas.height)}
+ root.querySelector('#bf-grand-entry').addEventListener('click',()=>{root.classList.add('entry-gone');launch();setTimeout(launch,450);setTimeout(launch,950);setTimeout(launch,1500);setTimeout(show,1900)});
+ root.querySelector('#bf-replay').addEventListener('click',start);
+ root.querySelector('#bf-encore-close').addEventListener('click',()=>root.querySelector('#bf-encore').classList.remove('show'));
+ const encore=document.createElement('button');encore.type='button';encore.textContent='💌 Madam, one more thing…';encore.style.margin='10px auto 0';encore.addEventListener('click',()=>root.querySelector('#bf-encore').classList.add('show'));root.querySelector('.bf-actions').appendChild(encore);
+ resize();if('ResizeObserver'in window){new ResizeObserver(resize).observe(stage)}else{window.addEventListener('resize',resize)}
+ start();
+})();
+</script>
+
+<style>
+#day45-birthday-finale .bf-entry{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at center,#6b2148ee,#190817f5);transition:opacity .9s ease,visibility .9s ease;padding:20px}
+#day45-birthday-finale.entry-gone .bf-entry{opacity:0;visibility:hidden;pointer-events:none}
+#day45-birthday-finale .bf-spot{position:absolute;top:-25%;left:50%;width:55%;height:150%;background:linear-gradient(180deg,#ffe9a455,transparent 78%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);filter:blur(10px);animation:bfSpot 2s ease-in-out infinite alternate}
+#day45-birthday-finale .bf-entry-name{position:relative;font-family:Georgia,serif;font-size:clamp(31px,6vw,64px);font-weight:bold;letter-spacing:2px;color:#ffe5aa;text-shadow:0 0 12px #ffcf6b,0 0 34px #ff9d5c;animation:bfName 1.2s ease-in-out infinite alternate}
+#day45-birthday-finale .bf-entry-sub{position:relative;color:#fff0dc;font-size:clamp(13px,2vw,18px);margin:12px 0 24px}
+#day45-birthday-finale .bf-entry button{position:relative}
+#day45-birthday-finale .bf-crowd{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;justify-content:space-around;align-items:end;font-size:clamp(25px,4vw,43px);opacity:0;transform:translateY(15px);transition:opacity .8s ease .4s,transform .8s ease .4s;pointer-events:none}
+#day45-birthday-finale.opened .bf-crowd{opacity:1;transform:translateY(0)}
+#day45-birthday-finale .bf-crowd span{display:inline-block;animation:bfCheer .5s ease-in-out infinite alternate}
+#day45-birthday-finale .bf-crowd span:nth-child(even){animation-delay:.25s}
+#day45-birthday-finale .bf-crowd-label{position:absolute;top:5%;left:0;right:0;text-align:center;color:#ffe8a8;font-weight:1000;letter-spacing:2px;font-size:clamp(11px,2vw,17px);opacity:0;transition:opacity .8s ease 1s;z-index:5;text-shadow:0 2px 8px #200}
+#day45-birthday-finale.opened .bf-crowd-label{opacity:1}
+#day45-birthday-finale .bf-encore{display:none;position:relative;z-index:20;margin:16px auto 0;max-width:700px;text-align:center;background:linear-gradient(135deg,#fff0c9,#f3b7ce);color:#55152e;border:2px solid #f8d98e;border-radius:20px;padding:18px;box-shadow:0 8px 25px #23081755}
+#day45-birthday-finale .bf-encore.show{display:block;animation:bfPop .6s ease both}
+#day45-birthday-finale .bf-encore h3{font-family:Georgia,serif;font-size:clamp(20px,3vw,29px);margin:0 0 8px}
+#day45-birthday-finale .bf-encore p{line-height:1.6;margin:0}
+#day45-birthday-finale .bf-encore-btn{margin-top:12px}
+@keyframes bfSpot{from{opacity:.45;transform:translateX(-5%)}to{opacity:1;transform:translateX(5%)}}
+@keyframes bfName{from{transform:scale(.98);filter:brightness(1)}to{transform:scale(1.04);filter:brightness(1.25)}}
+@keyframes bfCheer{from{transform:translateY(0) rotate(-8deg)}to{transform:translateY(-10px) rotate(8deg)}}
+@keyframes bfPop{from{opacity:0;transform:scale(.85) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@media(prefers-reduced-motion:reduce){#day45-birthday-finale .bf-entry-name,#day45-birthday-finale .bf-spot,#day45-birthday-finale .bf-crowd span{animation:none!important}}
+</style>
+<!-- END DAY 45 -->
+
 </body>
 </html>
